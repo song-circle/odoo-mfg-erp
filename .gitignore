@@ -10,3 +10,4 @@ sql-drill/erp.db
 __pycache__/
 *.pyc
 sql-drill/mine.sql
+migration/legacy/legacy.db
