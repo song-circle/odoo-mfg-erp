@@ -8,6 +8,7 @@
 |---|---|---|
 | [`sql-drill/`](sql-drill/) | 제조업 ERP SQL 16문제: 미출하 잔량, 납기 지연, 여신 한도, 채권 연령, 윈도우 함수, BOM 재귀 전개, 이관 검증. 샘플 DB 생성·자동 채점 포함 | ✅ |
 | [`addons/order_watch/`](addons/order_watch/) | 미출하·납기 지연 목록, 수주 확정 시 여신 한도 차단, 채권 연령 분석(SQL 뷰). 테스트 8개, 한국어 번역 | ✅ |
+| [`addons/kr_ui/`](addons/kr_ui/) | 한국 사용 편의: 사업자등록번호 라벨·000-00-00000 형식, 부가세 별도 가격(B2B), 세금 이름 한국어. 테스트 5개 | ✅ |
 | [`migration/`](migration/) | 옛 ERP(SQLite) → Odoo 이관: 정제 규칙 8개와 점검 보고서, JSON-RPC 적재(다시 돌려도 안전), 거래처·품목·BOM·재고·채권 키별 검증 보고서. 테스트 9개 | ✅ |
 | [`scripts/`](scripts/) | Windows에서 설치 없이 로컬 Odoo 띄우기(PostgreSQL 바이너리 + Odoo 소스 + venv) | ✅ |
 
@@ -16,12 +17,16 @@
 필요한 것: Python 3.10 이상, Git. 관리자 권한·Docker 없이 이 폴더 안에만 받습니다.
 
 ```sh
-scripts/setup.sh   # 처음 한 번: PostgreSQL 18, Odoo 19 소스, venv, DB 'erp'(판매·재고·회계·제조·구매 + 데모 데이터)
+scripts/setup.sh   # 처음 한 번: PostgreSQL 18, Odoo 19 소스, venv, 한국 회사 DB 'erp_kr'
 scripts/start.sh   # http://localhost:8069  (admin / admin)
 scripts/stop.sh    # PostgreSQL 끄기 (Odoo는 Ctrl+C)
 ```
 
-내 모듈 설치: 앱 메뉴에서 `order_watch` 검색 후 설치, 또는 `./venv/Scripts/python.exe odoo/odoo-bin -c odoo.conf -d erp -i order_watch --stop-after-init`.
+`erp_kr`은 가상의 한국 전자부품 회사(원화, 한국 계정과목 `l10n_kr`, 부가세 별도 가격)입니다. 옛 ERP 데이터를 [이관 도구](migration/)로 옮기고, 수주·출하·청구 상황까지 만들어 둡니다. 처음부터 다시 만들려면 `scripts/setup_kr.sh --force`(서버를 끈 상태).
+
+![한국 회사 DB 판매 화면](docs/kr-order.png)
+
+Odoo 기본 영어 데모 DB도 볼 수 있습니다: `./venv/Scripts/python.exe odoo/odoo-bin -c odoo.conf -d erp -i sale_management,stock,account,mrp,purchase,order_watch --with-demo --stop-after-init` 후 `ODOO_DB=erp scripts/start.sh`.
 
 SQL 연습만 하려면 Python만 있으면 됩니다.
 
