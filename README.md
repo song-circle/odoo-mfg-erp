@@ -8,6 +8,7 @@
 |---|---|---|
 | [`sql-drill/`](sql-drill/) | 제조업 ERP SQL 16문제: 미출하 잔량, 납기 지연, 여신 한도, 채권 연령, 윈도우 함수, BOM 재귀 전개, 이관 검증. 샘플 DB 생성·자동 채점 포함 | ✅ |
 | [`addons/order_watch/`](addons/order_watch/) | 미출하·납기 지연 목록, 수주 확정 시 여신 한도 차단, 채권 연령 분석(SQL 뷰). 테스트 8개, 한국어 번역 | ✅ |
+| [`migration/`](migration/) | 옛 ERP(SQLite) → Odoo 이관: 정제 규칙 8개와 점검 보고서, JSON-RPC 적재(다시 돌려도 안전), 거래처·품목·BOM·재고·채권 키별 검증 보고서. 테스트 9개 | ✅ |
 | [`scripts/`](scripts/) | Windows에서 설치 없이 로컬 Odoo 띄우기(PostgreSQL 바이너리 + Odoo 소스 + venv) | ✅ |
 
 ## 로컬 실행 (Windows, Git Bash)
