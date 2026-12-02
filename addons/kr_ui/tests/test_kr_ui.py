@@ -35,3 +35,8 @@ class TestKrUi(TransactionCase):
         self.assertEqual(company.account_price_include, 'tax_excluded')
         names = self.env['account.tax'].with_context(lang='ko_KR').search([('company_id', '=', company.id)]).mapped('name')
         self.assertIn('10% 세금계산서', names)
+        labels = self.env['account.tax'].with_context(lang='ko_KR').search([('company_id', '=', company.id)]).mapped('invoice_label')
+        self.assertIn('세금계산서', labels)
+        # 영어 원문은 그대로 남아야 한다
+        en = self.env['account.tax'].with_context(lang='en_US').search([('company_id', '=', company.id)]).mapped('name')
+        self.assertIn('10% TI', en)
