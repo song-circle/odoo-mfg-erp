@@ -1,0 +1,213 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* order_watch
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 07:33+0000\n"
+"PO-Revision-Date: 2026-12-02 07:33+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: order_watch
+#: model:ir.actions.act_window,name:order_watch.action_ow_open_lines
+#: model:ir.ui.menu,name:order_watch.menu_ow_open_lines
+msgid "Backorders & Delays"
+
+msgstr "미출하·납기 지연"
+
+#. module: order_watch
+#: model:res.groups,comment:order_watch.group_credit_override
+msgid ""
+"Can confirm sales orders even when the customer is over the credit limit."
+
+msgstr "여신 한도를 넘은 고객의 수주도 확정할 수 있습니다."
+
+#. module: order_watch
+#: model:ir.model.fields,field_description:order_watch.field_ow_ar_aging__company_id
+msgid "Company"
+
+msgstr "회사"
+
+#. module: order_watch
+#: model_terms:ir.actions.act_window,help:order_watch.action_ow_open_lines
+msgid ""
+"Confirmed order lines with quantity left to deliver appear here. Set a "
+"Delivery Date on the order to track delays."
+
+msgstr "확정된 수주 중 아직 출하할 수량이 남은 라인이 여기에 나옵니다. 수주에 배송 날짜(납기)를 넣어야 지연을 추적합니다."
+
+#. module: order_watch
+#: model:res.groups,name:order_watch.group_credit_override
+msgid "Credit Limit Override"
+
+msgstr "여신 한도 예외 승인"
+
+#. module: order_watch
+#. odoo-python
+#: code:addons/order_watch/models/sale_order.py:0
+msgid ""
+"Credit limit exceeded for %(partner)s.\n"
+"Receivable %(credit)s + uninvoiced orders %(to_invoice)s + this order %(current)s = %(used)s (limit %(limit)s).\n"
+"Ask a user with \"Credit Limit Override\" to confirm this order."
+
+msgstr "%(partner)s 고객의 여신 한도를 넘습니다.\n미수 잔액 %(credit)s + 청구 전 수주 %(to_invoice)s + 이번 수주 %(current)s = %(used)s (한도 %(limit)s).\n'여신 한도 예외 승인' 권한이 있는 사람에게 확정을 요청하세요."
+
+#. module: order_watch
+#: model:ir.model.fields,field_description:order_watch.field_ow_ar_aging__currency_id
+msgid "Currency"
+
+msgstr "통화"
+
+#. module: order_watch
+#: model:ir.model.fields,field_description:order_watch.field_ow_ar_aging__partner_id
+#: model_terms:ir.ui.view,arch_db:order_watch.view_ow_ar_aging_search
+#: model_terms:ir.ui.view,arch_db:order_watch.view_ow_late_lines_list
+#: model_terms:ir.ui.view,arch_db:order_watch.view_ow_late_lines_search
+msgid "Customer"
+
+msgstr "고객"
+
+#. module: order_watch
+#: model:ir.model.fields,field_description:order_watch.field_ow_ar_aging__date
+msgid "Date"
+
+msgstr "일자"
+
+#. module: order_watch
+#: model:ir.model.fields,field_description:order_watch.field_sale_order_line__ow_days_late
+msgid "Days Late"
+
+msgstr "지연 일수"
+
+#. module: order_watch
+#: model:ir.model.fields,field_description:order_watch.field_ow_ar_aging__days_overdue
+msgid "Days Overdue"
+
+msgstr "경과 일수"
+
+#. module: order_watch
+#: model_terms:ir.ui.view,arch_db:order_watch.view_ow_late_lines_list
+msgid "Delivered"
+
+msgstr "출하"
+
+#. module: order_watch
+#: model:ir.model.fields,help:order_watch.field_sale_order_line__ow_due_date
+msgid "Delivery date promised to the customer (order's Delivery Date)."
+
+msgstr "고객에게 약속한 배송 날짜(수주의 배송 날짜)."
+
+#. module: order_watch
+#: model:ir.model.fields,field_description:order_watch.field_ow_ar_aging__display_name
+#: model:ir.model.fields,field_description:order_watch.field_sale_order__display_name
+#: model:ir.model.fields,field_description:order_watch.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr "표시명"
+
+#. module: order_watch
+#: model:ir.model.fields,field_description:order_watch.field_ow_ar_aging__date_maturity
+#: model:ir.model.fields,field_description:order_watch.field_sale_order_line__ow_due_date
+msgid "Due Date"
+
+msgstr "납기"
+
+#. module: order_watch
+#: model:ir.model.fields,field_description:order_watch.field_ow_ar_aging__id
+#: model:ir.model.fields,field_description:order_watch.field_sale_order__id
+#: model:ir.model.fields,field_description:order_watch.field_sale_order_line__id
+msgid "ID"
+
+msgstr "ID"
+
+#. module: order_watch
+#: model:ir.model.fields,field_description:order_watch.field_ow_ar_aging__move_id
+msgid "Journal Entry"
+
+msgstr "전표"
+
+#. module: order_watch
+#: model:ir.model.fields,field_description:order_watch.field_sale_order_line__ow_is_late
+#: model_terms:ir.ui.view,arch_db:order_watch.view_ow_late_lines_search
+msgid "Late"
+
+msgstr "지연"
+
+#. module: order_watch
+#: model_terms:ir.ui.view,arch_db:order_watch.view_ow_late_lines_search
+msgid "No Due Date"
+
+msgstr "납기 없음"
+
+#. module: order_watch
+#: model_terms:ir.actions.act_window,help:order_watch.action_ow_open_lines
+msgid "No undelivered order lines"
+
+msgstr "미출하 수주 라인이 없습니다"
+
+#. module: order_watch
+#: model:ir.model.fields,field_description:order_watch.field_ow_ar_aging__not_due
+msgid "Not Due"
+
+msgstr "미도래"
+
+#. module: order_watch
+#: model:ir.model.fields,field_description:order_watch.field_ow_ar_aging__residual
+msgid "Open Amount"
+
+msgstr "잔액"
+
+#. module: order_watch
+#: model_terms:ir.ui.view,arch_db:order_watch.view_ow_late_lines_list
+msgid "Ordered"
+
+msgstr "수주"
+
+#. module: order_watch
+#: model_terms:ir.ui.view,arch_db:order_watch.view_ow_ar_aging_search
+msgid "Overdue"
+
+msgstr "만기 지남"
+
+#. module: order_watch
+#: model_terms:ir.ui.view,arch_db:order_watch.view_ow_late_lines_search
+msgid "Product"
+
+msgstr "품목"
+
+#. module: order_watch
+#: model:ir.actions.act_window,name:order_watch.action_ow_ar_aging
+#: model:ir.model,name:order_watch.model_ow_ar_aging
+#: model:ir.ui.menu,name:order_watch.menu_ow_ar_aging
+msgid "Receivable Aging"
+
+msgstr "채권 연령 분석"
+
+#. module: order_watch
+#: model:ir.model.fields,field_description:order_watch.field_sale_order_line__ow_remaining_qty
+msgid "Remaining to Deliver"
+
+msgstr "미출하 잔량"
+
+#. module: order_watch
+#: model:ir.model,name:order_watch.model_sale_order
+msgid "Sales Order"
+msgstr "판매 주문"
+
+#. module: order_watch
+#: model:ir.model,name:order_watch.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "판매 주문 내역"
+
+#. module: order_watch
+#: model_terms:ir.ui.view,arch_db:order_watch.view_ow_ar_aging_list
+#: model_terms:ir.ui.view,arch_db:order_watch.view_ow_late_lines_list
+msgid "Total"
+
+msgstr "합계"
