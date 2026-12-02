@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ow_ar_aging_list" model="ir.ui.view">
+        <field name="name">ow.ar.aging.list</field>
+        <field name="model">ow.ar.aging</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="partner_id"/>
+                <field name="move_id"/>
+                <field name="date_maturity"/>
+                <field name="days_overdue"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="not_due" sum="Total"/>
+                <field name="d1_30" sum="Total"/>
+                <field name="d31_60" sum="Total"/>
+                <field name="d61_90" sum="Total"/>
+                <field name="d90_plus" sum="Total"/>
+                <field name="residual" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ow_ar_aging_pivot" model="ir.ui.view">
+        <field name="name">ow.ar.aging.pivot</field>
+        <field name="model">ow.ar.aging</field>
+        <field name="arch" type="xml">
+            <pivot disable_linking="1">
+                <field name="partner_id" type="row"/>
+                <field name="not_due" type="measure"/>
+                <field name="d1_30" type="measure"/>
+                <field name="d31_60" type="measure"/>
+                <field name="d61_90" type="measure"/>
+                <field name="d90_plus" type="measure"/>
+                <field name="residual" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_ow_ar_aging_search" model="ir.ui.view">
+        <field name="name">ow.ar.aging.search</field>
+        <field name="model">ow.ar.aging</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <filter name="overdue" string="Overdue" domain="[('days_overdue', '>', 0)]"/>
+                <group>
+                    <filter name="by_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ow_ar_aging" model="ir.actions.act_window">
+        <field name="name">Receivable Aging</field>
+        <field name="res_model">ow.ar.aging</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="search_view_id" ref="view_ow_ar_aging_search"/>
+    </record>
+
+    <menuitem id="menu_ow_ar_aging" name="Receivable Aging" parent="account.account_reports_partners_reports_menu"
+              action="action_ow_ar_aging" sequence="10"/>
+</odoo>

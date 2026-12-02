@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_credit_override" model="res.groups">
+        <field name="name">Credit Limit Override</field>
+        <field name="comment">Can confirm sales orders even when the customer is over the credit limit.</field>
+    </record>
+</odoo>

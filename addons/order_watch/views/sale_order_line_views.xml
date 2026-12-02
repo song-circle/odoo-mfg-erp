@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ow_late_lines_list" model="ir.ui.view">
+        <field name="name">sale.order.line.ow.late.list</field>
+        <field name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" decoration-danger="ow_is_late">
+                <field name="order_id"/>
+                <field name="order_partner_id" string="Customer"/>
+                <field name="product_id"/>
+                <field name="product_uom_qty" string="Ordered" sum="Total"/>
+                <field name="qty_delivered" string="Delivered" sum="Total"/>
+                <field name="ow_remaining_qty" sum="Total"/>
+                <field name="ow_due_date"/>
+                <field name="ow_days_late"/>
+                <field name="ow_is_late" column_invisible="True"/>
+                <field name="price_unit" optional="hide"/>
+                <field name="salesman_id" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ow_late_lines_search" model="ir.ui.view">
+        <field name="name">sale.order.line.ow.late.search</field>
+        <field name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="order_id"/>
+                <field name="order_partner_id" string="Customer"/>
+                <field name="product_id"/>
+                <filter name="late" string="Late" domain="[('ow_is_late', '=', True)]"/>
+                <filter name="no_due_date" string="No Due Date" domain="[('ow_due_date', '=', False)]"/>
+                <group>
+                    <filter name="by_customer" string="Customer" context="{'group_by': 'order_partner_id'}"/>
+                    <filter name="by_product" string="Product" context="{'group_by': 'product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ow_open_lines" model="ir.actions.act_window">
+        <field name="name">Backorders &amp; Delays</field>
+        <field name="res_model">sale.order.line</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_ow_late_lines_list"/>
+        <field name="search_view_id" ref="view_ow_late_lines_search"/>
+        <field name="domain">[('state', '=', 'sale'), ('display_type', '=', False), ('product_id.type', '=', 'consu'), ('ow_remaining_qty', '>', 0)]</field>
+        <field name="context">{'search_default_late': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No undelivered order lines</p>
+            <p>Confirmed order lines with quantity left to deliver appear here. Set a Delivery Date on the order to track delays.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_ow_open_lines" name="Backorders &amp; Delays" parent="sale.menu_sale_report"
+              action="action_ow_open_lines" sequence="5"/>
+</odoo>
