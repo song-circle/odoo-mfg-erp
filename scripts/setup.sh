@@ -1,6 +1,6 @@
 #!/bin/sh
 # 로컬 개발 환경 한 번에 준비 (Windows + Git Bash 기준, 관리자 권한 불필요).
-# 저장소 폴더 안에 PostgreSQL 바이너리, Odoo 19 소스, Python 가상환경을 받고 DB 'erp'를 만든다.
+# 저장소 폴더 안에 PostgreSQL 바이너리, Odoo 19 소스, Python 가상환경을 받고 한국 회사 DB 'erp_kr'을 만든다.
 set -e
 cd "$(dirname "$0")/.."
 PG_VER=18.1-1
@@ -20,11 +20,5 @@ fi
 if [ ! -d pgdata ]; then
   tools/pgsql/bin/initdb.exe -D pgdata -U odoo -A trust -E UTF8 --locale=C
 fi
-tools/pgsql/bin/pg_ctl.exe -D pgdata status >/dev/null 2>&1 || tools/pgsql/bin/pg_ctl.exe -D pgdata -o "-p 5433" -l pgdata/log.txt start
-sleep 2
-# 판매·재고·회계·제조·구매 + 데모 데이터, 한국어
-./venv/Scripts/python.exe odoo/odoo-bin -c odoo.conf -d erp -i sale_management,stock,account,mrp,purchase \
-  --with-demo --load-language=ko_KR --stop-after-init
-tools/pgsql/bin/psql.exe -p 5433 -U odoo -d erp -c \
-  "update res_partner set lang='ko_KR', tz='Asia/Seoul' where id=(select partner_id from res_users where login='admin');"
-echo "준비 끝. scripts/start.sh 로 실행 → http://localhost:8069 (admin / admin)"
+# 한국 회사 DB(erp_kr): 한국 계정과목, 이관 데이터, 영업 상황까지
+scripts/setup_kr.sh
