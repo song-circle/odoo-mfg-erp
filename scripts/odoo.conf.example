@@ -6,5 +6,7 @@ addons_path = odoo/addons,addons
 data_dir = filestore
 http_port = 8069
 http_interface = 127.0.0.1
-; 로컬 전용. 외부에 열지 말 것
+; local only, do not expose
 admin_passwd = change-me
+; wkhtmltopdf for PDF reports (unpacked into tools/ by scripts/setup.sh). Keep this file ASCII: Odoo reads it with the system code page.
+bin_path = tools/wkhtmltox/bin
