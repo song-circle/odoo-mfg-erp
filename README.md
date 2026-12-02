@@ -22,7 +22,7 @@ scripts/start.sh   # http://localhost:8069  (admin / admin)
 scripts/stop.sh    # PostgreSQL 끄기 (Odoo는 Ctrl+C)
 ```
 
-`erp_kr`은 가상의 한국 전자부품 회사(원화, 한국 계정과목 `l10n_kr`, 부가세 별도 가격)입니다. 옛 ERP 데이터를 [이관 도구](migration/)로 옮기고, 수주·출하·청구 상황까지 만들어 둡니다. 처음부터 다시 만들려면 `scripts/setup_kr.sh --force`(서버를 끈 상태).
+`erp_kr`은 가상의 한국 전자부품 회사(원화, 한국 계정과목 `l10n_kr`, 부가세 별도 가격)입니다. 옛 ERP 데이터를 [이관 도구](migration/)로 옮기고, 수주·출하·청구 상황까지 만들어 둡니다. 처음부터 다시 만들려면 `scripts/setup_kr.sh --force`(서버를 끈 상태). 견적서·청구서 PDF 출력용 wkhtmltopdf도 `tools/`에 같이 받습니다([청구서 PDF 예시](docs/invoice-sample.pdf)).
 
 ![한국 회사 DB 판매 화면](docs/kr-order.png)
 
