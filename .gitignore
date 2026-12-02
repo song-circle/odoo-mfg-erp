@@ -1,0 +1,12 @@
+# 로컬 실행 환경 (scripts/setup.sh가 만듦)
+odoo/
+venv/
+tools/
+pgdata/
+filestore/
+odoo.conf
+# 연습 DB
+sql-drill/erp.db
+__pycache__/
+*.pyc
+sql-drill/mine.sql

@@ -1,0 +1,34 @@
+# odoo-mfg-erp
+
+전자부품 제조업을 가정한 **Odoo 19 ERP 커스터마이징** 작업 공간입니다. 업무 흐름(수주 → 출하 → 청구 → 입금, 구매 → 입고, 부품표 → 생산)을 SQL로 먼저 풀어 보고, 같은 로직을 Odoo 모듈로 옮깁니다.
+
+## 구성
+
+| 폴더 | 내용 | 상태 |
+|---|---|---|
+| [`sql-drill/`](sql-drill/) | 제조업 ERP SQL 16문제: 미출하 잔량, 납기 지연, 여신 한도, 채권 연령, 윈도우 함수, BOM 재귀 전개, 이관 검증. 샘플 DB 생성·자동 채점 포함 | ✅ |
+| `addons/order_watch/` | 납기 지연 수주 목록, 수주 확정 시 여신 한도 차단, 채권 연령 분석 보고서 | 🚧 개발 중 |
+| [`scripts/`](scripts/) | Windows에서 설치 없이 로컬 Odoo 띄우기(PostgreSQL 바이너리 + Odoo 소스 + venv) | ✅ |
+
+## 로컬 실행 (Windows, Git Bash)
+
+필요한 것: Python 3.10 이상, Git. 관리자 권한·Docker 없이 이 폴더 안에만 받습니다.
+
+```sh
+scripts/setup.sh   # 처음 한 번: PostgreSQL 18, Odoo 19 소스, venv, DB 'erp'(판매·재고·회계·제조·구매 + 데모 데이터)
+scripts/start.sh   # http://localhost:8069  (admin / admin)
+scripts/stop.sh    # PostgreSQL 끄기 (Odoo는 Ctrl+C)
+```
+
+SQL 연습만 하려면 Python만 있으면 됩니다.
+
+```sh
+cd sql-drill
+python -X utf8 build.py     # 샘플 DB(erp.db)
+python -X utf8 check.py     # mine.sql 채점
+```
+
+## 원칙
+- 금액·수량 계산 로직은 테스트로 검증합니다(SQL 연습은 정답 결과 비교, 모듈은 Odoo 테스트).
+- 표준 기능을 먼저 쓰고, 빈 곳만 모듈로 채웁니다. 예: Community 버전에는 채권 연령 분석 보고서가 없어서 SQL 뷰로 만듭니다.
+- 샘플 데이터는 모두 가상의 회사·거래처입니다.
