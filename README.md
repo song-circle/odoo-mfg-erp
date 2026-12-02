@@ -7,7 +7,7 @@
 | 폴더 | 내용 | 상태 |
 |---|---|---|
 | [`sql-drill/`](sql-drill/) | 제조업 ERP SQL 16문제: 미출하 잔량, 납기 지연, 여신 한도, 채권 연령, 윈도우 함수, BOM 재귀 전개, 이관 검증. 샘플 DB 생성·자동 채점 포함 | ✅ |
-| `addons/order_watch/` | 납기 지연 수주 목록, 수주 확정 시 여신 한도 차단, 채권 연령 분석 보고서 | 🚧 개발 중 |
+| [`addons/order_watch/`](addons/order_watch/) | 미출하·납기 지연 목록, 수주 확정 시 여신 한도 차단, 채권 연령 분석(SQL 뷰). 테스트 8개, 한국어 번역 | ✅ |
 | [`scripts/`](scripts/) | Windows에서 설치 없이 로컬 Odoo 띄우기(PostgreSQL 바이너리 + Odoo 소스 + venv) | ✅ |
 
 ## 로컬 실행 (Windows, Git Bash)
@@ -19,6 +19,8 @@ scripts/setup.sh   # 처음 한 번: PostgreSQL 18, Odoo 19 소스, venv, DB 'er
 scripts/start.sh   # http://localhost:8069  (admin / admin)
 scripts/stop.sh    # PostgreSQL 끄기 (Odoo는 Ctrl+C)
 ```
+
+내 모듈 설치: 앱 메뉴에서 `order_watch` 검색 후 설치, 또는 `./venv/Scripts/python.exe odoo/odoo-bin -c odoo.conf -d erp -i order_watch --stop-after-init`.
 
 SQL 연습만 하려면 Python만 있으면 됩니다.
 
@@ -32,3 +34,4 @@ python -X utf8 check.py     # mine.sql 채점
 - 금액·수량 계산 로직은 테스트로 검증합니다(SQL 연습은 정답 결과 비교, 모듈은 Odoo 테스트).
 - 표준 기능을 먼저 쓰고, 빈 곳만 모듈로 채웁니다. 예: Community 버전에는 채권 연령 분석 보고서가 없어서 SQL 뷰로 만듭니다.
 - 샘플 데이터는 모두 가상의 회사·거래처입니다.
+- 로컬 서버는 127.0.0.1에만 열립니다(데모 계정이 admin/admin이라 같은 네트워크에 노출하지 않음).
