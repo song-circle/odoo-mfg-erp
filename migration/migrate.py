@@ -5,7 +5,7 @@
   python -X utf8 migration/migrate.py verify     Odoo 값과 비교 → reports/verify.md (불일치가 있으면 종료 코드 1)
   python -X utf8 migration/migrate.py all        셋 다
 
-Odoo 접속: 환경변수 ODOO_URL(기본 http://127.0.0.1:8069), ODOO_DB(erp), ODOO_USER(admin), ODOO_PASSWORD(admin)
+Odoo 접속: 환경변수 ODOO_URL(기본 http://127.0.0.1:8069), ODOO_DB(erp_kr), ODOO_USER(admin), ODOO_PASSWORD(admin)
 """
 import os
 import sys
@@ -66,7 +66,7 @@ def write_verify(checks, diffs):
 
 def connect():
     from mig.odoo import Odoo
-    return Odoo(os.environ.get("ODOO_URL", "http://127.0.0.1:8069"), os.environ.get("ODOO_DB", "erp"),
+    return Odoo(os.environ.get("ODOO_URL", "http://127.0.0.1:8069"), os.environ.get("ODOO_DB", "erp_kr"),
                 os.environ.get("ODOO_USER", "admin"), os.environ.get("ODOO_PASSWORD", "admin"))
 
 

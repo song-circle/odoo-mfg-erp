@@ -15,7 +15,7 @@ python -X utf8 migration/migrate.py precheck          # Odoo 없이 점검만
 python -X utf8 migration/migrate.py all               # 점검 + 넣기 + 검증 (Odoo가 켜져 있어야 함)
 python -X utf8 -m unittest discover migration/tests   # 정제 규칙 테스트 9개
 ```
-접속 정보는 환경변수 `ODOO_URL`, `ODOO_DB`, `ODOO_USER`, `ODOO_PASSWORD`로 바꿉니다(기본값은 로컬 데모).
+접속 정보는 환경변수 `ODOO_URL`, `ODOO_DB`, `ODOO_USER`, `ODOO_PASSWORD`로 바꿉니다(기본값은 로컬 `erp_kr`). 한국 회사 DB를 만드는 `scripts/setup_kr.sh`가 이 도구로 데이터를 넣습니다.
 
 ## 옛 데이터에 일부러 넣은 문제와 처리 규칙
 
@@ -48,6 +48,7 @@ python -X utf8 -m unittest discover migration/tests   # 정제 규칙 테스트 
 - **다시 돌려도 안전하게.** 마스터는 외부 ID(`legacy.cust_C0001` 등)로 찾아 덮어씁니다. 재고는 목표 수량으로 맞춥니다. 이미 전기된 채권은 건너뜁니다. 그래서 이관 리허설을 여러 번 돌릴 수 있습니다.
 
 ## 한계 (실제 이관이라면 추가할 것)
+- Odoo 19는 `/jsonrpc`를 쓰면 경고를 남깁니다(Odoo 20에서 없어질 예정, 새 API는 `/json/2` + API 키). 이 도구는 접속 부분이 `mig/odoo.py` 한 파일에만 있어서 그 파일만 바꾸면 됩니다.
 - 채권은 송장마다 남은 금액만 옮깁니다. 원래 청구액과 입금 이력은 옮기지 않습니다.
 - 재고 원가(평가액)는 품목 표준원가만 옮깁니다. 로트·시리얼, 창고 구조, 미결 수주·발주는 범위 밖입니다.
 - 실제 이관에서는 리허설 → 현업 확인 → 컷오버 날짜 기준 최종 이관 순서로 진행합니다. 이 도구의 점검·검증 보고서를 각 단계의 확인 문서로 씁니다.

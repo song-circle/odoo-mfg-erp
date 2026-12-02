@@ -15,11 +15,12 @@ def _ref(odoo, module, names):
 def load(odoo, data, log=print):
     stats = {}
 
-    # 거래처
+    # 거래처 (국가를 한국으로 두면 kr_ui가 사업자등록번호를 000-00-00000으로 맞춘다)
+    kr = _ref(odoo, "base", ["kr"])["kr"]
     made = 0
     for code, c in data.customers.items():
         _, new = odoo.upsert(xid("cust", code), "res.partner", {
-            "name": c["name"], "ref": code, "vat": c["biz_no"], "is_company": True,
+            "name": c["name"], "ref": code, "vat": c["biz_no"], "country_id": kr, "is_company": True,
             "customer_rank": 1, "credit_limit": c["credit"],
         })
         made += new

@@ -84,7 +84,7 @@ class TestOrderWatch(TestSaleCommon):
         self._order(qty=1, price=600.0).action_confirm()  # 600 <= 1000
 
         second = self._order(qty=1, price=500.0)  # 600 + 500 > 1000
-        with self.assertRaisesRegex(UserError, 'Credit limit exceeded'):
+        with self.assertRaisesRegex(UserError, '1,100'):  # 600 + 500, 화면 언어와 상관없이 합계로 확인
             second.action_confirm()
         self.assertEqual(second.state, 'draft')
 

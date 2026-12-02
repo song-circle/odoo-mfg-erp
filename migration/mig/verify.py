@@ -2,6 +2,7 @@
 
 건수만 보지 않고 금액·수량을 키별로 맞춰 본다. 다른 것은 하나씩 목록으로 남긴다.
 """
+import re
 from collections import defaultdict
 
 
@@ -26,7 +27,7 @@ def verify(odoo, data):
         if not r:
             diffs.append(("거래처", code, "없음", "Odoo에 없음"))
             bad += 1
-        elif not _close(r["credit_limit"], c["credit"]) or (r["vat"] or "") != c["biz_no"]:
+        elif not _close(r["credit_limit"], c["credit"]) or re.sub(r"\D", "", r["vat"] or "") != c["biz_no"]:
             diffs.append(("거래처", code, f"한도 {c['credit']:,} / {c['biz_no']}", f"한도 {r['credit_limit']:,.0f} / {r['vat']}"))
             bad += 1
     check("거래처 한도·사업자번호 불일치", 0, bad)
