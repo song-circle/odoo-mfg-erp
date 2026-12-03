@@ -1,0 +1,470 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* lot_trace
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 02:16+0000\n"
+"PO-Revision-Date: 2026-12-03 02:16+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: lot_trace
+#. odoo-python
+#: code:addons/lot_trace/models/lot_trace.py:0
+msgid ""
+"%(qty)s units are reserved for deliveries or manufacturing and were not "
+"moved. Unreserve them and press Quarantine again."
+msgstr "%(qty)s개는 출하·제조에 예약돼 있어 옮기지 않았습니다. 예약을 풀고 격리를 다시 누르세요."
+
+#. module: lot_trace
+#: model:ir.model.fields,help:lot_trace.field_lt_case_affected__level
+msgid "0 = the suspect lot, 1 = made directly from it, ..."
+msgstr "0 = 의심 로트, 1 = 그 로트로 바로 만든 로트, ..."
+
+#. module: lot_trace
+#: model:ir.model.fields,help:lot_trace.field_lt_case_cause__level
+msgid ""
+"1 = a direct component of a complaint lot, 2 = one level further down, ..."
+msgstr "1 = 신고 로트에 바로 들어간 부품, 2 = 그 아래 단계, ..."
+
+#. module: lot_trace
+#: model_terms:ir.ui.view,arch_db:lot_trace.view_production_lot_form_lt
+msgid "<span class=\"o_stat_text\">Quality Case</span>"
+msgstr "<span class=\"o_stat_text\">품질 조사</span>"
+
+#. module: lot_trace
+#. odoo-python
+#: code:addons/lot_trace/models/lot_trace.py:0
+msgid "A quarantine transfer is already open: %s"
+msgstr "아직 끝나지 않은 격리 이동이 있습니다: %s"
+
+#. module: lot_trace
+#. odoo-python
+#: code:addons/lot_trace/models/lot_trace.py:0
+msgid "Add the lots customers complained about first."
+msgstr "고객이 불량을 신고한 로트를 먼저 넣으세요."
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case__affected_lot_count
+msgid "Affected Lot Count"
+msgstr "영향 로트 수"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case__affected_ids
+#: model_terms:ir.ui.view,arch_db:lot_trace.view_lt_case_form
+msgid "Affected Lots"
+msgstr "영향 로트"
+
+#. module: lot_trace
+#: model:ir.model.fields,help:lot_trace.field_lt_case__stock_lot_count
+msgid "Affected lots still on hand outside quarantine."
+msgstr "격리되지 않고 재고에 남은 영향 로트 수."
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_affected__case_id
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_cause__case_id
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_shipment__case_id
+msgid "Case"
+msgstr "조사"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case__cause_ids
+#: model_terms:ir.ui.view,arch_db:lot_trace.view_lt_case_form
+msgid "Cause Candidates"
+msgstr "원인 후보"
+
+#. module: lot_trace
+#. odoo-python
+#: code:addons/lot_trace/models/lot_trace.py:0
+msgid ""
+"Choose the suspect lot first, or press Use as Cause on a cause candidate."
+msgstr "의심 로트를 먼저 고르세요. 원인 후보에서 '원인으로 지정'을 눌러도 됩니다."
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case__company_id
+msgid "Company"
+msgstr "회사"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case__complaint_lot_ids
+msgid "Complaint Lots"
+msgstr "불량 신고 로트"
+
+#. module: lot_trace
+#: model_terms:ir.ui.view,arch_db:lot_trace.view_lt_case_form
+msgid ""
+"Create an internal transfer that moves the affected lots on hand to "
+"quarantine?"
+msgstr "재고에 남은 영향 로트를 격리 위치로 옮기는 내부 이동을 만들까요?"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case__create_uid
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_affected__create_uid
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_cause__create_uid
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_shipment__create_uid
+msgid "Created by"
+msgstr "작성자"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case__create_date
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_affected__create_date
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_cause__create_date
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_shipment__create_date
+msgid "Created on"
+msgstr "작성일"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_shipment__partner_id
+msgid "Customer"
+msgstr "고객"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case__customer_count
+#: model_terms:ir.ui.view,arch_db:lot_trace.view_lt_case_form
+msgid "Customers"
+msgstr "고객"
+
+#. module: lot_trace
+#: model:ir.model.fields,help:lot_trace.field_lt_case_affected__uom_id
+#: model:ir.model.fields,help:lot_trace.field_lt_case_shipment__uom_id
+msgid "Default unit of measure used for all stock operations."
+msgstr "모든 재고 작업에 쓰는 기본 단위."
+
+#. module: lot_trace
+#: model:ir.model.fields,help:lot_trace.field_lt_case_affected__shipped_qty
+msgid "Delivered to customers, returns subtracted."
+msgstr "고객에게 출하한 수량(반품 뺌)."
+
+#. module: lot_trace
+#: model:ir.model.fields,help:lot_trace.field_lt_case_shipment__qty
+msgid "Delivered, returns subtracted."
+msgstr "출하 수량(반품 뺌)."
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_shipment__pickings
+msgid "Deliveries"
+msgstr "출하 문서"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case__display_name
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_affected__display_name
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_cause__display_name
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_shipment__display_name
+#: model:ir.model.fields,field_description:lot_trace.field_stock_location__display_name
+#: model:ir.model.fields,field_description:lot_trace.field_stock_lot__display_name
+msgid "Display Name"
+msgstr "표시 이름"
+
+#. module: lot_trace
+#: model:ir.model.fields.selection,name:lot_trace.selection__lt_case__state__draft
+msgid "Draft"
+msgstr "초안"
+
+#. module: lot_trace
+#: model_terms:ir.actions.act_window,help:lot_trace.action_lt_case
+msgid ""
+"Enter the lots customers complained about. The case finds the component lot they share,\n"
+"                then every lot made from it, the customers it went to and the stock to quarantine."
+msgstr "고객이 불량을 신고한 로트를 넣으세요. 그 로트들이 함께 쓴 부품 로트를 찾고, 그 로트로 만든 모든 로트와 출하된 고객, 격리할 재고를 보여 줍니다."
+
+#. module: lot_trace
+#: model:ir.model.fields,help:lot_trace.field_lt_case_cause__in_all
+msgid "Every complaint lot contains this lot."
+msgstr "모든 신고 로트에 이 로트가 들어 있습니다."
+
+#. module: lot_trace
+#: model_terms:ir.ui.view,arch_db:lot_trace.view_lt_case_form
+msgid "Find Common Cause"
+msgstr "공통 원인 찾기"
+
+#. module: lot_trace
+#: model:ir.model.fields,help:lot_trace.field_stock_location__lt_quarantine
+msgid ""
+"Holds lots under a quality case. It sits outside the warehouse stock, so "
+"nothing here is reserved for deliveries or manufacturing."
+msgstr "품질 조사 중인 로트를 두는 곳. 창고 재고(Stock) 밖이라 출하·제조 예약에 잡히지 않습니다."
+
+#. module: lot_trace
+#: model:ir.model.fields,help:lot_trace.field_lt_case_cause__complaint_count
+msgid "How many complaint lots contain this lot."
+msgstr "이 로트가 들어간 신고 로트 수."
+
+#. module: lot_trace
+#: model:ir.model.fields,help:lot_trace.field_lt_case_cause__used_in_count
+msgid ""
+"How many lots were made from this lot. The smaller, the narrower the recall."
+msgstr "이 로트로 만든 로트 수. 적을수록 리콜 범위가 좁습니다."
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case__id
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_affected__id
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_cause__id
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_shipment__id
+#: model:ir.model.fields,field_description:lot_trace.field_stock_location__id
+#: model:ir.model.fields,field_description:lot_trace.field_stock_lot__id
+msgid "ID"
+msgstr "ID"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_cause__in_all
+msgid "In All"
+msgstr "모두 포함"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_cause__complaint_count
+msgid "In Complaint Lots"
+msgstr "신고 포함"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_affected__quarantine_qty
+msgid "In Quarantine"
+msgstr "격리 중"
+
+#. module: lot_trace
+#: model:ir.model.fields,help:lot_trace.field_lt_case_affected__on_hand_qty
+msgid "In internal locations outside quarantine."
+msgstr "격리 위치를 뺀 내부 위치의 재고."
+
+#. module: lot_trace
+#: model:ir.model,name:lot_trace.model_stock_location
+msgid "Inventory Locations"
+msgstr "재고 위치"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_shipment__last_date
+msgid "Last Delivery"
+msgstr "마지막 출하"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case__write_uid
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_affected__write_uid
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_cause__write_uid
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_shipment__write_uid
+msgid "Last Updated by"
+msgstr "최근 수정자"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case__write_date
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_affected__write_date
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_cause__write_date
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_shipment__write_date
+msgid "Last Updated on"
+msgstr "최근 수정일"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_affected__level
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_cause__level
+msgid "Level"
+msgstr "단계"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_affected__lot_id
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_cause__lot_id
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_shipment__lot_id
+msgid "Lot"
+msgstr "로트"
+
+#. module: lot_trace
+#: model:ir.model,name:lot_trace.model_lt_case_affected
+msgid "Lot Trace Affected Lot"
+msgstr "로트 추적 영향 로트"
+
+#. module: lot_trace
+#: model:ir.model,name:lot_trace.model_lt_case
+msgid "Lot Trace Case"
+msgstr "로트 추적 품질 조사"
+
+#. module: lot_trace
+#: model:ir.model,name:lot_trace.model_lt_case_cause
+msgid "Lot Trace Cause Candidate"
+msgstr "로트 추적 원인 후보"
+
+#. module: lot_trace
+#: model:ir.model,name:lot_trace.model_lt_case_shipment
+msgid "Lot Trace Shipment"
+msgstr "로트 추적 출하"
+
+#. module: lot_trace
+#: model:ir.model,name:lot_trace.model_stock_lot
+msgid "Lot/Serial"
+msgstr "로트/일련번호"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_cause__used_in_count
+msgid "Lots Made From It"
+msgstr "파생 로트"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case__stock_lot_count
+#: model_terms:ir.ui.view,arch_db:lot_trace.view_lt_case_form
+msgid "Lots in Stock"
+msgstr "재고 남은 로트"
+
+#. module: lot_trace
+#: model:ir.model.fields,help:lot_trace.field_lt_case__complaint_lot_ids
+msgid "Lots of the finished products customers reported as defective."
+msgstr "고객이 불량을 신고한 완제품 로트."
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case__name
+msgid "Name"
+msgstr "이름"
+
+#. module: lot_trace
+#. odoo-python
+#: code:addons/lot_trace/models/lot_trace.py:0
+msgid "New"
+msgstr "새로 만들기"
+
+#. module: lot_trace
+#. odoo-python
+#: code:addons/lot_trace/models/lot_trace.py:0
+msgid ""
+"No component lots found. Were these lots made by manufacturing orders with "
+"lot-tracked components?"
+msgstr "부품 로트를 찾지 못했습니다. 로트 관리 부품으로 제조 오더에서 만든 로트가 맞나요?"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case__note
+#: model_terms:ir.ui.view,arch_db:lot_trace.view_lt_case_form
+msgid "Notes"
+msgstr "메모"
+
+#. module: lot_trace
+#. odoo-python
+#: code:addons/lot_trace/models/lot_trace.py:0
+msgid "Nothing to move: no affected lot is on hand, or all of it is reserved."
+msgstr "옮길 것이 없습니다. 재고에 남은 영향 로트가 없거나 모두 예약돼 있습니다."
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_affected__on_hand_qty
+msgid "On Hand"
+msgstr "재고"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case__suspect_product_id
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_affected__product_id
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_cause__product_id
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_shipment__product_id
+msgid "Product"
+msgstr "품목"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_cause__purchase_id
+msgid "Purchase Order"
+msgstr "구매 발주"
+
+#. module: lot_trace
+#: model:ir.actions.act_window,name:lot_trace.action_lt_case
+#: model:ir.ui.menu,name:lot_trace.menu_lt_case
+msgid "Quality Cases"
+msgstr "품질 조사"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_shipment__qty
+msgid "Quantity"
+msgstr "수량"
+
+#. module: lot_trace
+#. odoo-python
+#: code:addons/lot_trace/models/lot_trace.py:0
+#: model:ir.model.fields,field_description:lot_trace.field_stock_location__lt_quarantine
+#: model_terms:ir.ui.view,arch_db:lot_trace.view_lt_case_form
+msgid "Quarantine"
+msgstr "격리"
+
+#. module: lot_trace
+#: model:ir.model.fields.selection,name:lot_trace.selection__lt_case__state__quarantine
+msgid "Quarantine Requested"
+msgstr "격리 요청"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case__quarantine_picking_id
+msgid "Quarantine Transfer"
+msgstr "격리 이동"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_cause__receipt_date
+msgid "Received"
+msgstr "입고일"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_shipment__sale_id
+msgid "Sales Order"
+msgstr "수주"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_affected__shipped_qty
+msgid "Shipped"
+msgstr "출하"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case__shipment_ids
+#: model_terms:ir.ui.view,arch_db:lot_trace.view_lt_case_form
+msgid "Shipped To"
+msgstr "출하처"
+
+#. module: lot_trace
+#: model_terms:ir.actions.act_window,help:lot_trace.action_lt_case
+msgid "Start a quality case"
+msgstr "품질 조사를 시작하세요"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case__state
+msgid "State"
+msgstr "상태"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case__suspect_lot_id
+msgid "Suspect Lot"
+msgstr "의심 로트"
+
+#. module: lot_trace
+#: model_terms:ir.ui.view,arch_db:lot_trace.view_lt_case_form
+msgid "Symptoms, test results, what the vendor said..."
+msgstr "증상, 시험 결과, 공급사 답변..."
+
+#. module: lot_trace
+#: model:ir.model.fields,help:lot_trace.field_lt_case__suspect_lot_id
+msgid ""
+"The lot believed to cause the defect. Pick one from the cause candidates or "
+"enter it."
+msgstr "불량 원인으로 보는 로트. 원인 후보에서 고르거나 직접 넣습니다."
+
+#. module: lot_trace
+#: model_terms:ir.ui.view,arch_db:lot_trace.view_lt_case_form
+msgid "Trace Impact"
+msgstr "영향 범위 계산"
+
+#. module: lot_trace
+#: model:ir.model.fields.selection,name:lot_trace.selection__lt_case__state__traced
+msgid "Traced"
+msgstr "추적 완료"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case__traced_at
+msgid "Traced At"
+msgstr "추적 시각"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_affected__uom_id
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_shipment__uom_id
+msgid "Unit"
+msgstr "단위"
+
+#. module: lot_trace
+#: model_terms:ir.ui.view,arch_db:lot_trace.view_lt_case_form
+msgid "Use as Cause"
+msgstr "원인으로 지정"
+
+#. module: lot_trace
+#: model:ir.model.fields,field_description:lot_trace.field_lt_case_cause__vendor_id
+msgid "Vendor"
+msgstr "공급사"

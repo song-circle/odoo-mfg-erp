@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_lt_case_form" model="ir.ui.view">
+        <field name="name">lt.case.form</field>
+        <field name="model">lt.case</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_find_cause" type="object" string="Find Common Cause"
+                            class="btn-primary" invisible="suspect_lot_id or not complaint_lot_ids"/>
+                    <button name="action_find_cause" type="object" string="Find Common Cause"
+                            invisible="not suspect_lot_id or not complaint_lot_ids"/>
+                    <button name="action_trace_impact" type="object" string="Trace Impact"
+                            class="btn-primary" invisible="not suspect_lot_id"/>
+                    <button name="action_quarantine" type="object" string="Quarantine"
+                            invisible="state == 'draft' or not stock_lot_count"
+                            confirm="Create an internal transfer that moves the affected lots on hand to quarantine?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-cubes" disabled="1">
+                            <field name="affected_lot_count" widget="statinfo" string="Affected Lots"/>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-users" disabled="1">
+                            <field name="customer_count" widget="statinfo" string="Customers"/>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-archive" disabled="1">
+                            <field name="stock_lot_count" widget="statinfo" string="Lots in Stock"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="complaint_lot_ids" widget="many2many_tags"
+                                   options="{'no_create': True}"/>
+                            <field name="suspect_lot_id" options="{'no_create': True}"/>
+                            <field name="suspect_product_id" invisible="not suspect_lot_id"/>
+                        </group>
+                        <group>
+                            <field name="quarantine_picking_id" invisible="not quarantine_picking_id"/>
+                            <field name="traced_at" invisible="not traced_at"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Cause Candidates" name="causes">
+                            <field name="cause_ids">
+                                <list decoration-bf="in_all" decoration-muted="not in_all">
+                                    <field name="in_all" column_invisible="True"/>
+                                    <field name="product_id"/>
+                                    <field name="lot_id"/>
+                                    <field name="level"/>
+                                    <field name="complaint_count"/>
+                                    <field name="used_in_count"/>
+                                    <field name="vendor_id"/>
+                                    <field name="purchase_id" optional="show"/>
+                                    <field name="receipt_date" optional="show"/>
+                                    <button name="action_use_as_cause" type="object" string="Use as Cause"
+                                            icon="fa-crosshairs"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Shipped To" name="shipments">
+                            <field name="shipment_ids">
+                                <list>
+                                    <field name="partner_id"/>
+                                    <field name="product_id"/>
+                                    <field name="lot_id"/>
+                                    <field name="sale_id"/>
+                                    <field name="qty"/>
+                                    <field name="uom_id" optional="hide"/>
+                                    <field name="last_date"/>
+                                    <field name="pickings" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Affected Lots" name="affected">
+                            <field name="affected_ids">
+                                <list decoration-danger="on_hand_qty &gt; 0">
+                                    <field name="level"/>
+                                    <field name="product_id"/>
+                                    <field name="lot_id"/>
+                                    <field name="shipped_qty"/>
+                                    <field name="on_hand_qty"/>
+                                    <field name="quarantine_qty"/>
+                                    <field name="uom_id" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Symptoms, test results, what the vendor said..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_lt_case_list" model="ir.ui.view">
+        <field name="name">lt.case.list</field>
+        <field name="model">lt.case</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="complaint_lot_ids" widget="many2many_tags"/>
+                <field name="suspect_lot_id"/>
+                <field name="suspect_product_id"/>
+                <field name="affected_lot_count"/>
+                <field name="customer_count"/>
+                <field name="stock_lot_count"/>
+                <field name="state" widget="badge" decoration-info="state == 'traced'" decoration-warning="state == 'quarantine'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_lt_case" model="ir.actions.act_window">
+        <field name="name">Quality Cases</field>
+        <field name="res_model">lt.case</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('company_id', 'in', allowed_company_ids)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Start a quality case</p>
+            <p>Enter the lots customers complained about. The case finds the component lot they share,
+                then every lot made from it, the customers it went to and the stock to quarantine.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_lt_case" name="Quality Cases" parent="stock.menu_stock_inventory_control"
+              action="action_lt_case" sequence="50" groups="stock.group_production_lot"/>
+
+    <!-- 로트 화면에서 바로 조사 시작 -->
+    <record id="view_production_lot_form_lt" model="ir.ui.view">
+        <field name="name">stock.lot.form.lot_trace</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_lt_open_case" type="object" icon="fa-search" class="oe_stat_button">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Quality Case</span>
+                    </div>
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_lt_case_user,lt.case user,model_lt_case,stock.group_stock_user,1,1,1,1
+access_lt_case_cause_user,lt.case.cause user,model_lt_case_cause,stock.group_stock_user,1,1,1,1
+access_lt_case_affected_user,lt.case.affected user,model_lt_case_affected,stock.group_stock_user,1,1,1,1
+access_lt_case_shipment_user,lt.case.shipment user,model_lt_case_shipment,stock.group_stock_user,1,1,1,1

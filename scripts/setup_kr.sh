@@ -23,7 +23,7 @@ $ODOO -i base --load-language=ko_KR --stop-after-init
 echo "2/5 한국 회사로 설정"
 ./venv/Scripts/python.exe odoo/odoo-bin shell -c odoo.conf -d "$DB" --no-http < scripts/kr_company.py
 echo "3/5 판매·재고·회계(한국 계정과목)·제조·구매 + 내 모듈"
-$ODOO -i sale_management,stock,account,mrp,purchase,kr_ui,order_watch,material_plan --stop-after-init
+$ODOO -i sale_management,stock,account,mrp,purchase,kr_ui,order_watch,material_plan,lot_trace --stop-after-init
 tools/pgsql/bin/psql.exe -p 5433 -U odoo -d "$DB" -c "update res_company set account_use_credit_limit = true"
 echo "4/5 옛 ERP 데이터 이관 (Odoo 서버를 잠깐 띄움)"
 $ODOO --http-port=8071 &
@@ -32,7 +32,8 @@ until curl -s -o /dev/null http://127.0.0.1:8071/web/login; do sleep 2; done
 ODOO_URL=http://127.0.0.1:8071 ODOO_DB=$DB python -X utf8 migration/legacy/build_legacy.py
 ODOO_URL=http://127.0.0.1:8071 ODOO_DB=$DB python -X utf8 migration/migrate.py all
 kill $PID
-echo "5/5 영업 상황(수주·출하·청구)과 자재 소요 계획(공급사, 큰 수주)"
+echo "5/5 영업 상황(수주·출하·청구), 자재 소요 계획(공급사, 큰 수주), 로트 추적 이력"
 ./venv/Scripts/python.exe odoo/odoo-bin shell -c odoo.conf -d "$DB" --no-http < scripts/demo_kr.py
 ./venv/Scripts/python.exe odoo/odoo-bin shell -c odoo.conf -d "$DB" --no-http < scripts/demo_plan.py
+./venv/Scripts/python.exe odoo/odoo-bin shell -c odoo.conf -d "$DB" --no-http < scripts/demo_lots.py
 echo "끝. scripts/start.sh → http://localhost:8069 (admin / admin)"
