@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sl_ledger_user,sl.ledger user,model_sl_ledger,stock.group_stock_user,1,1,1,1
+access_sl_ledger_line_user,sl.ledger.line user,model_sl_ledger_line,stock.group_stock_user,1,1,1,1

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sl_ledger_form" model="ir.ui.view">
+        <field name="name">sl.ledger.form</field>
+        <field name="model">sl.ledger</field>
+        <field name="arch" type="xml">
+            <form string="Stock Ledger">
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="company_id" invisible="1"/>
+                        <field name="warehouse_id" options="{'no_create': True}"/>
+                        <field name="categ_id" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_compute" type="object" string="View" class="btn-primary"/>
+                    <button name="action_print" type="object" string="Print PDF"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sl_ledger" model="ir.actions.act_window">
+        <field name="name">Stock Ledger</field>
+        <field name="res_model">sl.ledger</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_sl_ledger_line_list" model="ir.ui.view">
+        <field name="name">sl.ledger.line.list</field>
+        <field name="model">sl.ledger.line</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false" decoration-danger="diff_qty != 0">
+                <field name="currency_id" column_invisible="True"/>
+                <field name="product_id" width="220"/>
+                <field name="uom_id" optional="hide"/>
+                <field name="opening_qty" digits="[16,0]" sum="Total"/>
+                <field name="opening_value" sum="Total" optional="hide"/>
+                <field name="in_purchase" digits="[16,0]" sum="Total"/>
+                <field name="in_production" digits="[16,0]" sum="Total"/>
+                <field name="in_return" digits="[16,0]" sum="Total"/>
+                <field name="in_other" digits="[16,0]" sum="Total"/>
+                <field name="in_value" sum="Total" optional="hide"/>
+                <field name="out_sale" digits="[16,0]" sum="Total"/>
+                <field name="out_production" digits="[16,0]" sum="Total"/>
+                <field name="out_other" digits="[16,0]" sum="Total"/>
+                <field name="out_value" sum="Total" optional="hide"/>
+                <field name="closing_qty" digits="[16,0]" sum="Total"/>
+                <field name="closing_value" sum="Total"/>
+                <field name="onhand_qty" digits="[16,0]" optional="hide"/>
+                <field name="diff_qty" digits="[16,0]" sum="Total" decoration-bf="diff_qty != 0"/>
+                <button name="action_open_moves" type="object" string="Moves" icon="fa-list" invisible="not has_activity"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sl_ledger_line_search" model="ir.ui.view">
+        <field name="name">sl.ledger.line.search</field>
+        <field name="model">sl.ledger.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/>
+                <field name="categ_id"/>
+                <filter name="with_activity" string="Moved in Period" domain="[('has_activity', '=', True)]"/>
+                <filter name="with_diff" string="Difference" domain="[('diff_qty', '!=', 0)]"/>
+                <group>
+                    <filter name="by_categ" string="Category" context="{'group_by': 'categ_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <menuitem id="menu_sl_ledger" name="Stock Ledger" parent="stock.menu_warehouse_report"
+              action="action_sl_ledger" sequence="6"/>
+</odoo>

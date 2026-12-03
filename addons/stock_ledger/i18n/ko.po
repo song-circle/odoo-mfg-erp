@@ -1,0 +1,346 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* stock_ledger
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 04:51+0000\n"
+"PO-Revision-Date: 2026-12-03 04:51+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: stock_ledger
+#: model:ir.actions.report,print_report_name:stock_ledger.action_report_stock_ledger
+msgid "'Stock Ledger %s ~ %s' % (object.date_from, object.date_to)"
+msgstr "'재고 수불부 %s ~ %s' % (object.date_from, object.date_to)"
+
+#. module: stock_ledger
+#: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_ledger_form
+msgid "Cancel"
+msgstr "취소"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__categ_id
+#: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_ledger_line_search
+msgid "Category"
+msgstr "품목군"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__closing_qty
+#: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
+msgid "Closing"
+msgstr "기말"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__closing_value
+msgid "Closing Value"
+msgstr "기말 금액"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__company_id
+msgid "Company"
+msgstr "회사"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__create_uid
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__create_uid
+msgid "Created by"
+msgstr "작성자"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__create_date
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__create_date
+msgid "Created on"
+msgstr "작성일"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__currency_id
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__currency_id
+msgid "Currency"
+msgstr "통화"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__in_return
+#: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
+msgid "Customer Return"
+msgstr "반품 입고"
+
+#. module: stock_ledger
+#: model:ir.model.fields,help:stock_ledger.field_sl_ledger_line__uom_id
+msgid "Default unit of measure used for all stock operations."
+msgstr "모든 재고 작업에 쓰는 기본 단위."
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__out_sale
+#: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
+msgid "Delivered"
+msgstr "판매 출고"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__diff_qty
+#: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
+#: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_ledger_line_search
+msgid "Difference"
+msgstr "차이"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__display_name
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__display_name
+msgid "Display Name"
+msgstr "표시 이름"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__date_from
+msgid "From"
+msgstr "시작일"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__has_activity
+msgid "Has Activity"
+msgstr "수불 있음"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__id
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: stock_ledger
+#: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
+msgid "In"
+msgstr "입고"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__in_value
+msgid "In Value"
+msgstr "입고 금액"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__default_code
+msgid "Internal Reference"
+msgstr "품목 코드"
+
+#. module: stock_ledger
+#: model:ir.model.fields,help:stock_ledger.field_sl_ledger_line__in_other
+msgid "Inventory adjustments and receipts from outside the warehouse"
+msgstr "재고 조정(+)과 창고 밖에서 들어온 것"
+
+#. module: stock_ledger
+#: model:ir.model.fields,help:stock_ledger.field_sl_ledger_line__out_other
+msgid ""
+"Inventory adjustments, scrap, vendor returns and transfers out of the "
+"warehouse"
+msgstr "재고 조정(−), 폐기, 공급사 반품, 다른 창고로 보낸 것"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__write_uid
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__write_uid
+msgid "Last Updated by"
+msgstr "최근 수정자"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__write_date
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__write_date
+msgid "Last Updated on"
+msgstr "최근 수정일"
+
+#. module: stock_ledger
+#: model:ir.model.fields,help:stock_ledger.field_sl_ledger__warehouse_id
+msgid ""
+"Leave empty for every warehouse of the company. Transfers between warehouses"
+" then do not count."
+msgstr "비우면 회사의 모든 창고. 이때 창고끼리 옮긴 것은 수불에 넣지 않습니다."
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__ledger_id
+msgid "Ledger"
+msgstr "수불부"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__line_ids
+msgid "Line"
+msgstr "줄"
+
+#. module: stock_ledger
+#: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_ledger_line_search
+msgid "Moved in Period"
+msgstr "기간 중 수불 있음"
+
+#. module: stock_ledger
+#: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_ledger_line_list
+msgid "Moves"
+msgstr "이동 내역"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__onhand_qty
+msgid "On Hand"
+msgstr "현재고"
+
+#. module: stock_ledger
+#: model:ir.model.fields,help:stock_ledger.field_sl_ledger_line__diff_qty
+msgid ""
+"On hand minus closing. Not zero means stock changed without a stock move."
+msgstr "현재고 − 기말. 0이 아니면 이동 기록 없이 재고가 바뀐 것입니다."
+
+#. module: stock_ledger
+#: model:ir.model.fields,help:stock_ledger.field_sl_ledger_line__onhand_qty
+msgid "On-hand quantity Odoo shows for the end date"
+msgstr "종료일 기준으로 Odoo가 보여 주는 재고 수량"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__opening_qty
+#: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
+msgid "Opening"
+msgstr "기초"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__opening_value
+msgid "Opening Value"
+msgstr "기초 금액"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__in_other
+#: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
+msgid "Other In"
+msgstr "기타 입고"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__out_other
+#: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
+msgid "Other Out"
+msgstr "기타 출고"
+
+#. module: stock_ledger
+#: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
+msgid "Out"
+msgstr "출고"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__out_value
+msgid "Out Value"
+msgstr "출고 금액"
+
+#. module: stock_ledger
+#: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_ledger_form
+msgid "Print PDF"
+msgstr "PDF 인쇄"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__in_production
+#: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
+msgid "Produced"
+msgstr "생산 입고"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__product_id
+#: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
+msgid "Product"
+msgstr "품목"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__categ_id
+msgid "Product Category"
+msgstr "품목군"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__in_purchase
+#: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
+msgid "Purchase"
+msgstr "구매 입고"
+
+#. module: stock_ledger
+#: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
+msgid "Qty"
+msgstr "수량"
+
+#. module: stock_ledger
+#: model:ir.actions.act_window,name:stock_ledger.action_sl_ledger
+#: model:ir.actions.report,name:stock_ledger.action_report_stock_ledger
+#: model:ir.model,name:stock_ledger.model_sl_ledger
+#: model:ir.ui.menu,name:stock_ledger.menu_sl_ledger
+#: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
+#: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_ledger_form
+msgid "Stock Ledger"
+msgstr "재고 수불부"
+
+#. module: stock_ledger
+#. odoo-python
+#: code:addons/stock_ledger/models/stock_ledger.py:0
+msgid "Stock Ledger %(start)s ~ %(end)s"
+msgstr "재고 수불부 %(start)s ~ %(end)s"
+
+#. module: stock_ledger
+#: model:ir.model,name:stock_ledger.model_sl_ledger_line
+msgid "Stock Ledger Line"
+msgstr "재고 수불부 줄"
+
+#. module: stock_ledger
+#. odoo-python
+#: code:addons/stock_ledger/models/stock_ledger.py:0
+msgid "The start date is after the end date."
+msgstr "시작일이 종료일보다 뒤입니다."
+
+#. module: stock_ledger
+#: model:ir.model.fields,help:stock_ledger.field_sl_ledger__categ_id
+msgid "This category and its subcategories."
+msgstr "이 품목군과 그 아래 품목군."
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__date_to
+msgid "To"
+msgstr "종료일"
+
+#. module: stock_ledger
+#: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
+#: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_ledger_line_list
+msgid "Total"
+msgstr "합계"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__in_qty
+msgid "Total In"
+msgstr "입고 계"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__out_qty
+msgid "Total Out"
+msgstr "출고 계"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__uom_id
+msgid "Unit"
+msgstr "단위"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__out_production
+#: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
+msgid "Used in Production"
+msgstr "생산 투입"
+
+#. module: stock_ledger
+#: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
+msgid "Value"
+msgstr "금액"
+
+#. module: stock_ledger
+#: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
+msgid ""
+"Values are the values Odoo put on each stock move. Difference = on hand at "
+"the end date − closing; not zero means stock changed without a stock move."
+msgstr "금액은 Odoo가 재고 이동마다 매긴 금액입니다. 차이 = 종료일 현재고 − 기말. 0이 아니면 이동 기록 없이 재고가 바뀐 것입니다."
+
+#. module: stock_ledger
+#: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_ledger_form
+msgid "View"
+msgstr "조회"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__warehouse_id
+msgid "Warehouse"
+msgstr "창고"

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_stock_ledger" model="report.paperformat">
+        <field name="name">A4 Landscape (Stock Ledger)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">20</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">12</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_stock_ledger" model="ir.actions.report">
+        <field name="name">Stock Ledger</field>
+        <field name="model">sl.ledger</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">stock_ledger.report_stock_ledger</field>
+        <field name="report_file">stock_ledger.report_stock_ledger</field>
+        <field name="print_report_name">'Stock Ledger %s ~ %s' % (object.date_from, object.date_to)</field>
+        <field name="paperformat_id" ref="paperformat_stock_ledger"/>
+    </record>
+
+    <template id="report_stock_ledger">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.internal_layout">
+                    <div class="page" style="font-size: 9px;">
+                        <h4>Stock Ledger</h4>
+                        <p>
+                            <span t-field="o.date_from"/> ~ <span t-field="o.date_to"/>
+                            <t t-if="o.warehouse_id"> · <span t-field="o.warehouse_id"/></t>
+                            <t t-if="o.categ_id"> · <span t-field="o.categ_id"/></t>
+                        </p>
+                        <t t-set="lines" t-value="o.line_ids"/>
+                        <table class="table table-sm table-bordered" style="table-layout: fixed;">
+                            <thead>
+                                <tr class="text-center">
+                                    <th rowspan="2" style="width: 16%;">Product</th>
+                                    <th colspan="2">Opening</th>
+                                    <th colspan="5">In</th>
+                                    <th colspan="4">Out</th>
+                                    <th colspan="2">Closing</th>
+                                    <th rowspan="2">Difference</th>
+                                </tr>
+                                <tr class="text-center">
+                                    <th>Qty</th><th>Value</th>
+                                    <th>Purchase</th><th>Produced</th><th>Customer Return</th><th>Other In</th><th>Value</th>
+                                    <th>Delivered</th><th>Used in Production</th><th>Other Out</th><th>Value</th>
+                                    <th>Qty</th><th>Value</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="lines" t-as="l" t-att-style="'color: #c00;' if l.diff_qty else None">
+                                    <td><span t-field="l.product_id"/></td>
+                                    <t t-foreach="o.report_fields()" t-as="f">
+                                        <td class="text-end" t-out="o.format_amount(l[f])"/>
+                                    </t>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr class="fw-bold">
+                                    <td>Total</td>
+                                    <t t-foreach="o.report_fields()" t-as="f">
+                                        <td class="text-end" t-out="o.format_amount(sum(lines.mapped(f)))"/>
+                                    </t>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <p>Values are the values Odoo put on each stock move. Difference = on hand at the end date − closing; not zero means stock changed without a stock move.</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -10,6 +10,7 @@
 | [`addons/order_watch/`](addons/order_watch/) | 미출하·납기 지연 목록, 수주 확정 시 여신 한도 차단, 채권 연령 분석(SQL 뷰). 테스트 8개, 한국어 번역 | ✅ |
 | [`addons/material_plan/`](addons/material_plan/) | 자재 소요 계획: 열린 수주를 BOM 모든 단계로 전개해 날짜별 순소요(가장 깊은 단계에서 한 번 계산), 리드타임을 거꾸로 빼서 발주 기한·늦음 표시, 공급사 최소 주문 수량, 견적 요청·제조 오더 만들기(두 번 눌러도 중복 없음), 기존 발주·제조 오더 재일정 메시지(앞당김·미룸·취소). 테스트 9개, 한국어 번역 | ✅ |
 | [`addons/lot_trace/`](addons/lot_trace/) | 로트 추적 품질 조사: 불량 신고 로트들이 함께 쓴 부품 로트 찾기(원인 후보, 범위 좁은 순), 의심 로트로 만든 모든 로트·출하 고객(반품 뺀 수량)·남은 재고, 격리 위치로 내부 이동 만들기. 테스트 6개, 한국어 번역 | ✅ |
+| [`addons/stock_ledger/`](addons/stock_ledger/) | 재고 수불부: 기간·창고별로 품목마다 기초 → 입고(구매·생산·반품·기타) → 출고(판매·생산 투입·기타) → 기말 수량·금액, 현재고와 맞는지 차이 칸, 근거 이동 내역, 가로 A4 PDF([예시](docs/stock-ledger-sample.pdf)). 테스트 6개, 한국어 번역 | ✅ |
 | [`addons/kr_ui/`](addons/kr_ui/) | 한국 사용 편의: 사업자등록번호 라벨·000-00-00000 형식, 부가세 별도 가격(B2B), 세금 이름 한국어. 테스트 5개 | ✅ |
 | [`migration/`](migration/) | 옛 ERP(SQLite) → Odoo 이관: 정제 규칙 8개와 점검 보고서, JSON-RPC 적재(다시 돌려도 안전), 거래처·품목·BOM·재고·채권 키별 검증 보고서. 테스트 9개 | ✅ |
 | [`scripts/`](scripts/) | Windows에서 설치 없이 로컬 Odoo 띄우기(PostgreSQL 바이너리 + Odoo 소스 + venv) | ✅ |
@@ -28,7 +29,7 @@ scripts/stop.sh    # PostgreSQL 끄기 (Odoo는 Ctrl+C)
 
 ![한국 회사 DB 판매 화면](docs/kr-order.png)
 
-Odoo 기본 영어 데모 DB도 볼 수 있습니다: `./venv/Scripts/python.exe odoo/odoo-bin -c odoo.conf -d erp -i sale_management,stock,account,mrp,purchase,order_watch,material_plan,lot_trace --with-demo --stop-after-init` 후 `ODOO_DB=erp scripts/start.sh`.
+Odoo 기본 영어 데모 DB도 볼 수 있습니다: `./venv/Scripts/python.exe odoo/odoo-bin -c odoo.conf -d erp -i sale_management,stock,account,mrp,purchase,order_watch,material_plan,lot_trace,stock_ledger --with-demo --stop-after-init` 후 `ODOO_DB=erp scripts/start.sh`.
 
 SQL 연습만 하려면 Python만 있으면 됩니다.
 
