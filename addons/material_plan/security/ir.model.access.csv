@@ -3,3 +3,5 @@ access_mp_plan_line_mrp,mp.plan.line mrp,model_mp_plan_line,mrp.group_mrp_user,1
 access_mp_plan_line_purchase,mp.plan.line purchase,model_mp_plan_line,purchase.group_purchase_user,1,1,1,1
 access_mp_plan_order_mrp,mp.plan.order mrp,model_mp_plan_order,mrp.group_mrp_user,1,1,1,1
 access_mp_plan_order_purchase,mp.plan.order purchase,model_mp_plan_order,purchase.group_purchase_user,1,1,1,1
+access_mp_plan_reschedule_mrp,mp.plan.reschedule mrp,model_mp_plan_reschedule,mrp.group_mrp_user,1,1,1,1
+access_mp_plan_reschedule_purchase,mp.plan.reschedule purchase,model_mp_plan_reschedule,purchase.group_purchase_user,1,1,1,1

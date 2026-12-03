@@ -28,6 +28,7 @@
                 <field name="vendor_id" optional="show"/>
                 <field name="lead_days" optional="show"/>
                 <field name="needed_by" optional="show"/>
+                <field name="reschedule_count" optional="show" invisible="not reschedule_count" decoration-warning="reschedule_count &gt; 0" decoration-bf="1"/>
                 <field name="computed_at" optional="hide"/>
             </list>
         </field>
@@ -122,4 +123,61 @@
 
     <menuitem id="menu_mp_plan_order" name="Planned Orders" parent="mrp.mrp_planning_menu_root"
               action="action_mp_plan_order" sequence="6"/>
+
+    <!-- 재일정 메시지: 이미 있는 발주·제조 오더를 당기기·미루기·취소 -->
+    <record id="view_mp_plan_reschedule_list" model="ir.ui.view">
+        <field name="name">mp.plan.reschedule.list</field>
+        <field name="model">mp.plan.reschedule</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false"
+                  decoration-danger="action == 'in'" decoration-muted="action == 'cancel'">
+                <field name="action" widget="badge"
+                       decoration-danger="action == 'in'" decoration-info="action == 'out'"/>
+                <field name="document"/>
+                <field name="product_id"/>
+                <field name="partner_id"/>
+                <field name="qty"/>
+                <field name="uom_id"/>
+                <field name="current_date"/>
+                <field name="new_date" decoration-bf="1"/>
+                <button name="action_open_document" type="object" string="Open" icon="fa-external-link"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mp_plan_reschedule_search" model="ir.ui.view">
+        <field name="name">mp.plan.reschedule.search</field>
+        <field name="model">mp.plan.reschedule</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/>
+                <field name="document"/>
+                <field name="partner_id"/>
+                <filter name="expedite" string="Expedite" domain="[('action', '=', 'in')]"/>
+                <filter name="postpone" string="Postpone" domain="[('action', '=', 'out')]"/>
+                <filter name="cancel" string="Cancel" domain="[('action', '=', 'cancel')]"/>
+                <group>
+                    <filter name="by_action" string="Action" context="{'group_by': 'action'}"/>
+                    <filter name="by_partner" string="Vendor" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mp_plan_reschedule" model="ir.actions.act_window">
+        <field name="name">Reschedule Messages</field>
+        <field name="res_model">mp.plan.reschedule</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="view_mp_plan_reschedule_search"/>
+        <field name="domain">[('company_id', 'in', allowed_company_ids)]</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No orders to reschedule</p>
+            <p>After Compute, existing purchase and manufacturing orders that arrive too late, too early
+                or are not needed are listed here.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_mp_plan_reschedule" name="Reschedule Messages" parent="mrp.mrp_planning_menu_root"
+              action="action_mp_plan_reschedule" sequence="7"/>
 </odoo>

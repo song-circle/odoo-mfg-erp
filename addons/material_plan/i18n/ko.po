@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 00:32+0000\n"
-"PO-Revision-Date: 2026-12-03 00:32+0000\n"
+"POT-Creation-Date: 2026-12-03 01:55+0000\n"
+"PO-Revision-Date: 2026-12-03 01:55+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -23,6 +23,19 @@ msgid ""
 msgstr "0 = 다른 품목의 부품으로 쓰이지 않음. 여러 단계에 쓰이는 부품은 가장 깊은 단계를 받습니다. 그래야 총 소요를 다 모은 뒤에 재고를 뺍니다."
 "0 = 다른 품목의 부품으로 쓰이지 않음. 여러 단계에 쓰이는 부품은 가장 깊은 단계를 받습니다. 그래야 총 소요를 다 모은 뒤에 재고를"
 " 뺍니다."
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_reschedule__action
+#: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_reschedule_search
+msgid "Action"
+msgstr "조치"
+
+#. module: material_plan
+#: model_terms:ir.actions.act_window,help:material_plan.action_mp_plan_reschedule
+msgid ""
+"After Compute, existing purchase and manufacturing orders that arrive too late, too early\n"
+"                or are not needed are listed here."
+msgstr "계산하면 이미 있는 구매 발주·제조 오더 중 너무 늦게·너무 일찍 들어오거나 필요 없는 것이 여기 나옵니다."
 
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__level
@@ -51,8 +64,15 @@ msgid ""
 msgstr "구매: 공급사 납품 리드타임. 생산: BOM의 제조 리드타임."
 
 #. module: material_plan
+#: model:ir.model.fields.selection,name:material_plan.selection__mp_plan_reschedule__action__cancel
+#: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_reschedule_search
+msgid "Cancel"
+msgstr "취소"
+
+#. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__company_id
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__company_id
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_reschedule__company_id
 msgid "Company"
 msgstr "회사"
 
@@ -87,26 +107,40 @@ msgstr "발주·제조 오더 만들기"
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__create_uid
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__create_uid
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_reschedule__create_uid
 msgid "Created by"
 msgstr "작성자"
 
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__create_date
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__create_date
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_reschedule__create_date
 msgid "Created on"
 msgstr "작성일"
 
 #. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_reschedule__current_date
+msgid "Current Date"
+msgstr "현재 입고일"
+
+#. module: material_plan
 #: model:ir.model.fields,help:material_plan.field_mp_plan_line__uom_id
 #: model:ir.model.fields,help:material_plan.field_mp_plan_order__uom_id
+#: model:ir.model.fields,help:material_plan.field_mp_plan_reschedule__uom_id
 msgid "Default unit of measure used for all stock operations."
 msgstr "모든 재고 작업에 쓰는 기본 단위."
 
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__display_name
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__display_name
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_reschedule__display_name
 msgid "Display Name"
 msgstr "표시 이름"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_reschedule__document
+msgid "Document"
+msgstr "문서"
 
 #. module: material_plan
 #: model:ir.model.fields,help:material_plan.field_mp_plan_line__rfq_qty
@@ -114,6 +148,26 @@ msgid ""
 "Draft requests for quotation. Counted as supply so the same shortage is not "
 "ordered twice."
 msgstr "견적 요청 초안. 공급으로 세기 때문에 같은 부족분을 두 번 발주하지 않습니다."
+
+#. module: material_plan
+#: model:ir.model.fields,help:material_plan.field_mp_plan_line__reschedule_count
+msgid ""
+"Existing purchase or manufacturing orders that should be expedited, "
+"postponed or cancelled."
+msgstr "당기거나 미루거나 취소할 기존 구매 발주·제조 오더 수."
+
+#. module: material_plan
+#: model:ir.model.fields.selection,name:material_plan.selection__mp_plan_reschedule__action__in
+#: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_reschedule_search
+msgid "Expedite"
+msgstr "앞당김"
+
+#. module: material_plan
+#: model:ir.model.fields,help:material_plan.field_mp_plan_reschedule__action
+msgid ""
+"Expedite: needed before it arrives. Postpone: not needed until the new date."
+" Cancel: not needed at all with the current demand."
+msgstr "앞당김: 입고일보다 먼저 필요합니다. 미룸: 새 날짜까지는 필요 없습니다. 취소: 지금 수요로는 아예 필요 없습니다."
 
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__first_need_date
@@ -129,6 +183,7 @@ msgstr "첫 부족일에서 리드타임을 뺀 날. 첫 발주(제조 시작)�
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__id
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__id
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_reschedule__id
 msgid "ID"
 msgstr "ID"
 
@@ -150,12 +205,14 @@ msgstr "내부 참조"
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__write_uid
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__write_uid
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_reschedule__write_uid
 msgid "Last Updated by"
 msgstr "최근 수정자"
 
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__write_date
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__write_date
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_reschedule__write_date
 msgid "Last Updated on"
 msgstr "최근 수정일"
 
@@ -174,6 +231,7 @@ msgstr "리드타임(일)"
 
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__line_id
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_reschedule__line_id
 msgid "Line"
 msgstr "줄"
 
@@ -221,6 +279,11 @@ msgid "Material Plan Planned Order"
 msgstr "자재 소요 계획 오더"
 
 #. module: material_plan
+#: model:ir.model,name:material_plan.model_mp_plan_reschedule
+msgid "Material Plan Reschedule Message"
+msgstr "자재 소요 계획 재일정 메시지"
+
+#. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__need_date
 msgid "Need Date"
 msgstr "필요일"
@@ -241,6 +304,16 @@ msgid "Needed by parent products that this plan proposes to make."
 msgstr "이 계획이 생산하자고 제안한 상위 품목에 들어갈 수량."
 
 #. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_reschedule__new_date
+msgid "New Date"
+msgstr "필요일(새 날짜)"
+
+#. module: material_plan
+#: model_terms:ir.actions.act_window,help:material_plan.action_mp_plan_reschedule
+msgid "No orders to reschedule"
+msgstr "일정을 바꿀 오더가 없습니다"
+
+#. module: material_plan
 #. odoo-python
 #: code:addons/material_plan/models/material_plan_line.py:0
 msgid "No vendor, not ordered: %s"
@@ -257,6 +330,11 @@ msgid ""
 "On Hand + Incoming - Outgoing + In RFQ - Planned Use, at the end of all "
 "known dates."
 msgstr "현재고 + 입고 예정 - 출고 예정 + 견적 요청 중 - 계획 소요(알려진 모든 날짜가 지난 뒤)."
+
+#. module: material_plan
+#: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_reschedule_list
+msgid "Open"
+msgstr "열기"
 
 #. module: material_plan
 #: model_terms:ir.actions.act_window,help:material_plan.action_mp_plan_line
@@ -299,6 +377,12 @@ msgid "Planned Use"
 msgstr "계획 소요"
 
 #. module: material_plan
+#: model:ir.model.fields.selection,name:material_plan.selection__mp_plan_reschedule__action__out
+#: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_reschedule_search
+msgid "Postpone"
+msgstr "미룸"
+
+#. module: material_plan
 #: model_terms:ir.actions.act_window,help:material_plan.action_mp_plan_line
 msgid "Press Compute"
 msgstr "계산을 누르세요"
@@ -306,6 +390,7 @@ msgstr "계산을 누르세요"
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__product_id
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__product_id
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_reschedule__product_id
 msgid "Product"
 msgstr "품목"
 
@@ -316,6 +401,7 @@ msgstr "예상 재고"
 
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__qty
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_reschedule__qty
 msgid "Quantity"
 msgstr "수량"
 
@@ -324,6 +410,33 @@ msgstr "수량"
 #: code:addons/material_plan/models/material_plan_line.py:0
 msgid "RFQs: %(rfqs)s. Manufacturing orders: %(mos)s."
 msgstr "견적 요청: %(rfqs)s. 제조 오더: %(mos)s."
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_reschedule__res_id
+msgid "Res"
+msgstr "문서 ID"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_reschedule__res_model
+msgid "Res Model"
+msgstr "문서 모델"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__reschedule_count
+msgid "Reschedule"
+msgstr "재일정"
+
+#. module: material_plan
+#: model:ir.actions.act_window,name:material_plan.action_mp_plan_reschedule
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__reschedule_ids
+#: model:ir.ui.menu,name:material_plan.menu_mp_plan_reschedule
+msgid "Reschedule Messages"
+msgstr "재일정 메시지"
+
+#. module: material_plan
+#: model:ir.model.fields,help:material_plan.field_mp_plan_reschedule__current_date
+msgid "Scheduled receipt date now."
+msgstr "지금 잡혀 있는 입고 예정일."
 
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__shortage_qty
@@ -345,6 +458,11 @@ msgid ""
 msgstr "날짜별로 찾은 부족의 합. 필요일보다 늦게 들어오는 공급은 그 부족을 메우지 못합니다."
 
 #. module: material_plan
+#: model:ir.model.fields,help:material_plan.field_mp_plan_reschedule__new_date
+msgid "The date it is actually needed."
+msgstr "실제로 필요한 날."
+
+#. module: material_plan
 #: model:ir.model.fields,help:material_plan.field_mp_plan_order__qty
 msgid ""
 "The shortage, raised to the vendor's minimum quantity for bought products."
@@ -358,19 +476,23 @@ msgstr "BOM이 돌고 있습니다(품목이 자기 자신의 부품): %s"
 
 #. module: material_plan
 #: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_order_list
+#: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_reschedule_list
 msgid "Total"
 msgstr "합계"
 
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__uom_id
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__uom_id
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_reschedule__uom_id
 msgid "Unit"
 msgstr "단위"
 
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__vendor_id
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__vendor_id
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_reschedule__partner_id
 #: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_line_search
 #: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_order_search
+#: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_reschedule_search
 msgid "Vendor"
 msgstr "공급사"

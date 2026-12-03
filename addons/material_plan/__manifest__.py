@@ -1,8 +1,8 @@
 {
     'name': 'Material Plan: Multi-level Shortage and Order Proposals',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.2.0',
     'category': 'Manufacturing/Manufacturing',
-    'summary': 'Time-phased net requirements through every BOM level, with order-by dates and purchase/manufacturing proposals',
+    'summary': 'Time-phased net requirements through every BOM level, order-by dates, purchase/manufacturing proposals and reschedule messages',
     'description': """
 Simple MRP run for a small manufacturer:
 
@@ -14,6 +14,8 @@ Simple MRP run for a small manufacturer:
   with its total requirement.
 * Draft RFQs count as supply, so pressing "Create Orders" twice does not order twice.
 * Buy lines respect the vendor's minimum quantity; make lines become confirmed manufacturing orders.
+* Reschedule messages: confirmed purchase and manufacturing orders that arrive too late are pulled in
+  before new orders are proposed; ones that arrive too early or are not needed are flagged to postpone or cancel.
 """,
     'depends': ['mrp', 'purchase_stock', 'sale_stock'],
     'data': [

@@ -4,7 +4,9 @@
 
 - 공급사 3곳(가상)과 원자재별 최소 주문 수량·리드타임
 - R016 온습도 센서 칩은 공급사를 일부러 비워 둔다(발주 만들기에서 '공급사 없음'으로 걸러지는지 보기)
-- 구리선 1.0mm(R004) 확정 발주 2000개(입고 예정). 그래도 모자란 280개가 최소 주문 1000개로 올라가는 것을 보여 준다
+- 구리선 1.0mm(R004) 확정 발주 2000개(입고 예정). 그래도 모자란 280개가 최소 주문 1000개로 올라가는 것을 보여 준다.
+  입고가 필요일보다 일러서 재일정 메시지에 '미룸'으로 나온다
+- PCB 필터 보드(R012) 확정 발주 1000개, 45일 뒤 입고. 필요일보다 늦어서 '앞당김'으로 나온다
 - 큰 수주 2건(F006 8000, F003 6000): 반제품·원자재까지 부족이 내려가게
 - 제조 리드타임: 완제품 3일, 반제품 2일
 - 마지막에 자재 소요 계획을 한 번 계산해 둔다
@@ -52,6 +54,17 @@ if not env['purchase.order.line'].search([('product_id', '=', copper.id), ('orde
     })
     po.button_confirm()
 
+# PCB 필터 보드(R012) 확정 발주 1000개가 45일 뒤에야 들어온다. 필요일(반제품·완제품 시작일)보다 늦어서
+# 재일정 메시지에 '앞당김'으로 나오고, 새 계획 오더는 그 1000개를 뺀 나머지만 제안된다.
+pcb = Product.search([('default_code', '=', 'R012')], limit=1)
+if not env['purchase.order.line'].search([('product_id', '=', pcb.id), ('order_id.state', '=', 'purchase')]):  # noqa: F821
+    po = env['purchase.order'].create({  # noqa: F821
+        'partner_id': vendor('동양부품상사').id,
+        'order_line': [Command.create({'product_id': pcb.id, 'product_qty': 1000,
+                                       'date_planned': fields.Datetime.now() + timedelta(days=45)})],
+    })
+    po.button_confirm()
+
 # 큰 수주 2건: 완제품 재고로 모자라서 반제품·원자재까지 부족이 내려간다.
 # R012 PCB 필터 보드는 F003에 직접, F006에는 S003을 거쳐 들어가서 두 단계에서 소요가 모인다.
 no_limit = Partner.search([('customer_rank', '>', 0)]).filtered(lambda p: not p.credit_limit)[:2]
@@ -70,4 +83,5 @@ admin = env.ref('base.user_admin')  # noqa: F821  (화면에서 누른 것처럼
 lines = env['mp.plan.line'].with_user(admin).with_context(tz=admin.tz)._mp_compute()  # noqa: F821
 env.cr.commit()  # noqa: F821
 print(f'demo_plan ready: 계획 {len(lines)}줄, 부족 {len(lines.filtered(lambda l: l.shortage_qty > 0))}줄, '
-      f'계획 오더 {len(lines.order_ids)}건(늦음 {len(lines.order_ids.filtered("late"))}건)')
+      f'계획 오더 {len(lines.order_ids)}건(늦음 {len(lines.order_ids.filtered("late"))}건), '
+      f'재일정 메시지 {len(lines.reschedule_ids)}건')

@@ -107,9 +107,13 @@ class TestMaterialPlan(TransactionCase):
         self.assertEqual(orders(self.fg), [(T(10), T(8), 6, False)])
         # SEMI: FG 시작일 T+8에 12개 필요, 재고 5 → 7개, T+5에 시작
         self.assertEqual(orders(self.semi), [(T(8), T(5), 7, False)])
-        # RAW_A: T+5에 28(SEMI), T+8에 18(FG). 재고 10. T+20 입고분은 앞선 부족을 못 메운다 → 18 + 18
-        self.assertEqual(orders(self.raw_a), [(T(5), T(0), 18, False), (T(8), T(3), 18, False)])
-        self.assertEqual((plan[self.raw_a].shortage_qty, plan[self.raw_a].projected_qty), (36, -30))
+        # RAW_A: T+5에 28(SEMI), T+8에 18(FG). 재고 10. T+20에 들어올 확정 발주 6개는 T+5로 당기자고 하고(앞당김),
+        # 그래도 모자란 12, 그리고 18을 계획 오더로
+        self.assertEqual(orders(self.raw_a), [(T(5), T(0), 12, False), (T(8), T(3), 18, False)])
+        self.assertEqual((plan[self.raw_a].shortage_qty, plan[self.raw_a].projected_qty), (30, -30))
+        msg = plan[self.raw_a].reschedule_ids
+        self.assertEqual([(m.action, m.document, m.current_date, m.new_date, m.qty) for m in msg],
+                         [('in', self.po.name, T(20), T(5), 6)])
         # RAW_B: T+5에 7개, 리드타임 7일 → 발주일 T-2, 이미 늦음. 최소 주문 50
         self.assertEqual(orders(self.raw_b), [(T(5), T(-2), 50, True)])
         self.assertTrue(plan[self.raw_b].late)
@@ -126,6 +130,71 @@ class TestMaterialPlan(TransactionCase):
         self.assertEqual(local(rfq_b.date_planned), T(5))
         plan = self._plan()
         self.assertFalse(sum((l.order_ids for l in plan.values()), self.env['mp.plan.order']))
+
+    def test_reschedule_purchase_out_and_cancel(self):
+        """RAW_C는 FG 제조 시작일 T+8에 6개 필요. 확정 발주가 T+1에 6개, T+2에 10개 들어온다."""
+        today = fields.Date.context_today(self.env['mp.plan.line'])
+        T = lambda n: today + timedelta(days=n)  # noqa: E731
+        self.bom_fg.produce_delay = 2
+        self.so.picking_ids.scheduled_date = self.Line._mp_utc(T(10))
+        pos = []
+        for qty, day in ((6, 1), (10, 2)):
+            po = self.env['purchase.order'].create({
+                'partner_id': self.v2.id,
+                'order_line': [Command.create({'product_id': self.raw_c.id, 'product_qty': qty,
+                                               'date_planned': self.Line._mp_utc(T(day))})],
+            })
+            po.button_confirm()
+            pos.append(po)
+
+        c = self._plan()[self.raw_c]
+        self.assertFalse(c.order_ids)
+        msg = {m.document: (m.action, m.current_date, m.new_date, m.qty) for m in c.reschedule_ids}
+        # 늦은 것부터 빼 본다: 10개는 없어도 끝까지 부족 없음 → 취소. 6개는 T+8에야 필요 → 미룸
+        self.assertEqual(msg, {pos[1].name: ('cancel', T(2), False, 10), pos[0].name: ('out', T(1), T(8), 6)})
+        self.assertEqual(c.reschedule_count, 2)
+
+        res = c.reschedule_ids.filtered(lambda m: m.action == 'out').action_open_document()
+        self.assertEqual((res['res_model'], res['res_id']), ('purchase.order', pos[0].id))
+
+    def test_reschedule_manufacturing_order_out(self):
+        """FG 제조 오더 6개가 T+3에 끝나는데 수주 납기는 T+10 → T+10으로 미뤄도 된다."""
+        today = fields.Date.context_today(self.env['mp.plan.line'])
+        T = lambda n: today + timedelta(days=n)  # noqa: E731
+        self.bom_fg.produce_delay = 2
+        self.so.picking_ids.scheduled_date = self.Line._mp_utc(T(10))
+        mo = self.env['mrp.production'].create({
+            'product_id': self.fg.id, 'product_qty': 6, 'bom_id': self.bom_fg.id,
+            'date_start': self.Line._mp_utc(T(1)),
+        })
+        mo.action_confirm()
+        self.assertEqual(self.Line._mp_local_date(mo.date_finished), T(3))
+
+        fg = self._plan()[self.fg]
+        self.assertFalse(fg.order_ids)
+        self.assertEqual([(m.action, m.res_model, m.res_id, m.current_date, m.new_date) for m in fg.reschedule_ids],
+                         [('out', 'mrp.production', mo.id, T(3), T(10))])
+
+    def test_net_with_reschedule_unit(self):
+        """_mp_net만: 당길 입고가 모자란 만큼만 당기고, 최소 주문 수량으로 남은 양 때문에 뒤 입고는 필요 없어진다."""
+        today = fields.Date.today()
+        T = lambda n: today + timedelta(days=n)  # noqa: E731
+        rec = lambda day, qty, rid: {'date': T(day), 'qty': qty, 'res_model': 'purchase.order', 'res_id': rid,  # noqa: E731
+                                     'document': f'P{rid}', 'partner_id': False}
+        # T+2에 10 필요(재고 0). 입고 T+5 4개, T+6 4개, T+9 4개. T+12에 8 더 필요
+        planned, msgs = self.Line._mp_net(0, [(T(2), -10), (T(12), -8)], 1, 0, 0.01, today,
+                                          [rec(5, 4, 1), rec(6, 4, 2), rec(9, 4, 3)])
+        # 가까운 것부터 당긴다: P1, P2, P3 모두 T+2로 → 12개로 메우고 2개 남음. T+12에 6 부족 → 계획 오더
+        self.assertEqual([(m['document'], m['action'], m['new_date']) for m in msgs],
+                         [('P1', 'in', T(2)), ('P2', 'in', T(2)), ('P3', 'in', T(2))])
+        self.assertEqual([(p['need_date'], p['qty']) for p in planned], [(T(12), 6)])
+
+        # 최소 주문 50: T+2 부족은 P1을 당겨 메운다. T+3 부족에 P2(T+20)도 당기지만 모자라 계획 오더 50.
+        # 계획 오더가 P2 몫까지 메우므로 P2는 필요 없다(취소)
+        planned, msgs = self.Line._mp_net(0, [(T(2), -4), (T(3), -10)], 1, 50, 0.01, today,
+                                          [rec(5, 4, 1), rec(20, 4, 2)])
+        self.assertEqual([(p['need_date'], p['qty']) for p in planned], [(T(3), 50)])
+        self.assertEqual([(m['document'], m['action']) for m in msgs], [('P1', 'in'), ('P2', 'cancel')])
 
     def test_past_due_demand_is_needed_today(self):
         today = fields.Date.context_today(self.env['mp.plan.line'])
