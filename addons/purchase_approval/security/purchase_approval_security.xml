@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_pa_request_company" model="ir.rule">
+        <field name="name">Purchase request: own companies</field>
+        <field name="model_id" ref="model_pa_request"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_pa_route_step_company" model="ir.rule">
+        <field name="name">Approval step: own companies</field>
+        <field name="model_id" ref="model_pa_route_step"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

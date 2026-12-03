@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 품의 -->
+    <record id="view_pa_request_form" model="ir.ui.view">
+        <field name="name">pa.request.form</field>
+        <field name="model">pa.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary"
+                            invisible="state not in ('draft', 'rejected')"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                            invisible="not can_approve"/>
+                    <button name="action_open_reject" type="object" string="Reject" invisible="not can_approve"/>
+                    <button name="action_cancel" type="object" string="Cancel Request"
+                            invisible="state not in ('draft', 'pending', 'rejected')"
+                            confirm="Cancel this purchase request?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,pending,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_purchases" type="object" class="oe_stat_button"
+                                icon="fa-shopping-cart" invisible="not purchase_count"
+                                groups="purchase.group_purchase_user">
+                            <field name="purchase_count" widget="statinfo" string="RFQs"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Rejected" bg_color="text-bg-danger" invisible="state != 'rejected'"/>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="requester_id" readonly="state not in ('draft', 'rejected')"/>
+                            <field name="date_request" readonly="state not in ('draft', 'rejected')"/>
+                            <field name="company_id" groups="base.group_multi_company"
+                                   readonly="state not in ('draft', 'rejected')"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="amount_total"/>
+                            <field name="pending_user_id" invisible="state != 'pending'"/>
+                            <field name="can_approve" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="reason" placeholder="Why is it needed? (approvers decide on this)"
+                           readonly="state not in ('draft', 'rejected')"/>
+                    <notebook>
+                        <page name="lines" string="Products">
+                            <field name="line_ids" readonly="state not in ('draft', 'rejected')">
+                                <list editable="bottom">
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="product_id"/>
+                                    <field name="qty"/>
+                                    <field name="uom_id"/>
+                                    <field name="price_unit"/>
+                                    <field name="partner_id"/>
+                                    <field name="date_needed"/>
+                                    <field name="subtotal" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="approval" string="Approval Line" invisible="not round">
+                            <field name="step_ids">
+                                <list decoration-muted="state in ('waiting', 'skipped')" decoration-info="state == 'pending'"
+                                      decoration-danger="state == 'rejected'" decoration-success="state == 'approved'">
+                                    <field name="round"/>
+                                    <field name="sequence" string="#"/>
+                                    <field name="name"/>
+                                    <field name="user_id"/>
+                                    <field name="state"/>
+                                    <field name="acted_by" optional="show"/>
+                                    <field name="substitute" widget="boolean" optional="show"/>
+                                    <field name="date"/>
+                                    <field name="comment"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pa_request_list" model="ir.ui.view">
+        <field name="name">pa.request.list</field>
+        <field name="model">pa.request</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state == 'pending'" decoration-danger="state == 'rejected'"
+                  decoration-muted="state == 'cancel'">
+                <field name="currency_id" column_invisible="True"/>
+                <field name="name"/>
+                <field name="date_request"/>
+                <field name="requester_id" widget="many2one_avatar_user"/>
+                <field name="reason" optional="show"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="pending_user_id" widget="many2one_avatar_user"/>
+                <field name="round" optional="hide"/>
+                <field name="state" widget="badge" decoration-info="state == 'pending'"
+                       decoration-success="state == 'approved'" decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pa_request_search" model="ir.ui.view">
+        <field name="name">pa.request.search</field>
+        <field name="model">pa.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="requester_id"/>
+                <field name="line_ids" string="Product" filter_domain="[('line_ids.product_id', 'ilike', self)]"/>
+                <filter name="to_approve" string="To Approve by Me" domain="[('can_approve', '=', True)]"/>
+                <filter name="mine" string="My Requests" domain="[('requester_id', '=', uid)]"/>
+                <separator/>
+                <filter name="pending" string="In Approval" domain="[('state', '=', 'pending')]"/>
+                <filter name="rejected" string="Rejected" domain="[('state', '=', 'rejected')]"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <group>
+                    <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="by_requester" string="Requester" context="{'group_by': 'requester_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pa_request" model="ir.actions.act_window">
+        <field name="name">Purchase Requests</field>
+        <field name="res_model">pa.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Write a purchase request</p>
+            <p>Products, quantities, estimated prices and the reason. It goes through the approval line by amount,
+               and requests for quotation are made when it is approved.</p>
+        </field>
+    </record>
+
+    <record id="action_pa_request_to_approve" model="ir.actions.act_window">
+        <field name="name">To Approve</field>
+        <field name="res_model">pa.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_to_approve': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing waiting for your approval</p>
+        </field>
+    </record>
+
+    <!-- 결재선 규칙 -->
+    <record id="view_pa_route_step_list" model="ir.ui.view">
+        <field name="name">pa.route.step.list</field>
+        <field name="model">pa.route.step</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="name"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="min_amount"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_pa_route_step" model="ir.actions.act_window">
+        <field name="name">Approval Line</field>
+        <field name="res_model">pa.route.step</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Set who approves purchase requests</p>
+            <p>Each step applies when the request total reaches its amount. For example: team lead from 0,
+               plant manager from 1,000,000, CEO from 10,000,000.</p>
+        </field>
+    </record>
+
+    <record id="view_pa_reject_wizard_form" model="ir.ui.view">
+        <field name="name">pa.reject.wizard.form</field>
+        <field name="model">pa.reject.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="request_id" invisible="1"/>
+                <field name="comment" placeholder="What should the requester change?"/>
+                <footer>
+                    <button name="action_reject" type="object" string="Reject" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <menuitem id="menu_pa_root" name="Purchase Requests" web_icon="purchase,static/description/icon.png" sequence="134"/>
+    <menuitem id="menu_pa_request" name="Purchase Requests" parent="menu_pa_root" action="action_pa_request" sequence="1"/>
+    <menuitem id="menu_pa_request_to_approve" name="To Approve" parent="menu_pa_root"
+              action="action_pa_request_to_approve" sequence="2"/>
+    <menuitem id="menu_pa_route_step" name="Approval Line" parent="purchase.menu_purchase_config"
+              action="action_pa_route_step" sequence="5" groups="purchase.group_purchase_manager"/>
+
+    <!-- 발주서: 품의 연결 -->
+    <record id="purchase_order_form_pa" model="ir.ui.view">
+        <field name="name">purchase.order.form.purchase_approval</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <field name="partner_ref" position="after">
+                <field name="pa_request_id" invisible="not pa_request_id"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- 설정: 품의가 필요한 발주 금액 -->
+    <record id="res_config_settings_view_form_pa" model="ir.ui.view">
+        <field name="name">res.config.settings.form.purchase_approval</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/>
+        <field name="arch" type="xml">
+            <setting id="po_order_approval" position="after">
+                <setting id="pa_po_limit" company_dependent="1"
+                         help="Purchase orders at or above this amount cannot be confirmed without an approved purchase request (0: off)">
+                    <field name="pa_currency_id" invisible="1"/>
+                    <field name="pa_po_limit"/>
+                </setting>
+            </setting>
+        </field>
+    </record>
+
+    <!-- 대결자: 본인 설정에서 -->
+    <record id="view_users_form_simple_modif_pa" model="ir.ui.view">
+        <field name="name">res.users.preferences.form.purchase_approval</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+        <field name="arch" type="xml">
+            <page name="preferences_page" position="inside">
+                <group string="Purchase Approval" name="pa_substitute">
+                    <field name="pa_substitute_id" readonly="0"/>
+                    <field name="pa_substitute_until" readonly="0" invisible="not pa_substitute_id"/>
+                </group>
+            </page>
+        </field>
+    </record>
+
+    <record id="view_users_form_pa" model="ir.ui.view">
+        <field name="name">res.users.form.purchase_approval</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <page name="preferences" position="inside">
+                <group string="Purchase Approval" name="pa_substitute">
+                    <field name="pa_substitute_id"/>
+                    <field name="pa_substitute_until" invisible="not pa_substitute_id"/>
+                </group>
+            </page>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,856 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* purchase_approval
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 07:39+0000\n"
+"PO-Revision-Date: 2026-12-03 07:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: purchase_approval
+#. odoo-python
+#: code:addons/purchase_approval/models/purchase_approval.py:0
+msgid "%(name)s is %(state)s. Only draft or rejected requests can be changed."
+msgstr "%(name)s은(는) %(state)s 상태입니다. 작성 중이거나 반려된 품의만 고칠 수 있습니다."
+
+#. module: purchase_approval
+#. odoo-python
+#: code:addons/purchase_approval/models/purchase_approval.py:0
+msgid "%(note)s (substitute: %(by)s)"
+msgstr "%(note)s (대결: %(by)s)"
+
+#. module: purchase_approval
+#. odoo-python
+#: code:addons/purchase_approval/models/purchase_approval.py:0
+msgid ""
+"%(order)s is %(amount)s, at or above %(limit)s. It needs an approved "
+"purchase request."
+msgstr "%(order)s은(는) %(amount)s으로 %(limit)s 이상입니다. 승인된 구매 품의가 있어야 확정할 수 있습니다."
+
+#. module: purchase_approval
+#. odoo-python
+#: code:addons/purchase_approval/models/purchase_approval.py:0
+msgid ""
+"%(order)s is %(amount)s, more than the %(approved)s approved in %(request)s."
+" Lower it or submit a new request."
+msgstr "%(order)s은(는) %(amount)s으로 %(request)s에서 승인한 %(approved)s보다 많습니다. 금액을 낮추거나 품의를 새로 올리세요."
+
+#. module: purchase_approval
+#. odoo-python
+#: code:addons/purchase_approval/models/purchase_approval.py:0
+msgid "%(requester)s, %(amount)s"
+msgstr "%(requester)s, %(amount)s"
+
+#. module: purchase_approval
+#. odoo-python
+#: code:addons/purchase_approval/models/purchase_approval.py:0
+msgid "%(role)s %(user)s approved"
+msgstr "%(role)s %(user)s 승인"
+
+#. module: purchase_approval
+#. odoo-python
+#: code:addons/purchase_approval/models/purchase_approval.py:0
+msgid "%(role)s %(user)s rejected: %(comment)s"
+msgstr "%(role)s %(user)s 반려: %(comment)s"
+
+#. module: purchase_approval
+#. odoo-python
+#: code:addons/purchase_approval/models/purchase_approval.py:0
+msgid "%s is already approved or cancelled."
+msgstr "%s은(는) 이미 승인되었거나 취소되었습니다."
+
+#. module: purchase_approval
+#. odoo-python
+#: code:addons/purchase_approval/models/purchase_approval.py:0
+msgid "%s is not waiting for your approval."
+msgstr "%s은(는) 내 결재 차례가 아닙니다."
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__message_needaction
+msgid "Action Needed"
+msgstr "조치 필요"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__activity_ids
+msgid "Activities"
+msgstr "활동"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "활동 예외 표시"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__activity_state
+msgid "Activity State"
+msgstr "활동 상태"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "활동 유형 아이콘"
+
+#. module: purchase_approval
+#. odoo-python
+#: code:addons/purchase_approval/models/purchase_approval.py:0
+msgid "Add the products to buy."
+msgstr "살 품목을 넣으세요."
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_res_config_settings__pa_currency_id
+msgid "Approval Limit Currency"
+msgstr "품의 기준 통화"
+
+#. module: purchase_approval
+#: model:ir.actions.act_window,name:purchase_approval.action_pa_route_step
+#: model:ir.ui.menu,name:purchase_approval.menu_pa_route_step
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_pa_request_form
+msgid "Approval Line"
+msgstr "결재선"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_res_users__pa_substitute_id
+msgid "Approval Substitute"
+msgstr "결재 대결자"
+
+#. module: purchase_approval
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_pa_request_form
+msgid "Approve"
+msgstr "승인"
+
+#. module: purchase_approval
+#. odoo-python
+#: code:addons/purchase_approval/models/purchase_approval.py:0
+msgid "Approve purchase request %s"
+msgstr "구매 품의 %s 결재"
+
+#. module: purchase_approval
+#: model:ir.model.fields.selection,name:purchase_approval.selection__pa_request__state__approved
+#: model:ir.model.fields.selection,name:purchase_approval.selection__pa_request_step__state__approved
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_pa_request_search
+msgid "Approved"
+msgstr "승인"
+
+#. module: purchase_approval
+#: model:ir.model.fields,help:purchase_approval.field_pa_request_step__substitute
+msgid "Approved by the approver's substitute"
+msgstr "결재자 대신 대결자가 승인"
+
+#. module: purchase_approval
+#. odoo-python
+#: code:addons/purchase_approval/models/purchase_approval.py:0
+msgid "Approved. Requests for quotation: %s"
+msgstr "승인 완료. 견적 요청: %s"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_step__user_id
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_route_step__user_id
+msgid "Approver"
+msgstr "결재자"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__message_attachment_count
+msgid "Attachment Count"
+msgstr "첨부 수"
+
+#. module: purchase_approval
+#: model:ir.model.fields.selection,name:purchase_approval.selection__pa_request_step__state__pending
+msgid "Awaiting Approval"
+msgstr "결재 대기"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__can_approve
+msgid "Can Approve"
+msgstr "결재 가능"
+
+#. module: purchase_approval
+#: model:ir.model.fields,help:purchase_approval.field_res_users__pa_substitute_id
+msgid ""
+"Can approve purchase requests on your behalf (for example while on leave)."
+msgstr "내 대신 구매 품의를 결재할 사람(휴가·출장 중일 때)."
+
+#. module: purchase_approval
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_pa_reject_wizard_form
+msgid "Cancel"
+msgstr "취소"
+
+#. module: purchase_approval
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_pa_request_form
+msgid "Cancel Request"
+msgstr "품의 취소"
+
+#. module: purchase_approval
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_pa_request_form
+msgid "Cancel this purchase request?"
+msgstr "이 구매 품의를 취소할까요?"
+
+#. module: purchase_approval
+#: model:ir.model.fields.selection,name:purchase_approval.selection__pa_request__state__cancel
+msgid "Cancelled"
+msgstr "취소"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_step__comment
+msgid "Comment"
+msgstr "의견"
+
+#. module: purchase_approval
+#: model:ir.model,name:purchase_approval.model_res_company
+msgid "Companies"
+msgstr "회사"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__company_id
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_route_step__company_id
+msgid "Company"
+msgstr "회사"
+
+#. module: purchase_approval
+#: model:ir.model,name:purchase_approval.model_res_config_settings
+msgid "Config Settings"
+msgstr "환경설정"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_reject_wizard__create_uid
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__create_uid
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_line__create_uid
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_step__create_uid
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_route_step__create_uid
+msgid "Created by"
+msgstr "작성자"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_reject_wizard__create_date
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__create_date
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_line__create_date
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_step__create_date
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_route_step__create_date
+msgid "Created on"
+msgstr "작성일"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__currency_id
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_line__currency_id
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_route_step__currency_id
+msgid "Currency"
+msgstr "통화"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__current_step_ids
+msgid "Current Step"
+msgstr "현재 단계"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_step__date
+msgid "Date"
+msgstr "일시"
+
+#. module: purchase_approval
+#: model:ir.model.fields,help:purchase_approval.field_pa_request_line__uom_id
+msgid "Default unit of measure used for all stock operations."
+msgstr "모든 재고 작업에 쓰는 기본 단위."
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_reject_wizard__display_name
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__display_name
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_line__display_name
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_step__display_name
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_route_step__display_name
+#: model:ir.model.fields,field_description:purchase_approval.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:purchase_approval.field_res_company__display_name
+#: model:ir.model.fields,field_description:purchase_approval.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:purchase_approval.field_res_users__display_name
+msgid "Display Name"
+msgstr "표시명"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_step__acted_by
+msgid "Done By"
+msgstr "처리자"
+
+#. module: purchase_approval
+#: model:ir.model.fields.selection,name:purchase_approval.selection__pa_request__state__draft
+msgid "Draft"
+msgstr "작성 중"
+
+#. module: purchase_approval
+#: model_terms:ir.actions.act_window,help:purchase_approval.action_pa_route_step
+msgid ""
+"Each step applies when the request total reaches its amount. For example: team lead from 0,\n"
+"               plant manager from 1,000,000, CEO from 10,000,000."
+msgstr "품의 합계가 단계의 금액 이상이면 그 단계가 결재선에 들어갑니다. 예: 팀장 0원부터, 공장장 100만 원부터, 대표 1,000만 원부터."
+"품의 합계가 단계의 금액 이상이면 그 단계가 결재선에 들어갑니다. 예: 팀장 0원부터, 공장장 100만 원부터, 대표 1,000만 "
+"원부터."
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_line__price_unit
+msgid "Estimated Price"
+msgstr "예상 단가"
+
+#. module: purchase_approval
+#. odoo-python
+#: code:addons/purchase_approval/models/purchase_approval.py:0
+msgid "Every line needs a vendor and an estimated price: %s"
+msgstr "모든 줄에 공급사와 예상 단가가 있어야 합니다: %s"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__message_follower_ids
+msgid "Followers"
+msgstr "팔로워"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "팔로워(파트너)"
+
+#. module: purchase_approval
+#: model:ir.model.fields,help:purchase_approval.field_pa_request__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Font Awesome 아이콘(예: fa-tasks)"
+
+#. module: purchase_approval
+#: model:ir.model.fields,help:purchase_approval.field_pa_route_step__name
+msgid "For example Team Lead, Plant Manager, CEO"
+msgstr "예: 팀장, 공장장, 대표"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_route_step__min_amount
+msgid "From Amount"
+msgstr "적용 금액(이상)"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__has_message
+msgid "Has Message"
+msgstr "메시지 있음"
+
+#. module: purchase_approval
+#: model:ir.model.fields,help:purchase_approval.field_pa_request__round
+msgid "How many times it was submitted."
+msgstr "상신한 횟수."
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_reject_wizard__id
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__id
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_line__id
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_step__id
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_route_step__id
+#: model:ir.model.fields,field_description:purchase_approval.field_purchase_order__id
+#: model:ir.model.fields,field_description:purchase_approval.field_res_company__id
+#: model:ir.model.fields,field_description:purchase_approval.field_res_config_settings__id
+#: model:ir.model.fields,field_description:purchase_approval.field_res_users__id
+msgid "ID"
+msgstr "ID"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__activity_exception_icon
+msgid "Icon"
+msgstr "아이콘"
+
+#. module: purchase_approval
+#: model:ir.model.fields,help:purchase_approval.field_pa_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "예외 활동을 표시하는 아이콘."
+
+#. module: purchase_approval
+#: model:ir.model.fields,help:purchase_approval.field_pa_request__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "체크하면 새 메시지를 확인해야 합니다."
+
+#. module: purchase_approval
+#: model:ir.model.fields,help:purchase_approval.field_pa_request__message_has_error
+#: model:ir.model.fields,help:purchase_approval.field_pa_request__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "체크하면 일부 메시지에 전송 오류가 있습니다."
+
+#. module: purchase_approval
+#: model:ir.model.fields.selection,name:purchase_approval.selection__pa_request__state__pending
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_pa_request_search
+msgid "In Approval"
+msgstr "결재 중"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__message_is_follower
+msgid "Is Follower"
+msgstr "팔로워 여부"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_reject_wizard__write_uid
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__write_uid
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_line__write_uid
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_step__write_uid
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_route_step__write_uid
+msgid "Last Updated by"
+msgstr "최근 수정자"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_reject_wizard__write_date
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__write_date
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_line__write_date
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_step__write_date
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_route_step__write_date
+msgid "Last Updated on"
+msgstr "최근 수정일"
+
+#. module: purchase_approval
+#: model:ir.model.fields,help:purchase_approval.field_res_users__pa_substitute_until
+msgid "Leave empty for no end date."
+msgstr "비우면 기한 없음."
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__line_ids
+msgid "Line"
+msgstr "줄"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__message_has_error
+msgid "Message Delivery error"
+msgstr "메시지 전송 오류"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__message_ids
+msgid "Messages"
+msgstr "메시지"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "내 활동 마감일"
+
+#. module: purchase_approval
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_pa_request_search
+msgid "My Requests"
+msgstr "내 품의"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_line__date_needed
+msgid "Needed By"
+msgstr "필요일"
+
+#. module: purchase_approval
+#. odoo-python
+#: code:addons/purchase_approval/models/purchase_approval.py:0
+msgid "New"
+msgstr "신규"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "다음 활동 마감일"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__activity_summary
+msgid "Next Activity Summary"
+msgstr "다음 활동 요약"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__activity_type_id
+msgid "Next Activity Type"
+msgstr "다음 활동 유형"
+
+#. module: purchase_approval
+#. odoo-python
+#: code:addons/purchase_approval/models/purchase_approval.py:0
+msgid ""
+"No approval line is set for %s. Ask a purchase manager to set approval "
+"steps."
+msgstr "%s에 결재선이 없습니다. 구매 관리자에게 결재선 설정을 요청하세요."
+
+#. module: purchase_approval
+#: model_terms:ir.actions.act_window,help:purchase_approval.action_pa_request_to_approve
+msgid "Nothing waiting for your approval"
+msgstr "결재할 품의가 없습니다"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__message_needaction_counter
+msgid "Number of Actions"
+msgstr "조치 수"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__message_has_error_counter
+msgid "Number of errors"
+msgstr "오류 수"
+
+#. module: purchase_approval
+#: model:ir.model.fields,help:purchase_approval.field_pa_request__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "조치가 필요한 메시지 수"
+
+#. module: purchase_approval
+#: model:ir.model.fields,help:purchase_approval.field_pa_request__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "전송 오류 메시지 수"
+
+#. module: purchase_approval
+#. odoo-python
+#: code:addons/purchase_approval/models/purchase_approval.py:0
+msgid "Only requests never submitted can be deleted. Cancel it instead."
+msgstr "한 번도 상신하지 않은 품의만 지울 수 있습니다. 대신 취소하세요."
+
+#. module: purchase_approval
+#. odoo-python
+#: code:addons/purchase_approval/models/purchase_approval.py:0
+msgid "Only the requester or a purchase manager can cancel %s."
+msgstr "%s은(는) 작성자나 구매 관리자만 취소할 수 있습니다."
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__pending_step_id
+msgid "Pending Step"
+msgstr "결재 대기 단계"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_line__product_id
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_pa_request_search
+msgid "Product"
+msgstr "품목"
+
+#. module: purchase_approval
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_pa_request_form
+msgid "Products"
+msgstr "품목"
+
+#. module: purchase_approval
+#: model_terms:ir.actions.act_window,help:purchase_approval.action_pa_request
+msgid ""
+"Products, quantities, estimated prices and the reason. It goes through the approval line by amount,\n"
+"               and requests for quotation are made when it is approved."
+msgstr "품목, 수량, 예상 단가, 필요한 이유를 적습니다. 금액에 따라 결재선을 거치고, 승인되면 견적 요청이 만들어집니다."
+
+#. module: purchase_approval
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_users_form_pa
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_users_form_simple_modif_pa
+msgid "Purchase Approval"
+msgstr "구매 결재"
+
+#. module: purchase_approval
+#: model:ir.model,name:purchase_approval.model_pa_route_step
+msgid "Purchase Approval Step"
+msgstr "구매 결재선 단계"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__purchase_count
+msgid "Purchase Count"
+msgstr "견적 요청 수"
+
+#. module: purchase_approval
+#: model:ir.model,name:purchase_approval.model_purchase_order
+msgid "Purchase Order"
+msgstr "구매 주문"
+
+#. module: purchase_approval
+#: model:ir.model,name:purchase_approval.model_pa_request
+#: model:ir.model.fields,field_description:purchase_approval.field_purchase_order__pa_request_id
+msgid "Purchase Request"
+msgstr "구매 품의"
+
+#. module: purchase_approval
+#: model:ir.model,name:purchase_approval.model_pa_request_step
+msgid "Purchase Request Approval Step"
+msgstr "구매 품의 결재 단계"
+
+#. module: purchase_approval
+#: model:ir.model,name:purchase_approval.model_pa_request_line
+msgid "Purchase Request Line"
+msgstr "구매 품의 줄"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_res_company__pa_po_limit
+#: model:ir.model.fields,field_description:purchase_approval.field_res_config_settings__pa_po_limit
+msgid "Purchase Request Required From"
+msgstr "구매 품의 필요 금액(이상)"
+
+#. module: purchase_approval
+#: model:ir.actions.act_window,name:purchase_approval.action_pa_request
+#: model:ir.ui.menu,name:purchase_approval.menu_pa_request
+#: model:ir.ui.menu,name:purchase_approval.menu_pa_root
+msgid "Purchase Requests"
+msgstr "구매 품의"
+
+#. module: purchase_approval
+#: model_terms:ir.ui.view,arch_db:purchase_approval.res_config_settings_view_form_pa
+msgid ""
+"Purchase orders at or above this amount cannot be confirmed without an "
+"approved purchase request (0: off)"
+msgstr "이 금액 이상 발주는 승인된 구매 품의 없이 확정할 수 없습니다(0: 사용 안 함)"
+
+#. module: purchase_approval
+#: model:ir.model.fields,help:purchase_approval.field_res_company__pa_po_limit
+#: model:ir.model.fields,help:purchase_approval.field_res_config_settings__pa_po_limit
+msgid ""
+"Purchase orders at or above this untaxed amount need an approved purchase "
+"request. 0 turns it off."
+msgstr "공급가액이 이 금액 이상인 발주는 승인된 구매 품의가 필요합니다. 0이면 사용 안 함."
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_line__qty
+msgid "Quantity"
+msgstr "수량"
+
+#. module: purchase_approval
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_pa_request_form
+msgid "RFQs"
+msgstr "견적 요청"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_reject_wizard__comment
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__reason
+msgid "Reason"
+msgstr "사유"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__name
+msgid "Reference"
+msgstr "번호"
+
+#. module: purchase_approval
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_pa_reject_wizard_form
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_pa_request_form
+msgid "Reject"
+msgstr "반려"
+
+#. module: purchase_approval
+#: model:ir.model,name:purchase_approval.model_pa_reject_wizard
+msgid "Reject Purchase Request"
+msgstr "구매 품의 반려"
+
+#. module: purchase_approval
+#: model:ir.model.fields.selection,name:purchase_approval.selection__pa_request__state__rejected
+#: model:ir.model.fields.selection,name:purchase_approval.selection__pa_request_step__state__rejected
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_pa_request_form
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_pa_request_search
+msgid "Rejected"
+msgstr "반려"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_reject_wizard__request_id
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_line__request_id
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_step__request_id
+msgid "Request"
+msgstr "품의"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__date_request
+msgid "Request Date"
+msgstr "품의일"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__requester_id
+msgid "Requested By"
+msgstr "작성자"
+
+#. module: purchase_approval
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_pa_request_search
+msgid "Requester"
+msgstr "작성자"
+
+#. module: purchase_approval
+#. odoo-python
+#: code:addons/purchase_approval/models/purchase_approval.py:0
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__purchase_ids
+msgid "Requests for Quotation"
+msgstr "견적 요청"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__activity_user_id
+msgid "Responsible User"
+msgstr "담당자"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_step__name
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_route_step__name
+msgid "Role"
+msgstr "직책"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__round
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_step__round
+msgid "Round"
+msgstr "회차"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS 전송 오류"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_step__sequence
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_route_step__sequence
+msgid "Sequence"
+msgstr "순서"
+
+#. module: purchase_approval
+#: model_terms:ir.actions.act_window,help:purchase_approval.action_pa_route_step
+msgid "Set who approves purchase requests"
+msgstr "구매 품의를 누가 결재할지 정합니다"
+
+#. module: purchase_approval
+#: model:ir.model.fields.selection,name:purchase_approval.selection__pa_request_step__state__skipped
+msgid "Skipped"
+msgstr "건너뜀"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__state
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_step__state
+msgid "State"
+msgstr "상태"
+
+#. module: purchase_approval
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_pa_request_search
+msgid "Status"
+msgstr "상태"
+
+#. module: purchase_approval
+#: model:ir.model.fields,help:purchase_approval.field_pa_request__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "활동 기준 상태\n지연: 마감일이 지남\n오늘: 활동일이 오늘\n예정: 앞으로 할 활동"
+"활동 기준 상태\n"
+"지연: 마감일이 지남\n"
+"오늘: 활동일이 오늘\n"
+"예정: 앞으로 할 활동"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__step_ids
+msgid "Step"
+msgstr "단계"
+
+#. module: purchase_approval
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_pa_request_form
+msgid "Submit"
+msgstr "상신"
+
+#. module: purchase_approval
+#. odoo-python
+#: code:addons/purchase_approval/models/purchase_approval.py:0
+msgid "Submitted for approval (round %(round)s): %(line)s"
+msgstr "결재 상신(%(round)s회차): %(line)s"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_step__substitute
+msgid "Substitute"
+msgstr "대결"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_res_users__pa_substitute_until
+msgid "Substitute Until"
+msgstr "대결 기한"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_line__subtotal
+msgid "Subtotal"
+msgstr "금액"
+
+#. module: purchase_approval
+#: model:ir.model.fields,help:purchase_approval.field_pa_route_step__min_amount
+msgid "The step applies when the request total (untaxed) is at least this."
+msgstr "품의 합계(공급가액)가 이 금액 이상이면 이 단계가 들어갑니다."
+
+#. module: purchase_approval
+#: model:ir.actions.act_window,name:purchase_approval.action_pa_request_to_approve
+#: model:ir.ui.menu,name:purchase_approval.menu_pa_request_to_approve
+msgid "To Approve"
+msgstr "결재할 품의"
+
+#. module: purchase_approval
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_pa_request_search
+msgid "To Approve by Me"
+msgstr "내가 결재할 품의"
+
+#. module: purchase_approval
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_pa_request_form
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_pa_request_list
+msgid "Total"
+msgstr "합계"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__amount_total
+msgid "Total (Untaxed)"
+msgstr "합계(공급가액)"
+
+#. module: purchase_approval
+#: model:ir.model.fields,help:purchase_approval.field_pa_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "이 레코드의 예외 활동 유형."
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_line__uom_id
+msgid "Unit"
+msgstr "단위"
+
+#. module: purchase_approval
+#: model:ir.model,name:purchase_approval.model_res_users
+msgid "User"
+msgstr "사용자"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request_line__partner_id
+msgid "Vendor"
+msgstr "공급사"
+
+#. module: purchase_approval
+#: model:ir.model.fields.selection,name:purchase_approval.selection__pa_request_step__state__waiting
+msgid "Waiting"
+msgstr "대기"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__pending_user_id
+msgid "Waiting For"
+msgstr "결재 차례"
+
+#. module: purchase_approval
+#: model:ir.model.fields,field_description:purchase_approval.field_pa_request__website_message_ids
+msgid "Website Messages"
+msgstr "웹사이트 메시지"
+
+#. module: purchase_approval
+#: model:ir.model.fields,help:purchase_approval.field_pa_request__website_message_ids
+msgid "Website communication history"
+msgstr "웹사이트 소통 내역"
+
+#. module: purchase_approval
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_pa_reject_wizard_form
+msgid "What should the requester change?"
+msgstr "작성자가 무엇을 고쳐야 하나요?"
+
+#. module: purchase_approval
+#: model_terms:ir.ui.view,arch_db:purchase_approval.view_pa_request_form
+msgid "Why is it needed? (approvers decide on this)"
+msgstr "왜 필요한가요? (결재자가 이걸 보고 판단합니다)"
+
+#. module: purchase_approval
+#: model:ir.model.fields,help:purchase_approval.field_pa_request__reason
+msgid "Why it is needed. Approvers decide on this."
+msgstr "필요한 이유. 결재자가 이걸 보고 판단합니다."
+
+#. module: purchase_approval
+#: model_terms:ir.actions.act_window,help:purchase_approval.action_pa_request
+msgid "Write a purchase request"
+msgstr "구매 품의를 작성하세요"
+
+#. module: purchase_approval
+#. odoo-python
+#: code:addons/purchase_approval/models/purchase_approval.py:0
+msgid "Write why it is rejected. The requester fixes the request from it."
+msgstr "반려 사유를 적으세요. 작성자가 이걸 보고 품의를 고칩니다."
+
+#. module: purchase_approval
+#. odoo-python
+#: code:addons/purchase_approval/models/purchase_approval.py:0
+msgid "Write why they are needed."
+msgstr "필요한 이유를 적으세요."
+
+#. module: purchase_approval
+#. odoo-python
+#: code:addons/purchase_approval/models/purchase_approval.py:0
+msgid "pa_request_id"
+msgstr "구매 품의"
