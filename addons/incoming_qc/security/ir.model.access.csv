@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_iqc_inspection_user,iqc.inspection user,model_iqc_inspection,stock.group_stock_user,1,1,0,0
+access_iqc_inspection_manager,iqc.inspection manager,model_iqc_inspection,stock.group_stock_manager,1,1,1,1
+access_iqc_vendor_stat_user,iqc.vendor.stat user,model_iqc_vendor_stat,stock.group_stock_user,1,0,0,0

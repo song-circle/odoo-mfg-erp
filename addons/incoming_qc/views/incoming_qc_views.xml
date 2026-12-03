@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 품목: 검사 대상, AQL -->
+    <record id="view_template_form_iqc" model="ir.ui.view">
+        <field name="name">product.template.form.iqc</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="stock.view_template_property_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='group_lots_and_weight']" position="after">
+                <group string="Incoming Inspection" name="iqc" invisible="not purchase_ok">
+                    <field name="iqc_required"/>
+                    <field name="iqc_aql" invisible="not iqc_required" required="iqc_required"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 입고: 검사 버튼 -->
+    <record id="view_picking_form_iqc" model="ir.ui.view">
+        <field name="name">stock.picking.form.iqc</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_iqc" type="object" class="oe_stat_button" icon="fa-search"
+                        invisible="not iqc_count">
+                    <field name="iqc_count" widget="statinfo" string="Inspections"/>
+                </button>
+            </div>
+        </field>
+    </record>
+
+    <record id="view_iqc_inspection_list" model="ir.ui.view">
+        <field name="name">iqc.inspection.list</field>
+        <field name="model">iqc.inspection</field>
+        <field name="arch" type="xml">
+            <list create="false" decoration-info="state == 'pending'" decoration-danger="state in ('rejected', 'returned')"
+                  decoration-warning="state == 'concession'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="picking_id"/>
+                <field name="product_id"/>
+                <field name="lot_ids" widget="many2many_tags" optional="show"/>
+                <field name="qty" digits="[16,0]"/>
+                <field name="aql"/>
+                <field name="sample_size"/>
+                <field name="accept_no"/>
+                <field name="defect_qty" string="Defects"/>
+                <field name="state" widget="badge" decoration-info="state == 'pending'" decoration-success="state == 'accepted'"
+                       decoration-danger="state in ('rejected', 'returned')" decoration-warning="state == 'concession'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_iqc_inspection_form" model="ir.ui.view">
+        <field name="name">iqc.inspection.form</field>
+        <field name="model">iqc.inspection</field>
+        <field name="arch" type="xml">
+            <form create="false">
+                <header>
+                    <button name="action_judge" type="object" string="Judge" class="btn-primary" invisible="state != 'pending'"
+                            confirm="Judge with the defects entered for the sample? Accepted parts go to stock, rejected parts to the reject location."/>
+                    <button name="action_return" type="object" string="Return to Vendor" class="btn-primary" invisible="state != 'rejected'"/>
+                    <button name="action_concession" type="object" string="Accept by Concession" invisible="state != 'rejected'"
+                            groups="stock.group_stock_manager"
+                            confirm="Move the rejected parts to stock? The concession reason is kept with the inspection."/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,accepted,rejected"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_return" type="object" class="oe_stat_button" icon="fa-truck"
+                                invisible="not return_picking_id" string="Return"/>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Receipt">
+                            <field name="partner_id"/>
+                            <field name="purchase_id"/>
+                            <field name="picking_id"/>
+                            <field name="date"/>
+                            <field name="product_id"/>
+                            <field name="lot_ids" widget="many2many_tags" invisible="not lot_ids"/>
+                            <label for="qty"/>
+                            <div><field name="qty" class="oe_inline" digits="[16,0]"/> <field name="uom_id" class="oe_inline" options="{'no_open': True}"/></div>
+                        </group>
+                        <group string="Sampling Plan (ISO 2859-1, normal, level II)">
+                            <field name="aql" readonly="state != 'pending'"/>
+                            <field name="code_letter"/>
+                            <field name="sample_size"/>
+                            <label for="accept_no" string="Accept / Reject"/>
+                            <div class="o_row">
+                                <span>Ac <field name="accept_no" class="oe_inline"/> / Re <field name="reject_no" class="oe_inline"/></span>
+                            </div>
+                            <field name="defect_qty" readonly="state != 'pending'"/>
+                            <field name="decided_by" invisible="not decided_by"/>
+                            <field name="decided_at" invisible="not decided_at"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Findings" name="findings">
+                            <field name="note" placeholder="What was checked, which defects, measurements..."/>
+                        </page>
+                        <page string="Concession" name="concession" invisible="state not in ('rejected', 'concession')">
+                            <field name="concession_reason" readonly="state != 'rejected'"
+                                   placeholder="Who approved using the rejected parts, why, and any conditions (e.g. 100% sorting on the line)"/>
+                        </page>
+                        <page string="Transfers" name="transfers">
+                            <group>
+                                <field name="hold_picking_id"/>
+                                <field name="release_picking_id"/>
+                                <field name="return_picking_id"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_iqc_inspection_search" model="ir.ui.view">
+        <field name="name">iqc.inspection.search</field>
+        <field name="model">iqc.inspection</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="lot_ids"/>
+                <filter name="pending" string="Waiting" domain="[('state', '=', 'pending')]"/>
+                <filter name="rejected" string="Rejected" domain="[('state', 'in', ('rejected', 'returned', 'concession'))]"/>
+                <separator/>
+                <filter name="date" string="Received" date="date"/>
+                <group>
+                    <filter name="by_vendor" string="Vendor" context="{'group_by': 'partner_id'}"/>
+                    <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_iqc_inspection" model="ir.actions.act_window">
+        <field name="name">Incoming Inspections</field>
+        <field name="res_model">iqc.inspection</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_pending': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No inspections waiting</p>
+            <p>Mark purchased parts "Incoming Inspection Required" on the product. Their vendor receipts then wait here.</p>
+        </field>
+    </record>
+
+    <record id="view_iqc_vendor_stat_list" model="ir.ui.view">
+        <field name="name">iqc.vendor.stat.list</field>
+        <field name="model">iqc.vendor.stat</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false" decoration-danger="reject_rate &gt;= 20">
+                <field name="partner_id"/>
+                <field name="inspection_count" sum="Total"/>
+                <field name="rejected_count" sum="Total"/>
+                <field name="reject_rate"/>
+                <field name="received_qty" digits="[16,0]" sum="Total"/>
+                <field name="sample_qty" sum="Total"/>
+                <field name="defect_qty" sum="Total"/>
+                <field name="ppm"/>
+                <field name="pending_count" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_iqc_vendor_stat" model="ir.actions.act_window">
+        <field name="name">Vendor Incoming Quality</field>
+        <field name="res_model">iqc.vendor.stat</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_iqc_inspection" name="Incoming Inspections" parent="stock.menu_stock_warehouse_mgmt"
+              action="action_iqc_inspection" sequence="2"/>
+    <menuitem id="menu_iqc_vendor_stat" name="Vendor Incoming Quality" parent="stock.menu_warehouse_report"
+              action="action_iqc_vendor_stat" sequence="7"/>
+</odoo>

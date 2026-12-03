@@ -1,0 +1,568 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* incoming_qc
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 05:26+0000\n"
+"PO-Revision-Date: 2026-12-03 05:26+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: incoming_qc
+#. odoo-python
+#: code:addons/incoming_qc/models/incoming_qc.py:0
+msgid "%(product)s is no longer in %(location)s."
+msgstr "%(product)s이(가) 더 이상 %(location)s에 없습니다."
+
+#. module: incoming_qc
+#. odoo-python
+#: code:addons/incoming_qc/models/incoming_qc.py:0
+msgid "%s is already judged."
+msgstr "%s은(는) 이미 판정했습니다."
+
+#. module: incoming_qc
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_iqc_inspection_form
+msgid "/ Re"
+msgstr "/ Re"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__aql
+#: model:ir.model.fields,field_description:incoming_qc.field_product_product__iqc_aql
+#: model:ir.model.fields,field_description:incoming_qc.field_product_template__iqc_aql
+msgid "AQL"
+msgstr "AQL"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__accept_no
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_iqc_inspection_form
+msgid "Ac"
+msgstr "Ac"
+
+#. module: incoming_qc
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_iqc_inspection_form
+msgid "Accept / Reject"
+msgstr "합격 / 불합격 판정 개수"
+
+#. module: incoming_qc
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_iqc_inspection_form
+msgid "Accept by Concession"
+msgstr "특채"
+
+#. module: incoming_qc
+#: model:ir.model.fields,help:incoming_qc.field_iqc_inspection__accept_no
+msgid "Accept the lot when the sample has this many defects or fewer."
+msgstr "샘플 불량이 이 개수 이하면 합격."
+
+#. module: incoming_qc
+#: model:ir.model.fields,help:incoming_qc.field_product_product__iqc_aql
+#: model:ir.model.fields,help:incoming_qc.field_product_template__iqc_aql
+msgid "Acceptable quality level (% defective) for the sampling plan."
+msgstr "샘플링 계획의 합격 품질 수준(불량률 %)."
+
+#. module: incoming_qc
+#: model:ir.model.fields.selection,name:incoming_qc.selection__iqc_inspection__state__accepted
+msgid "Accepted"
+msgstr "합격"
+
+#. module: incoming_qc
+#: model:ir.model.fields.selection,name:incoming_qc.selection__iqc_inspection__state__concession
+msgid "Accepted by Concession"
+msgstr "특채"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__message_needaction
+msgid "Action Needed"
+msgstr "조치 필요"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__message_attachment_count
+msgid "Attachment Count"
+msgstr "첨부 수"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__code_letter
+msgid "Code"
+msgstr "샘플 문자"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__company_id
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_vendor_stat__company_id
+msgid "Company"
+msgstr "회사"
+
+#. module: incoming_qc
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_iqc_inspection_form
+msgid "Concession"
+msgstr "특채"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__concession_reason
+msgid "Concession Reason"
+msgstr "특채 사유"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__create_uid
+msgid "Created by"
+msgstr "작성자"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__create_date
+msgid "Created on"
+msgstr "작성일"
+
+#. module: incoming_qc
+#: model:ir.model.fields,help:incoming_qc.field_iqc_inspection__date
+msgid "Date at which the transfer has been processed or cancelled."
+msgstr "이동을 완료하거나 취소한 날짜."
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__decided_at
+msgid "Decided At"
+msgstr "판정 시각"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__decided_by
+msgid "Decided By"
+msgstr "판정자"
+
+#. module: incoming_qc
+#: model:ir.model.fields,help:incoming_qc.field_iqc_inspection__uom_id
+msgid "Default unit of measure used for all stock operations."
+msgstr "모든 재고 작업에 쓰는 기본 단위."
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_vendor_stat__defect_qty
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_iqc_inspection_list
+msgid "Defects"
+msgstr "불량 수"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__defect_qty
+msgid "Defects in Sample"
+msgstr "샘플 불량 수"
+
+#. module: incoming_qc
+#. odoo-python
+#: code:addons/incoming_qc/models/incoming_qc.py:0
+msgid "Defects must be between 0 and the sample size (%s)."
+msgstr "불량 수는 0부터 샘플 크기(%s) 사이여야 합니다."
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_vendor_stat__ppm
+msgid "Defects per Million (PPM)"
+msgstr "PPM"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__display_name
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_vendor_stat__display_name
+#: model:ir.model.fields,field_description:incoming_qc.field_product_template__display_name
+#: model:ir.model.fields,field_description:incoming_qc.field_stock_location__display_name
+#: model:ir.model.fields,field_description:incoming_qc.field_stock_picking__display_name
+msgid "Display Name"
+msgstr "표시 이름"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__note
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_iqc_inspection_form
+msgid "Findings"
+msgstr "검사 내용"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__message_follower_ids
+msgid "Followers"
+msgstr "팔로워"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "팔로워(파트너)"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__has_message
+msgid "Has Message"
+msgstr "메시지 있음"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__hold_picking_id
+msgid "Hold Transfer"
+msgstr "검사 대기 이동"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__id
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_vendor_stat__id
+#: model:ir.model.fields,field_description:incoming_qc.field_product_template__id
+#: model:ir.model.fields,field_description:incoming_qc.field_stock_location__id
+#: model:ir.model.fields,field_description:incoming_qc.field_stock_picking__id
+msgid "ID"
+msgstr "ID"
+
+#. module: incoming_qc
+#: model:ir.model.fields,help:incoming_qc.field_iqc_inspection__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "체크하면 새 메시지를 확인해야 합니다."
+
+#. module: incoming_qc
+#: model:ir.model.fields,help:incoming_qc.field_iqc_inspection__message_has_error
+#: model:ir.model.fields,help:incoming_qc.field_iqc_inspection__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "체크하면 일부 메시지에 전송 오류가 있습니다."
+
+#. module: incoming_qc
+#: model:ir.model,name:incoming_qc.model_iqc_inspection
+#: model:ir.model.fields,field_description:incoming_qc.field_stock_location__iqc_kind
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_template_form_iqc
+msgid "Incoming Inspection"
+msgstr "수입검사"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_product_product__iqc_required
+#: model:ir.model.fields,field_description:incoming_qc.field_product_template__iqc_required
+msgid "Incoming Inspection Required"
+msgstr "수입검사 대상"
+
+#. module: incoming_qc
+#: model:ir.actions.act_window,name:incoming_qc.action_iqc_inspection
+#: model:ir.ui.menu,name:incoming_qc.menu_iqc_inspection
+msgid "Incoming Inspections"
+msgstr "수입검사"
+
+#. module: incoming_qc
+#. odoo-python
+#: code:addons/incoming_qc/models/incoming_qc.py:0
+#: model:ir.model.fields.selection,name:incoming_qc.selection__stock_location__iqc_kind__hold
+msgid "Inspection Hold"
+msgstr "수입검사 대기"
+
+#. module: incoming_qc
+#. odoo-python
+#: code:addons/incoming_qc/models/incoming_qc.py:0
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_vendor_stat__inspection_count
+#: model:ir.model.fields,field_description:incoming_qc.field_stock_picking__iqc_inspection_ids
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_picking_form_iqc
+msgid "Inspections"
+msgstr "검사"
+
+#. module: incoming_qc
+#: model:ir.model,name:incoming_qc.model_stock_location
+msgid "Inventory Locations"
+msgstr "재고 위치"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_stock_picking__iqc_count
+msgid "Iqc Count"
+msgstr "검사 수"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__message_is_follower
+msgid "Is Follower"
+msgstr "팔로워 여부"
+
+#. module: incoming_qc
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_iqc_inspection_form
+msgid "Judge"
+msgstr "판정"
+
+#. module: incoming_qc
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_iqc_inspection_form
+msgid ""
+"Judge with the defects entered for the sample? Accepted parts go to stock, "
+"rejected parts to the reject location."
+msgstr "입력한 샘플 불량 수로 판정할까요? 합격은 재고로, 불합격은 불합격 위치로 옮깁니다."
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__write_uid
+msgid "Last Updated by"
+msgstr "최근 수정자"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__write_date
+msgid "Last Updated on"
+msgstr "최근 수정일"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__lot_ids
+msgid "Lots"
+msgstr "로트"
+
+#. module: incoming_qc
+#: model_terms:ir.actions.act_window,help:incoming_qc.action_iqc_inspection
+msgid ""
+"Mark purchased parts \"Incoming Inspection Required\" on the product. Their "
+"vendor receipts then wait here."
+msgstr "품목 화면에서 구매 부품을 '수입검사 대상'으로 표시하면, 공급사 입고가 여기서 검사를 기다립니다."
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__message_has_error
+msgid "Message Delivery error"
+msgstr "메시지 전송 오류"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__message_ids
+msgid "Messages"
+msgstr "메시지"
+
+#. module: incoming_qc
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_iqc_inspection_form
+msgid ""
+"Move the rejected parts to stock? The concession reason is kept with the "
+"inspection."
+msgstr "불합격 부품을 재고로 옮길까요? 특채 사유는 검사 기록에 남습니다."
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__name
+msgid "Name"
+msgstr "번호"
+
+#. module: incoming_qc
+#. odoo-python
+#: code:addons/incoming_qc/models/incoming_qc.py:0
+msgid "New"
+msgstr "새로 만들기"
+
+#. module: incoming_qc
+#: model_terms:ir.actions.act_window,help:incoming_qc.action_iqc_inspection
+msgid "No inspections waiting"
+msgstr "기다리는 검사가 없습니다"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__message_needaction_counter
+msgid "Number of Actions"
+msgstr "조치 수"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__message_has_error_counter
+msgid "Number of errors"
+msgstr "오류 수"
+
+#. module: incoming_qc
+#: model:ir.model.fields,help:incoming_qc.field_iqc_inspection__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "조치가 필요한 메시지 수"
+
+#. module: incoming_qc
+#: model:ir.model.fields,help:incoming_qc.field_iqc_inspection__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "전송 오류 메시지 수"
+
+#. module: incoming_qc
+#. odoo-python
+#: code:addons/incoming_qc/models/incoming_qc.py:0
+msgid "Only inventory managers can accept rejected parts by concession."
+msgstr "특채는 재고 관리자만 할 수 있습니다."
+
+#. module: incoming_qc
+#. odoo-python
+#: code:addons/incoming_qc/models/incoming_qc.py:0
+msgid "Only rejected inspections can be accepted by concession."
+msgstr "불합격 판정한 검사만 특채할 수 있습니다."
+
+#. module: incoming_qc
+#. odoo-python
+#: code:addons/incoming_qc/models/incoming_qc.py:0
+msgid "Only rejected inspections can be returned."
+msgstr "불합격 판정한 검사만 반품할 수 있습니다."
+
+#. module: incoming_qc
+#: model:ir.model,name:incoming_qc.model_product_template
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__product_id
+msgid "Product"
+msgstr "품목"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__purchase_id
+msgid "Purchase Order"
+msgstr "구매 발주"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__reject_no
+msgid "Re"
+msgstr "Re"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__picking_id
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_iqc_inspection_form
+msgid "Receipt"
+msgstr "입고"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__date
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_iqc_inspection_search
+msgid "Received"
+msgstr "입고일"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__qty
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_vendor_stat__received_qty
+msgid "Received Qty"
+msgstr "입고 수량"
+
+#. module: incoming_qc
+#: model:ir.model.fields,help:incoming_qc.field_iqc_inspection__reject_no
+msgid "Reject the lot when the sample has this many defects or more."
+msgstr "샘플 불량이 이 개수 이상이면 불합격."
+
+#. module: incoming_qc
+#. odoo-python
+#: code:addons/incoming_qc/models/incoming_qc.py:0
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_vendor_stat__rejected_count
+#: model:ir.model.fields.selection,name:incoming_qc.selection__iqc_inspection__state__rejected
+#: model:ir.model.fields.selection,name:incoming_qc.selection__stock_location__iqc_kind__reject
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_iqc_inspection_search
+msgid "Rejected"
+msgstr "불합격"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_vendor_stat__reject_rate
+msgid "Rejection Rate (%)"
+msgstr "불합격률(%)"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__release_picking_id
+msgid "Release Transfer"
+msgstr "판정 후 이동"
+
+#. module: incoming_qc
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_iqc_inspection_form
+msgid "Return"
+msgstr "반품"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__return_picking_id
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_iqc_inspection_form
+msgid "Return to Vendor"
+msgstr "공급사 반품"
+
+#. module: incoming_qc
+#: model:ir.model.fields.selection,name:incoming_qc.selection__iqc_inspection__state__returned
+msgid "Returned"
+msgstr "반품"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS 전송 오류"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__sample_size
+msgid "Sample Size"
+msgstr "샘플 크기"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_vendor_stat__sample_qty
+msgid "Sampled"
+msgstr "샘플 수"
+
+#. module: incoming_qc
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_iqc_inspection_form
+msgid "Sampling Plan (ISO 2859-1, normal, level II)"
+msgstr "샘플링 계획(ISO 2859-1, 보통 검사, 수준 II)"
+
+#. module: incoming_qc
+#: model:ir.model.fields,help:incoming_qc.field_stock_location__iqc_kind
+msgid "Sits outside the warehouse stock, so nothing here is reserved."
+msgstr "창고 재고(Stock) 밖이라 여기 있는 것은 예약에 잡히지 않습니다."
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__state
+msgid "State"
+msgstr "상태"
+
+#. module: incoming_qc
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_iqc_inspection_search
+msgid "Status"
+msgstr "상태"
+
+#. module: incoming_qc
+#: model:ir.model.fields,help:incoming_qc.field_iqc_inspection__release_picking_id
+msgid "To stock when accepted, to the reject location when rejected."
+msgstr "합격이면 재고로, 불합격이면 불합격 위치로 옮긴 이동."
+
+#. module: incoming_qc
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_iqc_vendor_stat_list
+msgid "Total"
+msgstr "합계"
+
+#. module: incoming_qc
+#: model:ir.model,name:incoming_qc.model_stock_picking
+msgid "Transfer"
+msgstr "이동"
+
+#. module: incoming_qc
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_iqc_inspection_form
+msgid "Transfers"
+msgstr "이동"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__uom_id
+msgid "Unit"
+msgstr "단위"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__partner_id
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_vendor_stat__partner_id
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_iqc_inspection_search
+msgid "Vendor"
+msgstr "공급사"
+
+#. module: incoming_qc
+#: model:ir.actions.act_window,name:incoming_qc.action_iqc_vendor_stat
+#: model:ir.model,name:incoming_qc.model_iqc_vendor_stat
+#: model:ir.ui.menu,name:incoming_qc.menu_iqc_vendor_stat
+msgid "Vendor Incoming Quality"
+msgstr "공급사 수입 품질"
+
+#. module: incoming_qc
+#: model:ir.model.fields,help:incoming_qc.field_product_product__iqc_required
+#: model:ir.model.fields,help:incoming_qc.field_product_template__iqc_required
+msgid ""
+"Vendor receipts of this product wait in the inspection hold location until "
+"inspected."
+msgstr "이 품목의 공급사 입고는 검사할 때까지 수입검사 대기 위치에 있습니다."
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_vendor_stat__pending_count
+#: model:ir.model.fields.selection,name:incoming_qc.selection__iqc_inspection__state__pending
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_iqc_inspection_search
+msgid "Waiting"
+msgstr "대기"
+
+#. module: incoming_qc
+#: model:ir.model.fields,field_description:incoming_qc.field_iqc_inspection__website_message_ids
+msgid "Website Messages"
+msgstr "웹사이트 메시지"
+
+#. module: incoming_qc
+#: model:ir.model.fields,help:incoming_qc.field_iqc_inspection__website_message_ids
+msgid "Website communication history"
+msgstr "웹사이트 소통 내역"
+
+#. module: incoming_qc
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_iqc_inspection_form
+msgid "What was checked, which defects, measurements..."
+msgstr "무엇을 봤는지, 어떤 불량인지, 측정값..."
+
+#. module: incoming_qc
+#: model_terms:ir.ui.view,arch_db:incoming_qc.view_iqc_inspection_form
+msgid ""
+"Who approved using the rejected parts, why, and any conditions (e.g. 100% "
+"sorting on the line)"
+msgstr "누가 왜 불합격 부품 사용을 승인했는지, 조건(예: 라인에서 전수 선별)"
+
+#. module: incoming_qc
+#. odoo-python
+#: code:addons/incoming_qc/models/incoming_qc.py:0
+msgid "Write the concession reason first (who approved it and why)."
+msgstr "특채 사유(누가, 왜 승인했는지)를 먼저 적으세요."
+
+#. module: incoming_qc
+#. odoo-python
+#: code:addons/incoming_qc/models/incoming_qc.py:0
+msgid "picking_id"
+msgstr "입고"
