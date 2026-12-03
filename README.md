@@ -12,6 +12,7 @@
 | [`addons/lot_trace/`](addons/lot_trace/) | 로트 추적 품질 조사: 불량 신고 로트들이 함께 쓴 부품 로트 찾기(원인 후보, 범위 좁은 순), 의심 로트로 만든 모든 로트·출하 고객(반품 뺀 수량)·남은 재고, 격리 위치로 내부 이동 만들기. 테스트 6개, 한국어 번역 | ✅ |
 | [`addons/stock_ledger/`](addons/stock_ledger/) | 재고 수불부: 기간·창고별로 품목마다 기초 → 입고(구매·생산·반품·기타) → 출고(판매·생산 투입·기타) → 기말 수량·금액, 현재고와 맞는지 차이 칸, 근거 이동 내역, 가로 A4 PDF([예시](docs/stock-ledger-sample.pdf)). 월 마감: 월 총평균 단가로 출고·기말 금액 확정, 전달 기말 → 기초, Odoo 평가와 차이, 마감한 달 재고 이동 잠금. 테스트 9개, 한국어 번역 | ✅ |
 | [`addons/incoming_qc/`](addons/incoming_qc/) | 수입검사: 표시한 구매 부품은 입고 즉시 재고 밖 검사 대기로, ISO 2859-1 샘플 크기·합격 판정 개수(AQL), 판정 후 재고 또는 불합격 위치, 공급사 반품·특채(관리자, 사유 필수), 공급사별 불합격률·PPM. 테스트 7개, 한국어 번역 | ✅ |
+| [`addons/mfg_cost/`](addons/mfg_cost/) | 제조원가 계산: 월 마감 때 제조 오더마다 재료비(부품 소비 × 그달 총평균 단가) + 가공비(그달 총액을 표준 공수로 배부), 부품 → 반제품 → 완제품 순서(위상 정렬)로 계산해 생산 입고 금액을 실제원가로, 오더별 원가 계산서와 표준원가 차이. 테스트 4개, 한국어 번역 | ✅ |
 | [`addons/kr_ui/`](addons/kr_ui/) | 한국 사용 편의: 사업자등록번호 라벨·000-00-00000 형식, 부가세 별도 가격(B2B), 세금 이름 한국어. 테스트 5개 | ✅ |
 | [`migration/`](migration/) | 옛 ERP(SQLite) → Odoo 이관: 정제 규칙 8개와 점검 보고서, JSON-RPC 적재(다시 돌려도 안전), 거래처·품목·BOM·재고·채권 키별 검증 보고서. 테스트 9개 | ✅ |
 | [`scripts/`](scripts/) | Windows에서 설치 없이 로컬 Odoo 띄우기(PostgreSQL 바이너리 + Odoo 소스 + venv) | ✅ |
@@ -30,7 +31,7 @@ scripts/stop.sh    # PostgreSQL 끄기 (Odoo는 Ctrl+C)
 
 ![한국 회사 DB 판매 화면](docs/kr-order.png)
 
-Odoo 기본 영어 데모 DB도 볼 수 있습니다: `./venv/Scripts/python.exe odoo/odoo-bin -c odoo.conf -d erp -i sale_management,stock,account,mrp,purchase,order_watch,material_plan,lot_trace,stock_ledger,incoming_qc --with-demo --stop-after-init` 후 `ODOO_DB=erp scripts/start.sh`.
+Odoo 기본 영어 데모 DB도 볼 수 있습니다: `./venv/Scripts/python.exe odoo/odoo-bin -c odoo.conf -d erp -i sale_management,stock,account,mrp,purchase,order_watch,material_plan,lot_trace,stock_ledger,incoming_qc,mfg_cost --with-demo --stop-after-init` 후 `ODOO_DB=erp scripts/start.sh`.
 
 SQL 연습만 하려면 Python만 있으면 됩니다.
 

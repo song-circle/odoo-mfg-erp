@@ -57,8 +57,11 @@ class StockPeriodClose(models.Model):
         return self._last(company).date_end
 
     @api.model
-    def close_month(self, month, company=None):
-        """month(그달 아무 날)를 마감한다. 마감한 달이 있으면 바로 다음 달만 마감할 수 있다."""
+    def close_month(self, month, company=None, values=None):
+        """month(그달 아무 날)를 마감한다. 마감한 달이 있으면 바로 다음 달만 마감할 수 있다.
+
+        values: 마감 기록에 같이 넣을 값(다른 모듈이 쓰는 입력값, 예: 그달 가공비)
+        """
         company = company or self.env.company
         if not self.env.user.has_group('stock.group_stock_manager'):
             raise UserError(_("Only inventory managers can close a month."))
@@ -73,6 +76,7 @@ class StockPeriodClose(models.Model):
         ledger = self.env['sl.ledger'].with_company(company).create({
             'company_id': company.id, 'date_from': month, 'date_to': month_end(month)})
         ledger._make_lines()
+        work = {'month': month, 'company': company, 'ledger': ledger, 'values': dict(values or {})}
         previous = {l.product_id: l for l in last.line_ids}
         rows = {l.product_id: l for l in ledger.line_ids}
         # 판정 대상: 이번 달 수불이 있거나 전달 기말이 남은 품목
@@ -80,20 +84,21 @@ class StockPeriodClose(models.Model):
             {p.id for p in rows} | {p.id for p, l in previous.items() if l.closing_qty or l.closing_value})
         to_date = month_end(month)
         odoo_values = {p.id: p.total_value for p in products.with_company(company).with_context(to_date=to_date)}
-        vals = []
-        for product in products.sorted(lambda p: (p.default_code or '', p.name)):
+        lines = {}
+        # 계산 순서는 _close_order가 정한다(제조원가를 넣으면 부품 → 반제품 → 완제품 순)
+        for product in self._close_order(products, work):
             row = rows.get(product)
             prev = previous.get(product)
             if prev:
                 open_q, open_v = prev.closing_qty, prev.closing_value
             else:
                 open_q, open_v = (row.opening_qty, row.opening_value) if row else (0.0, 0.0)
-            in_q, in_v = (row.in_qty, row.in_value) if row else (0.0, 0.0)
+            in_q = row.in_qty if row else 0.0
+            in_v = self._close_in_value(product, row, lines, work)
             out_q = row.out_qty if row else 0.0
             base_q = open_q + in_q
             rounding = product.uom_id.rounding
-            avg = (open_v + in_v) / base_q if not float_is_zero(base_q, precision_rounding=rounding) \
-                else product.with_company(company).standard_price
+            avg = (open_v + in_v) / base_q if not float_is_zero(base_q, precision_rounding=rounding)                 else product.with_company(company).standard_price
             close_q = base_q - out_q
             if float_is_zero(close_q, precision_rounding=rounding):
                 # 다 나갔으면 남은 금액(반올림 찌꺼기 포함)은 모두 출고 금액으로
@@ -102,13 +107,29 @@ class StockPeriodClose(models.Model):
             else:
                 out_v = company.currency_id.round(out_q * avg)
                 close_v = open_v + in_v - out_v
-            vals.append({
+            lines[product] = {
                 'product_id': product.id, 'opening_qty': open_q, 'opening_value': open_v,
                 'in_qty': in_q, 'in_value': in_v, 'avg_cost': avg, 'out_qty': out_q, 'out_value': out_v,
                 'closing_qty': close_q, 'closing_value': close_v, 'odoo_value': odoo_values.get(product.id, 0.0),
-            })
-        return self.create({'company_id': company.id, 'month': month,
-                            'line_ids': [fields.Command.create(v) for v in vals]})
+            }
+        vals = [lines[p] for p in products.sorted(lambda p: (p.default_code or '', p.name))]
+        return self.create({'company_id': company.id, 'month': month, **work['values'],
+                            'line_ids': [fields.Command.create(v) for v in vals], **self._close_extra(lines, work)})
+
+    @api.model
+    def _close_order(self, products, work):
+        """품목을 계산할 순서"""
+        return products.sorted(lambda p: (p.default_code or '', p.name))
+
+    @api.model
+    def _close_in_value(self, product, row, lines, work):
+        """그달 입고 금액. 기본은 Odoo 이동 금액 그대로. lines: 앞서 계산한 품목의 마감 값"""
+        return row.in_value if row else 0.0
+
+    @api.model
+    def _close_extra(self, lines, work):
+        """마감 기록에 더 넣을 값"""
+        return {}
 
     def action_reopen(self):
         """마지막 마감만 취소할 수 있다(중간 달을 풀면 그 뒤 달 기초가 틀어진다)."""
@@ -199,7 +220,11 @@ class SlCloseWizard(models.TransientModel):
         for wiz in self:
             wiz.last_closed = self.env['sl.period.close']._lock_date(wiz.company_id)
 
+    def _close_values(self):
+        """마감 기록에 넘길 입력값(다른 모듈이 마법사에 칸을 더하면 여기에)"""
+        return {}
+
     def action_close(self):
-        close = self.env['sl.period.close'].close_month(self.month, self.company_id)
+        close = self.env['sl.period.close'].close_month(self.month, self.company_id, self._close_values())
         return {'type': 'ir.actions.act_window', 'res_model': 'sl.period.close', 'res_id': close.id,
                 'view_mode': 'form', 'views': [(False, 'form')]}

@@ -23,7 +23,7 @@ $ODOO -i base --load-language=ko_KR --stop-after-init
 echo "2/5 한국 회사로 설정"
 ./venv/Scripts/python.exe odoo/odoo-bin shell -c odoo.conf -d "$DB" --no-http < scripts/kr_company.py
 echo "3/5 판매·재고·회계(한국 계정과목)·제조·구매 + 내 모듈"
-$ODOO -i sale_management,stock,account,mrp,purchase,kr_ui,order_watch,material_plan,lot_trace,stock_ledger,incoming_qc --stop-after-init
+$ODOO -i sale_management,stock,account,mrp,purchase,kr_ui,order_watch,material_plan,lot_trace,stock_ledger,incoming_qc,mfg_cost --stop-after-init
 tools/pgsql/bin/psql.exe -p 5433 -U odoo -d "$DB" -c "update res_company set account_use_credit_limit = true"
 echo "4/5 옛 ERP 데이터 이관 (Odoo 서버를 잠깐 띄움)"
 $ODOO --http-port=8071 &

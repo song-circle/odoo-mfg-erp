@@ -72,23 +72,27 @@
                             <field name="diff_value"/>
                         </group>
                     </group>
-                    <field name="line_ids">
-                        <list decoration-danger="diff_value != 0">
-                            <field name="currency_id" column_invisible="True"/>
-                            <field name="product_id" width="220"/>
-                            <field name="opening_qty" digits="[16,0]" sum="Total"/>
-                            <field name="opening_value" sum="Total"/>
-                            <field name="in_qty" digits="[16,0]" sum="Total"/>
-                            <field name="in_value" sum="Total"/>
-                            <field name="avg_cost" digits="[16,0]"/>
-                            <field name="out_qty" digits="[16,0]" sum="Total"/>
-                            <field name="out_value" sum="Total"/>
-                            <field name="closing_qty" digits="[16,0]" sum="Total"/>
-                            <field name="closing_value" sum="Total"/>
-                            <field name="odoo_value" sum="Total" optional="hide"/>
-                            <field name="diff_value" sum="Total" optional="show"/>
-                        </list>
-                    </field>
+                    <notebook>
+                        <page name="products" string="Products">
+                            <field name="line_ids">
+                                <list decoration-danger="diff_value != 0">
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="product_id" width="220"/>
+                                    <field name="opening_qty" digits="[16,0]" sum="Total"/>
+                                    <field name="opening_value" sum="Total"/>
+                                    <field name="in_qty" digits="[16,0]" sum="Total"/>
+                                    <field name="in_value" sum="Total"/>
+                                    <field name="avg_cost" digits="[16,0]"/>
+                                    <field name="out_qty" digits="[16,0]" sum="Total"/>
+                                    <field name="out_value" sum="Total"/>
+                                    <field name="closing_qty" digits="[16,0]" sum="Total"/>
+                                    <field name="closing_value" sum="Total"/>
+                                    <field name="odoo_value" sum="Total" optional="hide"/>
+                                    <field name="diff_value" sum="Total" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>

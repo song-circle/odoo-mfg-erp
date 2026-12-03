@@ -1,0 +1,281 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mfg_cost
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 07:01+0000\n"
+"PO-Revision-Date: 2026-12-03 07:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost__total_cost
+msgid "Actual Cost"
+msgstr "실제원가"
+
+#. module: mfg_cost
+#: model:ir.model.fields,help:mfg_cost.field_mc_production_cost__variance
+msgid "Actual cost − Odoo value. Positive: it cost more than standard."
+msgstr "실제원가 − Odoo 금액. 양수면 표준원가보다 많이 들었습니다."
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost_line__unit_cost
+msgid "Average Cost"
+msgstr "총평균 단가"
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost__close_id
+msgid "Close"
+msgstr "마감"
+
+#. module: mfg_cost
+#: model:ir.model,name:mfg_cost.model_sl_period_close_wizard
+msgid "Close a Stock Month"
+msgstr "재고 월 마감하기"
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost_line__product_id
+msgid "Component"
+msgstr "부품"
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost_line__qty
+msgid "Consumed"
+msgstr "소비 수량"
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost__conversion_cost
+msgid "Conversion"
+msgstr "가공비"
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_sl_period_close__conversion_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_sl_period_close_wizard__conversion_cost
+msgid "Conversion Cost"
+msgstr "가공비"
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost_line__cost_id
+msgid "Cost"
+msgstr "원가 계산서"
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost__create_uid
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost_line__create_uid
+msgid "Created by"
+msgstr "작성자"
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost__create_date
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost_line__create_date
+msgid "Created on"
+msgstr "작성일"
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost__currency_id
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost_line__currency_id
+#: model:ir.model.fields,field_description:mfg_cost.field_sl_period_close_wizard__currency_id
+msgid "Currency"
+msgstr "통화"
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost__display_name
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost_line__display_name
+#: model:ir.model.fields,field_description:mfg_cost.field_product_template__display_name
+#: model:ir.model.fields,field_description:mfg_cost.field_sl_period_close__display_name
+#: model:ir.model.fields,field_description:mfg_cost.field_sl_period_close_wizard__display_name
+msgid "Display Name"
+msgstr "표시명"
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost__id
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost_line__id
+#: model:ir.model.fields,field_description:mfg_cost.field_product_template__id
+#: model:ir.model.fields,field_description:mfg_cost.field_sl_period_close__id
+#: model:ir.model.fields,field_description:mfg_cost.field_sl_period_close_wizard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: mfg_cost
+#: model:ir.model.fields,help:mfg_cost.field_sl_period_close_wizard__conversion_cost
+msgid ""
+"Labour and factory overhead of the month from accounting. Allocated to the "
+"month's manufacturing orders by standard minutes."
+msgstr "회계에서 집계한 그달 노무비 + 제조경비. 그달 제조 오더에 표준 공수 비율로 나눕니다."
+
+#. module: mfg_cost
+#: model:ir.model.fields,help:mfg_cost.field_sl_period_close__conversion_cost
+msgid ""
+"Labour and factory overhead of the month, allocated to manufacturing orders "
+"by standard minutes."
+msgstr "그달 노무비 + 제조경비. 제조 오더에 표준 공수 비율로 나눕니다."
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost__write_uid
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost_line__write_uid
+msgid "Last Updated by"
+msgstr "최근 수정자"
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost__write_date
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost_line__write_date
+msgid "Last Updated on"
+msgstr "최근 수정일"
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost__line_ids
+msgid "Line"
+msgstr "줄"
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost__production_id
+msgid "Manufacturing Order"
+msgstr "제조 오더"
+
+#. module: mfg_cost
+#: model:ir.model,name:mfg_cost.model_mc_production_cost
+msgid "Manufacturing Order Actual Cost"
+msgstr "제조 오더 실제원가"
+
+#. module: mfg_cost
+#: model:ir.model,name:mfg_cost.model_mc_production_cost_line
+msgid "Manufacturing Order Actual Cost: Component"
+msgstr "제조 오더 실제원가: 부품"
+
+#. module: mfg_cost
+#: model_terms:ir.actions.act_window,help:mfg_cost.action_mc_production_cost
+msgid ""
+"Manufacturing orders are costed when their month is closed (Inventory → "
+"Reporting → Close a Stock Month)."
+msgstr "제조 오더 원가는 그 달을 마감할 때 계산합니다(재고 관리 → 보고 → 재고 월 마감하기)."
+
+#. module: mfg_cost
+#. odoo-python
+#: code:addons/mfg_cost/models/mfg_cost.py:0
+msgid ""
+"Manufacturing orders of %s make a loop (a product is used to make itself)."
+msgstr "%s 제조 오더에 순환이 있습니다(어떤 품목이 자기 자신을 만드는 데 쓰임)."
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost__material_cost
+msgid "Material"
+msgstr "재료비"
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost__month
+#: model_terms:ir.ui.view,arch_db:mfg_cost.view_mc_production_cost_search
+msgid "Month"
+msgstr "월"
+
+#. module: mfg_cost
+#: model:ir.model,name:mfg_cost.model_sl_period_close
+msgid "Monthly Stock Close"
+msgstr "재고 월 마감"
+
+#. module: mfg_cost
+#: model_terms:ir.actions.act_window,help:mfg_cost.action_mc_production_cost
+msgid "No production costed yet"
+msgstr "아직 계산한 제조원가가 없습니다"
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost__odoo_value
+msgid "Odoo Value"
+msgstr "Odoo 금액"
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost__qty
+msgid "Produced"
+msgstr "생산 수량"
+
+#. module: mfg_cost
+#: model:ir.model,name:mfg_cost.model_product_template
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost__product_id
+#: model_terms:ir.ui.view,arch_db:mfg_cost.view_mc_production_cost_search
+msgid "Product"
+msgstr "품목"
+
+#. module: mfg_cost
+#: model:ir.actions.act_window,name:mfg_cost.action_mc_production_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_sl_period_close__production_cost_ids
+#: model:ir.ui.menu,name:mfg_cost.menu_mc_production_cost
+#: model_terms:ir.ui.view,arch_db:mfg_cost.view_sl_period_close_form_mc
+msgid "Production Cost"
+msgstr "제조원가"
+
+#. module: mfg_cost
+#. odoo-python
+#: code:addons/mfg_cost/models/mfg_cost.py:0
+msgid "Production Cost %s"
+msgstr "제조원가 %s"
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_sl_period_close__production_count
+msgid "Production Count"
+msgstr "제조 오더 수"
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost__minutes
+#: model:ir.model.fields,field_description:mfg_cost.field_product_product__mc_minutes
+#: model:ir.model.fields,field_description:mfg_cost.field_product_template__mc_minutes
+msgid "Standard Minutes"
+msgstr "표준 공수(분)"
+
+#. module: mfg_cost
+#: model:ir.model.fields,help:mfg_cost.field_mc_production_cost__minutes
+msgid "Standard minutes per unit x quantity produced"
+msgstr "개당 표준 공수 × 생산 수량"
+
+#. module: mfg_cost
+#: model:ir.model.fields,help:mfg_cost.field_product_product__mc_minutes
+#: model:ir.model.fields,help:mfg_cost.field_product_template__mc_minutes
+msgid ""
+"Standard work minutes to make one unit. The month's conversion cost is "
+"allocated to manufacturing orders by standard minutes x quantity produced."
+msgstr "한 개를 만드는 표준 작업 시간(분). 그달 가공비를 표준 공수 × 생산 수량 비율로 제조 오더에 나눕니다."
+
+#. module: mfg_cost
+#: model:ir.model.fields,help:mfg_cost.field_mc_production_cost_line__unit_cost
+msgid "The component's total average cost of the month"
+msgstr "그달 부품의 총평균 단가"
+
+#. module: mfg_cost
+#. odoo-python
+#: code:addons/mfg_cost/models/mfg_cost.py:0
+msgid ""
+"There is conversion cost to allocate, but no manufacturing order of %s has "
+"standard minutes. Set Standard Minutes on the produced products."
+msgstr "나눌 가공비가 있는데 %s 제조 오더에 표준 공수가 없습니다. 생산한 품목에 표준 공수를 넣으세요."
+
+#. module: mfg_cost
+#: model_terms:ir.ui.view,arch_db:mfg_cost.view_mc_production_cost_form
+#: model_terms:ir.ui.view,arch_db:mfg_cost.view_mc_production_cost_list
+#: model_terms:ir.ui.view,arch_db:mfg_cost.view_sl_period_close_form_mc
+msgid "Total"
+msgstr "합계"
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost__unit_cost
+msgid "Unit Cost"
+msgstr "단위 원가"
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost_line__value
+msgid "Value"
+msgstr "금액"
+
+#. module: mfg_cost
+#: model:ir.model.fields,help:mfg_cost.field_mc_production_cost__odoo_value
+msgid "Value Odoo put on the finished goods receipt (standard cost)"
+msgstr "Odoo가 완성품 입고에 매긴 금액(표준원가)"
+
+#. module: mfg_cost
+#: model:ir.model.fields,field_description:mfg_cost.field_mc_production_cost__variance
+msgid "Variance"
+msgstr "원가 차이"

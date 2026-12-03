@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mc_production_cost_user,mc.production.cost user,model_mc_production_cost,stock.group_stock_user,1,0,0,0
+access_mc_production_cost_manager,mc.production.cost manager,model_mc_production_cost,stock.group_stock_manager,1,1,1,1
+access_mc_production_cost_line_user,mc.production.cost.line user,model_mc_production_cost_line,stock.group_stock_user,1,0,0,0
+access_mc_production_cost_line_manager,mc.production.cost.line manager,model_mc_production_cost_line,stock.group_stock_manager,1,1,1,1
