@@ -64,6 +64,11 @@ class TestIncomingQc(TransactionCase):
         self.assertEqual(sampling_plan(200, '4.0'), ('G', 32, 3, 4))
         # 화살표 칸: 로트 20개(C)는 AQL 1.0 계획이 없어서 아래 계획(13개, Ac 0)을 쓴다
         self.assertEqual(sampling_plan(20, '1.0'), ('C', 13, 0, 1))
+        # 0 1과 1 2 사이의 ↓ 칸: 아래 줄 계획을 쓴다(샘플 크기가 문자보다 커진다)
+        self.assertEqual(sampling_plan(200, '1.0'), ('G', 50, 1, 2))
+        self.assertEqual(sampling_plan(400, '0.65'), ('H', 80, 1, 2))
+        self.assertEqual(sampling_plan(60, '2.5'), ('E', 20, 1, 2))
+        self.assertEqual(sampling_plan(40, '4.0'), ('D', 13, 1, 2))
         # 샘플 20개 계획인데 로트가 10개면 전수 검사
         self.assertEqual(sampling_plan(10, '0.65'), ('B', 10, 0, 1))
 
