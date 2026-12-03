@@ -1,4 +1,6 @@
-from odoo import Command
+from datetime import timedelta
+
+from odoo import Command, fields
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
@@ -16,6 +18,8 @@ class TestMaterialPlan(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.company = cls.env.company
+        cls.env.user.tz = 'Asia/Seoul'  # UTC와 날짜가 갈리는 시간대에서 확인(한국 00~09시는 UTC로 전날)
+        cls.Line = cls.env['mp.plan.line']
         cls.stock = cls.env['stock.warehouse'].search([('company_id', '=', cls.company.id)], limit=1).lot_stock_id
         cls.v1 = cls.env['res.partner'].create({'name': 'MP Vendor 1'})
         cls.v2 = cls.env['res.partner'].create({'name': 'MP Vendor 2'})
@@ -45,11 +49,13 @@ class TestMaterialPlan(TransactionCase):
         Quant._update_available_quantity(cls.semi, cls.stock, 5)
         Quant._update_available_quantity(cls.raw_a, cls.stock, 10)
 
-        # 확정 발주: RAW_A 6개 입고 예정
-        cls.env['purchase.order'].create({
+        # 확정 발주: RAW_A 6개 오늘 입고 예정 (날짜 테스트에서 미룬다)
+        cls.po = cls.env['purchase.order'].create({
             'partner_id': cls.v1.id,
-            'order_line': [Command.create({'product_id': cls.raw_a.id, 'product_qty': 6})],
-        }).button_confirm()
+            'order_line': [Command.create({'product_id': cls.raw_a.id, 'product_qty': 6,
+                                           'date_planned': fields.Datetime.now()})],
+        })
+        cls.po.button_confirm()
         # 확정 수주 FG 10, 견적 상태 수주 FG 100(세지 않음)
         for qty, confirm in ((10, True), (100, False)):
             so = cls.env['sale.order'].create({
@@ -58,6 +64,7 @@ class TestMaterialPlan(TransactionCase):
             })
             if confirm:
                 so.action_confirm()
+                cls.so = so
 
         cls.mine = cls.fg | cls.semi | cls.raw_a | cls.raw_b | cls.raw_c
 
@@ -84,6 +91,47 @@ class TestMaterialPlan(TransactionCase):
         self.assertEqual((b.shortage_qty, b.suggested_qty, b.vendor_id, b.lead_days), (7, 50, self.v1, 7))
         # RAW_C: FG 6 x 1
         self.assertEqual((c.level, c.shortage_qty, c.vendor_id), (1, 6, self.v2))
+
+    def test_dates_lead_times_and_late_supply(self):
+        """수주 납기 T+10, 제조 리드타임 FG 2일·SEMI 3일, RAW_A 확정 발주는 T+20에 들어온다."""
+        today = fields.Date.context_today(self.env['mp.plan.line'])
+        T = lambda n: today + timedelta(days=n)  # noqa: E731
+        self.bom_fg.produce_delay = 2
+        self.bom_semi.produce_delay = 3
+        self.so.picking_ids.scheduled_date = self.Line._mp_utc(T(10))
+        self.po.picking_ids.scheduled_date = self.Line._mp_utc(T(20))
+
+        plan = self._plan()
+        orders = lambda p: [(o.need_date, o.order_date, o.qty, o.late) for o in plan[p].order_ids.sorted('need_date')]  # noqa: E731
+        # FG: T+10에 6개 필요 → T+8에 시작
+        self.assertEqual(orders(self.fg), [(T(10), T(8), 6, False)])
+        # SEMI: FG 시작일 T+8에 12개 필요, 재고 5 → 7개, T+5에 시작
+        self.assertEqual(orders(self.semi), [(T(8), T(5), 7, False)])
+        # RAW_A: T+5에 28(SEMI), T+8에 18(FG). 재고 10. T+20 입고분은 앞선 부족을 못 메운다 → 18 + 18
+        self.assertEqual(orders(self.raw_a), [(T(5), T(0), 18, False), (T(8), T(3), 18, False)])
+        self.assertEqual((plan[self.raw_a].shortage_qty, plan[self.raw_a].projected_qty), (36, -30))
+        # RAW_B: T+5에 7개, 리드타임 7일 → 발주일 T-2, 이미 늦음. 최소 주문 50
+        self.assertEqual(orders(self.raw_b), [(T(5), T(-2), 50, True)])
+        self.assertTrue(plan[self.raw_b].late)
+        self.assertEqual((plan[self.raw_b].first_need_date, plan[self.raw_b].order_by_date), (T(5), T(-2)))
+        # RAW_C: FG 시작일 T+8에 6개, 리드타임 3일
+        self.assertEqual(orders(self.raw_c), [(T(8), T(5), 6, False)])
+
+        # 날짜대로 만들면(늦은 발주 포함) 다시 계산했을 때 남는 계획 오더가 없다
+        self.env['mp.plan.line'].browse([l.id for l in plan.values()]).action_create_orders()
+        mo_fg = self.env['mrp.production'].search([('product_id', '=', self.fg.id)])
+        local = self.Line._mp_local_date
+        self.assertEqual((local(mo_fg.date_start), local(mo_fg.date_finished)), (T(8), T(10)))
+        rfq_b = self.env['purchase.order.line'].search([('product_id', '=', self.raw_b.id), ('order_id.state', '=', 'draft')])
+        self.assertEqual(local(rfq_b.date_planned), T(5))
+        plan = self._plan()
+        self.assertFalse(sum((l.order_ids for l in plan.values()), self.env['mp.plan.order']))
+
+    def test_past_due_demand_is_needed_today(self):
+        today = fields.Date.context_today(self.env['mp.plan.line'])
+        self.so.picking_ids.scheduled_date = self.Line._mp_utc(today - timedelta(days=7))
+        fg = self._plan()[self.fg]
+        self.assertEqual((fg.first_need_date, fg.shortage_qty), (today, 6))
 
     def test_create_orders_then_nothing_left(self):
         plan = self._plan()

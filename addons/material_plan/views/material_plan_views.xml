@@ -16,14 +16,17 @@
                 <field name="qty_available"/>
                 <field name="incoming_qty"/>
                 <field name="outgoing_qty"/>
-                <field name="rfq_qty" optional="show"/>
+                <field name="rfq_qty" optional="hide"/>
                 <field name="dependent_qty"/>
                 <field name="projected_qty" optional="hide"/>
                 <field name="shortage_qty"/>
                 <field name="suggested_qty"/>
-                <field name="uom_id" optional="show"/>
+                <field name="uom_id" optional="hide"/>
+                <field name="first_need_date" optional="show"/>
+                <field name="order_by_date" optional="show" decoration-danger="late" decoration-bf="late"/>
+                <field name="late" column_invisible="True"/>
                 <field name="vendor_id" optional="show"/>
-                <field name="lead_days" optional="hide"/>
+                <field name="lead_days" optional="show"/>
                 <field name="needed_by" optional="show"/>
                 <field name="computed_at" optional="hide"/>
             </list>
@@ -38,6 +41,7 @@
                 <field name="product_id"/>
                 <field name="vendor_id"/>
                 <filter name="shortage" string="Shortage" domain="[('shortage_qty', '&gt;', 0)]"/>
+                <filter name="late" string="Late" domain="[('late', '=', True)]"/>
                 <separator/>
                 <filter name="make" string="Make" domain="[('make_or_buy', '=', 'make')]"/>
                 <filter name="buy" string="Buy" domain="[('make_or_buy', '=', 'buy')]"/>
@@ -65,4 +69,57 @@
 
     <menuitem id="menu_mp_plan_line" name="Material Plan" parent="mrp.mrp_planning_menu_root"
               action="action_mp_plan_line" sequence="5"/>
+
+    <!-- 계획 오더: 날짜별 -->
+    <record id="view_mp_plan_order_list" model="ir.ui.view">
+        <field name="name">mp.plan.order.list</field>
+        <field name="model">mp.plan.order</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false" decoration-danger="late">
+                <header>
+                    <button name="action_create_orders" type="object" string="Create Orders"/>
+                </header>
+                <field name="order_date" decoration-bf="late"/>
+                <field name="need_date"/>
+                <field name="product_id"/>
+                <field name="make_or_buy"/>
+                <field name="shortage_qty" sum="Total"/>
+                <field name="qty" sum="Total"/>
+                <field name="uom_id"/>
+                <field name="vendor_id"/>
+                <field name="late"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mp_plan_order_search" model="ir.ui.view">
+        <field name="name">mp.plan.order.search</field>
+        <field name="model">mp.plan.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/>
+                <field name="vendor_id"/>
+                <filter name="late" string="Late" domain="[('late', '=', True)]"/>
+                <separator/>
+                <filter name="make" string="Make" domain="[('make_or_buy', '=', 'make')]"/>
+                <filter name="buy" string="Buy" domain="[('make_or_buy', '=', 'buy')]"/>
+                <group>
+                    <filter name="by_order_week" string="Order By (Week)" context="{'group_by': 'order_date:week'}"/>
+                    <filter name="by_vendor" string="Vendor" context="{'group_by': 'vendor_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mp_plan_order" model="ir.actions.act_window">
+        <field name="name">Planned Orders</field>
+        <field name="res_model">mp.plan.order</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="view_mp_plan_order_search"/>
+        <field name="domain">[('company_id', 'in', allowed_company_ids)]</field>
+        <field name="context">{'search_default_by_order_week': 1}</field>
+    </record>
+
+    <menuitem id="menu_mp_plan_order" name="Planned Orders" parent="mrp.mrp_planning_menu_root"
+              action="action_mp_plan_order" sequence="6"/>
 </odoo>

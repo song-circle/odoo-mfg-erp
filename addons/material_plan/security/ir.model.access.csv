@@ -1,3 +1,5 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_mp_plan_line_mrp,mp.plan.line mrp,model_mp_plan_line,mrp.group_mrp_user,1,1,1,1
 access_mp_plan_line_purchase,mp.plan.line purchase,model_mp_plan_line,purchase.group_purchase_user,1,1,1,1
+access_mp_plan_order_mrp,mp.plan.order mrp,model_mp_plan_order,mrp.group_mrp_user,1,1,1,1
+access_mp_plan_order_purchase,mp.plan.order purchase,model_mp_plan_order,purchase.group_purchase_user,1,1,1,1

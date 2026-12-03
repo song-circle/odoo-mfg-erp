@@ -1,13 +1,15 @@
 {
     'name': 'Material Plan: Multi-level Shortage and Order Proposals',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'category': 'Manufacturing/Manufacturing',
-    'summary': 'Net requirements through every BOM level, with purchase and manufacturing proposals',
+    'summary': 'Time-phased net requirements through every BOM level, with order-by dates and purchase/manufacturing proposals',
     'description': """
 Simple MRP run for a small manufacturer:
 
-* Starts from Odoo's forecast (on hand + incoming - outgoing), so confirmed sales orders,
-  purchase orders and manufacturing orders are all counted.
+* Uses the same open stock moves as Odoo's forecast, with their dates, so confirmed sales orders,
+  purchase orders and manufacturing orders are all counted on the day they happen.
+* Rolls stock forward day by day; each day it goes negative becomes a planned order.
+  Order-by date = need date - lead time (vendor lead time, or the BOM's manufacturing lead time).
 * Walks the BOMs level by level (low-level code), so a component used at several levels is netted once
   with its total requirement.
 * Draft RFQs count as supply, so pressing "Create Orders" twice does not order twice.

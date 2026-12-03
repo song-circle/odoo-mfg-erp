@@ -6,6 +6,7 @@
 - R016 온습도 센서 칩은 공급사를 일부러 비워 둔다(발주 만들기에서 '공급사 없음'으로 걸러지는지 보기)
 - 구리선 1.0mm(R004) 확정 발주 2000개(입고 예정). 그래도 모자란 280개가 최소 주문 1000개로 올라가는 것을 보여 준다
 - 큰 수주 2건(F006 8000, F003 6000): 반제품·원자재까지 부족이 내려가게
+- 제조 리드타임: 완제품 3일, 반제품 2일
 - 마지막에 자재 소요 계획을 한 번 계산해 둔다
 """
 from datetime import timedelta
@@ -38,6 +39,10 @@ for name, items in VENDORS.items():
             p.write({'seller_ids': [Command.create({
                 'partner_id': v.id, 'min_qty': min_qty, 'delay': delay, 'price': p.standard_price})]})
 
+# 제조 리드타임: 완제품 3일, 반제품 2일
+for bom in env['mrp.bom'].search([]):  # noqa: F821
+    bom.produce_delay = 3 if (bom.product_tmpl_id.default_code or '').startswith('F') else 2
+
 copper = Product.search([('default_code', '=', 'R004')], limit=1)
 if not env['purchase.order.line'].search([('product_id', '=', copper.id), ('order_id.state', '=', 'purchase')]):  # noqa: F821
     po = env['purchase.order'].create({  # noqa: F821
@@ -61,6 +66,8 @@ for cust, code, qty in ((no_limit[0], 'F006', 8000), (no_limit[1], 'F003', 6000)
         'order_line': [Command.create({'product_id': p.id, 'product_uom_qty': qty})],
     }).action_confirm()
 
-lines = env['mp.plan.line']._mp_compute()  # noqa: F821
+admin = env.ref('base.user_admin')  # noqa: F821  (화면에서 누른 것처럼 관리자 시간대로 계산)
+lines = env['mp.plan.line'].with_user(admin).with_context(tz=admin.tz)._mp_compute()  # noqa: F821
 env.cr.commit()  # noqa: F821
-print(f'demo_plan ready: 계획 {len(lines)}줄, 부족 {len(lines.filtered(lambda l: l.shortage_qty > 0))}줄')
+print(f'demo_plan ready: 계획 {len(lines)}줄, 부족 {len(lines.filtered(lambda l: l.shortage_qty > 0))}줄, '
+      f'계획 오더 {len(lines.order_ids)}건(늦음 {len(lines.order_ids.filtered("late"))}건)')

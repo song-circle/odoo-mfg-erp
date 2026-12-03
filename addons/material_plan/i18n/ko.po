@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 00:09+0000\n"
-"PO-Revision-Date: 2026-12-03 00:09+0000\n"
+"POT-Creation-Date: 2026-12-03 00:32+0000\n"
+"PO-Revision-Date: 2026-12-03 00:32+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -21,6 +21,8 @@ msgid ""
 "0 = not used as a component. A component used at several levels gets the "
 "deepest one, so its total requirement is known before it is netted."
 msgstr "0 = 다른 품목의 부품으로 쓰이지 않음. 여러 단계에 쓰이는 부품은 가장 깊은 단계를 받습니다. 그래야 총 소요를 다 모은 뒤에 재고를 뺍니다."
+"0 = 다른 품목의 부품으로 쓰이지 않음. 여러 단계에 쓰이는 부품은 가장 깊은 단계를 받습니다. 그래야 총 소요를 다 모은 뒤에 재고를"
+" 뺍니다."
 
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__level
@@ -30,17 +32,27 @@ msgstr "BOM 단계"
 
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__bom_id
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__bom_id
 msgid "Bom"
 msgstr "BOM"
 
 #. module: material_plan
 #: model:ir.model.fields.selection,name:material_plan.selection__mp_plan_line__make_or_buy__buy
 #: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_line_search
+#: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_order_search
 msgid "Buy"
 msgstr "구매"
 
 #. module: material_plan
+#: model:ir.model.fields,help:material_plan.field_mp_plan_line__lead_days
+msgid ""
+"Buy: the vendor's delivery lead time. Make: the BOM's manufacturing lead "
+"time."
+msgstr "구매: 공급사 납품 리드타임. 생산: BOM의 제조 리드타임."
+
+#. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__company_id
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__company_id
 msgid "Company"
 msgstr "회사"
 
@@ -68,26 +80,31 @@ msgstr "확정된 수주 중 아직 출하하지 않은 수량과 확정된 제�
 
 #. module: material_plan
 #: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_line_list
+#: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_order_list
 msgid "Create Orders"
 msgstr "발주·제조 오더 만들기"
 
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__create_uid
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__create_uid
 msgid "Created by"
 msgstr "작성자"
 
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__create_date
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__create_date
 msgid "Created on"
 msgstr "작성일"
 
 #. module: material_plan
 #: model:ir.model.fields,help:material_plan.field_mp_plan_line__uom_id
+#: model:ir.model.fields,help:material_plan.field_mp_plan_order__uom_id
 msgid "Default unit of measure used for all stock operations."
 msgstr "모든 재고 작업에 쓰는 기본 단위."
 
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__display_name
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__display_name
 msgid "Display Name"
 msgstr "표시 이름"
 
@@ -99,7 +116,19 @@ msgid ""
 msgstr "견적 요청 초안. 공급으로 세기 때문에 같은 부족분을 두 번 발주하지 않습니다."
 
 #. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__first_need_date
+msgid "First Shortage"
+msgstr "첫 부족일"
+
+#. module: material_plan
+#: model:ir.model.fields,help:material_plan.field_mp_plan_line__order_by_date
+msgid ""
+"First shortage minus the lead time: the last day to place the first order."
+msgstr "첫 부족일에서 리드타임을 뺀 날. 첫 발주(제조 시작)를 늦어도 이날까지 해야 합니다."
+
+#. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__id
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__id
 msgid "ID"
 msgstr "ID"
 
@@ -120,22 +149,44 @@ msgstr "내부 참조"
 
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__write_uid
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__write_uid
 msgid "Last Updated by"
 msgstr "최근 수정자"
 
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__write_date
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__write_date
 msgid "Last Updated on"
 msgstr "최근 수정일"
 
 #. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__late
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__late
+#: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_line_search
+#: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_order_search
+msgid "Late"
+msgstr "늦음"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__lead_days
+msgid "Lead Time (Days)"
+msgstr "리드타임(일)"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__line_id
+msgid "Line"
+msgstr "줄"
+
+#. module: material_plan
 #: model:ir.model.fields.selection,name:material_plan.selection__mp_plan_line__make_or_buy__make
 #: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_line_search
+#: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_order_search
 msgid "Make"
 msgstr "생산"
 
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__make_or_buy
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__make_or_buy
 msgid "Make Or Buy"
 msgstr "생산·구매"
 
@@ -147,9 +198,9 @@ msgstr "생산·구매"
 #. module: material_plan
 #: model:ir.model.fields,help:material_plan.field_mp_plan_line__suggested_qty
 msgid ""
-"Make: the shortage. Buy: the shortage, raised to the vendor's minimum "
+"Make: the shortage. Buy: each shortage raised to the vendor's minimum "
 "quantity."
-msgstr "생산: 부족 수량. 구매: 부족 수량을 공급사 최소 주문 수량까지 올린 값."
+msgstr "생산: 부족 수량. 구매: 부족마다 공급사 최소 주문 수량까지 올린 값."
 
 #. module: material_plan
 #. odoo-python
@@ -163,6 +214,21 @@ msgstr "자재 소요 계획"
 #: model:ir.model,name:material_plan.model_mp_plan_line
 msgid "Material Plan Line"
 msgstr "자재 소요 계획 줄"
+
+#. module: material_plan
+#: model:ir.model,name:material_plan.model_mp_plan_order
+msgid "Material Plan Planned Order"
+msgstr "자재 소요 계획 오더"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__need_date
+msgid "Need Date"
+msgstr "필요일"
+
+#. module: material_plan
+#: model:ir.model.fields,help:material_plan.field_mp_plan_order__order_date
+msgid "Need Date minus the lead time."
+msgstr "필요일에서 리드타임을 뺀 날."
 
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__needed_by
@@ -187,8 +253,10 @@ msgstr "현재고"
 
 #. module: material_plan
 #: model:ir.model.fields,help:material_plan.field_mp_plan_line__projected_qty
-msgid "On Hand + Incoming - Outgoing + In RFQ - Planned Use"
-msgstr "현재고 + 입고 예정 - 출고 예정 + 견적 요청 중 - 계획 소요"
+msgid ""
+"On Hand + Incoming - Outgoing + In RFQ - Planned Use, at the end of all "
+"known dates."
+msgstr "현재고 + 입고 예정 - 출고 예정 + 견적 요청 중 - 계획 소요(알려진 모든 날짜가 지난 뒤)."
 
 #. module: material_plan
 #: model_terms:ir.actions.act_window,help:material_plan.action_mp_plan_line
@@ -198,9 +266,32 @@ msgid ""
 msgstr "열린 수주를 BOM 모든 단계로 전개하고, 재고와 진행 중인 발주·제조 오더를 뺀 뒤 구매·생산 제안으로 바꿉니다."
 
 #. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__order_by_date
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__order_date
+msgid "Order By"
+msgstr "발주 기한"
+
+#. module: material_plan
+#: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_order_search
+msgid "Order By (Week)"
+msgstr "발주 기한(주)"
+
+#. module: material_plan
+#: model:ir.model.fields,help:material_plan.field_mp_plan_line__late
+msgid "Order By is already past: expedite or move the delivery date."
+msgstr "발주 기한이 이미 지났습니다. 공급사·생산에 앞당겨 달라고 하거나 납기를 조정해야 합니다."
+
+#. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__outgoing_qty
 msgid "Outgoing"
 msgstr "출고 예정"
+
+#. module: material_plan
+#: model:ir.actions.act_window,name:material_plan.action_mp_plan_order
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__order_ids
+#: model:ir.ui.menu,name:material_plan.menu_mp_plan_order
+msgid "Planned Orders"
+msgstr "계획 오더"
 
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__dependent_qty
@@ -214,6 +305,7 @@ msgstr "계산을 누르세요"
 
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__product_id
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__product_id
 msgid "Product"
 msgstr "품목"
 
@@ -223,6 +315,11 @@ msgid "Projected"
 msgstr "예상 재고"
 
 #. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__qty
+msgid "Quantity"
+msgstr "수량"
+
+#. module: material_plan
 #. odoo-python
 #: code:addons/material_plan/models/material_plan_line.py:0
 msgid "RFQs: %(rfqs)s. Manufacturing orders: %(mos)s."
@@ -230,6 +327,7 @@ msgstr "견적 요청: %(rfqs)s. 제조 오더: %(mos)s."
 
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__shortage_qty
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__shortage_qty
 #: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_line_search
 msgid "Shortage"
 msgstr "부족"
@@ -240,23 +338,39 @@ msgid "Suggested"
 msgstr "제안 수량"
 
 #. module: material_plan
+#: model:ir.model.fields,help:material_plan.field_mp_plan_line__shortage_qty
+msgid ""
+"Sum of the shortages found date by date. Supply that arrives after the need "
+"does not cover it."
+msgstr "날짜별로 찾은 부족의 합. 필요일보다 늦게 들어오는 공급은 그 부족을 메우지 못합니다."
+
+#. module: material_plan
+#: model:ir.model.fields,help:material_plan.field_mp_plan_order__qty
+msgid ""
+"The shortage, raised to the vendor's minimum quantity for bought products."
+msgstr "부족 수량. 구매 품목은 공급사 최소 주문 수량까지 올린 값."
+
+#. module: material_plan
 #. odoo-python
 #: code:addons/material_plan/models/material_plan_line.py:0
 msgid "These products are in a BOM loop (a product is its own component): %s"
 msgstr "BOM이 돌고 있습니다(품목이 자기 자신의 부품): %s"
 
 #. module: material_plan
+#: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_order_list
+msgid "Total"
+msgstr "합계"
+
+#. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__uom_id
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__uom_id
 msgid "Unit"
 msgstr "단위"
 
 #. module: material_plan
 #: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__vendor_id
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_order__vendor_id
 #: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_line_search
+#: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_order_search
 msgid "Vendor"
 msgstr "공급사"
-
-#. module: material_plan
-#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__lead_days
-msgid "Vendor Lead Time"
-msgstr "공급사 리드타임(일)"
