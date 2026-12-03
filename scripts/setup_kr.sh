@@ -32,9 +32,10 @@ until curl -s -o /dev/null http://127.0.0.1:8071/web/login; do sleep 2; done
 ODOO_URL=http://127.0.0.1:8071 ODOO_DB=$DB python -X utf8 migration/legacy/build_legacy.py
 ODOO_URL=http://127.0.0.1:8071 ODOO_DB=$DB MIG_CUTOVER=2026-10-31 python -X utf8 migration/migrate.py all
 kill $PID
-echo "5/5 영업 상황(수주·출하·청구), 자재 소요 계획(공급사, 큰 수주), 로트 추적 이력, 수입검사"
+echo "5/5 영업 상황(수주·출하·청구), 자재 소요 계획(공급사, 큰 수주), 로트 추적 이력, 수입검사, 10·11월 재고 마감"
 ./venv/Scripts/python.exe odoo/odoo-bin shell -c odoo.conf -d "$DB" --no-http < scripts/demo_kr.py
 ./venv/Scripts/python.exe odoo/odoo-bin shell -c odoo.conf -d "$DB" --no-http < scripts/demo_plan.py
 ./venv/Scripts/python.exe odoo/odoo-bin shell -c odoo.conf -d "$DB" --no-http < scripts/demo_lots.py
 ./venv/Scripts/python.exe odoo/odoo-bin shell -c odoo.conf -d "$DB" --no-http < scripts/demo_iqc.py
+./venv/Scripts/python.exe odoo/odoo-bin shell -c odoo.conf -d "$DB" --no-http < scripts/demo_close.py
 echo "끝. scripts/start.sh → http://localhost:8069 (admin / admin)"

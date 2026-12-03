@@ -1,6 +1,7 @@
 from datetime import date, datetime
 
-from odoo.tests import TransactionCase, tagged
+from odoo.exceptions import UserError
+from odoo.tests import TransactionCase, new_test_user, tagged
 
 
 @tagged('post_install', '-at_install')
@@ -61,6 +62,8 @@ class TestStockLedger(TransactionCase):
             assert move.state == 'done', move.state
             move.date = when
             cls.moves[key] = move
+        # 구매 입고는 발주 단가 1,200원(표준원가 1,000원과 다르게)
+        cls.moves['purchase'].value = 60_000
 
     def _ledger(self, **kw):
         ledger = self.env['sl.ledger'].create({'date_from': date(2026, 2, 1), 'date_to': date(2026, 2, 28), **kw})
@@ -79,9 +82,9 @@ class TestStockLedger(TransactionCase):
             'out_sale': 40, 'out_production': 30, 'out_other': 3,
             'closing_qty': 102, 'onhand_qty': 102, 'diff_qty': 0,
         })
-        # 표준원가 1,000원: 금액 = 수량 × 1,000
+        # 금액은 이동 금액 그대로: 구매 50 × 1,200 + 생산 20 × 1,000 + 반품 5 × 1,000, 출고는 표준원가 1,000
         self.assertEqual((line.opening_value, line.in_value, line.out_value, line.closing_value),
-                         (100_000, 75_000, 73_000, 102_000))
+                         (100_000, 85_000, 73_000, 112_000))
 
     def test_month_boundary_uses_user_timezone(self):
         # 한국 1/31 하루만 보면 구매 입고(한국 2/1 01:00)는 없어야 한다
@@ -117,4 +120,54 @@ class TestStockLedger(TransactionCase):
         ledger = self._ledger()
         html = self.env['ir.actions.report']._render_qweb_html('stock_ledger.action_report_stock_ledger', ledger.ids)[0]
         self.assertIn(b'SL Part', html)
-        self.assertIn(b'102,000', html)
+        self.assertIn(b'112,000', html)
+
+    # 월 마감 -------------------------------------------------------------------
+    def test_close_uses_monthly_total_average(self):
+        Close = self.env['sl.period.close']
+        jan = Close.close_month(date(2026, 1, 1))
+        self.assertEqual(jan.date_end, date(2026, 1, 31))
+        j = jan.line_ids.filtered(lambda l: l.product_id == self.part)
+        self.assertEqual((j.opening_qty, j.in_qty, j.closing_qty, j.closing_value), (0, 100, 100, 100_000))
+
+        feb = Close.close_month(date(2026, 2, 1))
+        f = feb.line_ids.filtered(lambda l: l.product_id == self.part)
+        # 기초는 1월 마감 기말, 입고 75개 85,000원 → 총평균 (100,000 + 85,000) / 175
+        self.assertEqual((f.opening_qty, f.opening_value, f.in_qty, f.in_value), (100, 100_000, 75, 85_000))
+        self.assertAlmostEqual(f.avg_cost, 185_000 / 175, delta=0.005)  # 단가 소수 둘째 자리 저장
+        self.assertEqual(f.out_qty, 73)
+        self.assertAlmostEqual(f.out_value, 73 * 185_000 / 175, delta=0.01)
+        self.assertEqual(f.closing_qty, 102)
+        self.assertAlmostEqual(f.closing_value, 185_000 - f.out_value, delta=0.001)
+        # Odoo(표준원가)는 102 × 1,000. 차이는 회계에서 재고 평가 조정으로
+        self.assertEqual(f.odoo_value, 102_000)
+        self.assertAlmostEqual(f.diff_value, 102_000 - f.closing_value, delta=0.001)
+
+    def test_close_order_and_reopen(self):
+        Close = self.env['sl.period.close']
+        with self.assertRaises(UserError):
+            Close.close_month(date(2100, 1, 1))  # 아직 안 끝난 달
+        Close.close_month(date(2026, 1, 1))
+        with self.assertRaises(UserError):
+            Close.close_month(date(2026, 3, 1))  # 2월을 건너뜀
+        with self.assertRaises(UserError):
+            Close.close_month(date(2026, 1, 1))  # 이미 마감
+        feb = Close.close_month(date(2026, 2, 1))
+        jan = Close.search([('month', '=', date(2026, 1, 1))])
+        with self.assertRaises(UserError):
+            jan.action_reopen()  # 마지막 마감부터
+        feb.action_reopen()
+        self.assertEqual(Close._lock_date(self.env.company), date(2026, 1, 31))
+        clerk = new_test_user(self.env, 'sl_clerk', groups='stock.group_stock_user')
+        with self.assertRaises(UserError):
+            Close.with_user(clerk).close_month(date(2026, 2, 1))
+
+    def test_closed_month_is_locked(self):
+        self.env['sl.period.close'].close_month(date(2026, 1, 1))
+        self.env['sl.period.close'].close_month(date(2026, 2, 1))
+        with self.assertRaises(UserError):
+            self.moves['march'].date = datetime(2026, 2, 27, 1)   # 마감한 달로 옮기기
+        with self.assertRaises(UserError):
+            self.moves['sale'].date = datetime(2026, 3, 5, 1)     # 마감한 달의 이동 날짜 바꾸기
+        # 한국 3월 1일 08:00(UTC 2월 28일 23:00)은 3월이라 된다
+        self.moves['march'].date = datetime(2026, 2, 28, 23)

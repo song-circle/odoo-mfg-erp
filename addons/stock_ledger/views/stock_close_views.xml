@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sl_period_close_wizard_form" model="ir.ui.view">
+        <field name="name">sl.period.close.wizard.form</field>
+        <field name="model">sl.period.close.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Close a Stock Month">
+                <p>
+                    Fixes the month's receipts and issues at the monthly total average cost
+                    ((opening value + receipts value) / (opening qty + receipts qty)),
+                    and blocks stock moves dated in the month or before.
+                </p>
+                <group>
+                    <field name="company_id" invisible="1"/>
+                    <field name="last_closed" invisible="not last_closed"/>
+                    <field name="month" options="{'datepicker': {'minPrecision': 'months'}}"/>
+                </group>
+                <footer>
+                    <button name="action_close" type="object" string="Close Month" class="btn-primary"
+                            confirm="Close this month? Stock moves dated in it can no longer be added or changed."/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sl_period_close_wizard" model="ir.actions.act_window">
+        <field name="name">Close a Stock Month</field>
+        <field name="res_model">sl.period.close.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_sl_period_close_list" model="ir.ui.view">
+        <field name="name">sl.period.close.list</field>
+        <field name="model">sl.period.close</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false">
+                <field name="currency_id" column_invisible="True"/>
+                <field name="name"/>
+                <field name="date_end"/>
+                <field name="closing_value"/>
+                <field name="odoo_value"/>
+                <field name="diff_value" decoration-danger="diff_value != 0"/>
+                <field name="closed_by"/>
+                <field name="closed_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sl_period_close_form" model="ir.ui.view">
+        <field name="name">sl.period.close.form</field>
+        <field name="model">sl.period.close</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false">
+                <header>
+                    <button name="action_reopen" type="object" string="Reopen" groups="stock.group_stock_manager"
+                            confirm="Reopen this month? Its close lines are deleted and moves can be dated in it again."/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="date_end"/>
+                            <field name="closed_by"/>
+                            <field name="closed_at"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="closing_value"/>
+                            <field name="odoo_value"/>
+                            <field name="diff_value"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <list decoration-danger="diff_value != 0">
+                            <field name="currency_id" column_invisible="True"/>
+                            <field name="product_id" width="220"/>
+                            <field name="opening_qty" digits="[16,0]" sum="Total"/>
+                            <field name="opening_value" sum="Total"/>
+                            <field name="in_qty" digits="[16,0]" sum="Total"/>
+                            <field name="in_value" sum="Total"/>
+                            <field name="avg_cost" digits="[16,0]"/>
+                            <field name="out_qty" digits="[16,0]" sum="Total"/>
+                            <field name="out_value" sum="Total"/>
+                            <field name="closing_qty" digits="[16,0]" sum="Total"/>
+                            <field name="closing_value" sum="Total"/>
+                            <field name="odoo_value" sum="Total" optional="hide"/>
+                            <field name="diff_value" sum="Total" optional="show"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sl_period_close" model="ir.actions.act_window">
+        <field name="name">Monthly Stock Close</field>
+        <field name="res_model">sl.period.close</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No month closed yet</p>
+            <p>Close a month from Reporting → Close a Stock Month.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_sl_period_close" name="Monthly Stock Close" parent="stock.menu_warehouse_report"
+              action="action_sl_period_close" sequence="8"/>
+    <menuitem id="menu_sl_period_close_wizard" name="Close a Stock Month" parent="stock.menu_warehouse_report"
+              action="action_sl_period_close_wizard" sequence="9" groups="stock.group_stock_manager"/>
+</odoo>

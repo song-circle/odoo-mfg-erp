@@ -35,11 +35,11 @@ def vendor(name):
     return env['res.partner'].search([('name', '=', name)], limit=1)  # noqa: F821
 
 
-def product(code, name, tracking, price, seller=None):
+def product(code, name, tracking, price, seller=None, buy_price=None):
     return Product.create({
         'default_code': code, 'name': name, 'type': 'consu', 'is_storable': True, 'tracking': tracking,
         'list_price': price, 'standard_price': price * 0.6,
-        'seller_ids': [Command.create({'partner_id': seller.id, 'min_qty': 100, 'delay': 14, 'price': price * 0.6})]
+        'seller_ids': [Command.create({'partner_id': seller.id, 'min_qty': 100, 'delay': 14, 'price': buy_price or price * 0.6})]
         if seller else [],
     })
 
@@ -99,7 +99,8 @@ def produce(prod, lot_name, qty, consume, when):
 
 
 chip = product('R021', '온습도 센서 칩(차량용)', 'lot', 4200, vendor('세진정밀'))
-pcb = product('R022', '센서 PCB(차량용)', 'lot', 1800, vendor('동양부품상사'))
+# PCB는 11월에 단가가 올라 표준원가(1,080원)보다 비싸게 산다 → 월 마감 총평균 단가와 Odoo 표준원가 평가에 차이가 생긴다
+pcb = product('R022', '센서 PCB(차량용)', 'lot', 1800, vendor('동양부품상사'), buy_price=1170)
 housing = product('R023', '커넥터 하우징(차량용)', 'none', 900)
 board = product('S004', '센서 모듈 기판(차량용)', 'lot', 9000)
 module = product('F009', '차량용 환경 센서 모듈', 'lot', 24000)

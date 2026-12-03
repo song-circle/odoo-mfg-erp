@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 04:51+0000\n"
-"PO-Revision-Date: 2026-12-03 04:51+0000\n"
+"POT-Creation-Date: 2026-12-03 06:30+0000\n"
+"PO-Revision-Date: 2026-12-03 06:30+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,12 +16,29 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: stock_ledger
+#. odoo-python
+#: code:addons/stock_ledger/models/stock_close.py:0
+msgid "%s is not over yet."
+msgstr "%s은(는) 아직 끝나지 않은 달입니다."
+
+#. module: stock_ledger
 #: model:ir.actions.report,print_report_name:stock_ledger.action_report_stock_ledger
 msgid "'Stock Ledger %s ~ %s' % (object.date_from, object.date_to)"
 msgstr "'재고 수불부 %s ~ %s' % (object.date_from, object.date_to)"
 
 #. module: stock_ledger
+#: model:ir.model.fields,help:stock_ledger.field_sl_period_close_line__avg_cost
+msgid "(Opening value + in value) / (opening qty + in qty)"
+msgstr "(기초 금액 + 입고 금액) / (기초 수량 + 입고 수량)"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_line__avg_cost
+msgid "Average Cost"
+msgstr "총평균 단가"
+
+#. module: stock_ledger
 #: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_ledger_form
+#: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_period_close_wizard_form
 msgid "Cancel"
 msgstr "취소"
 
@@ -32,36 +49,99 @@ msgid "Category"
 msgstr "품목군"
 
 #. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_line__close_id
+msgid "Close"
+msgstr "마감"
+
+#. module: stock_ledger
+#: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_period_close_wizard_form
+msgid "Close Month"
+msgstr "마감할 달"
+
+#. module: stock_ledger
+#: model:ir.actions.act_window,name:stock_ledger.action_sl_period_close_wizard
+#: model:ir.model,name:stock_ledger.model_sl_period_close_wizard
+#: model:ir.ui.menu,name:stock_ledger.menu_sl_period_close_wizard
+#: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_period_close_wizard_form
+msgid "Close a Stock Month"
+msgstr "재고 월 마감하기"
+
+#. module: stock_ledger
+#: model_terms:ir.actions.act_window,help:stock_ledger.action_sl_period_close
+msgid "Close a month from Reporting → Close a Stock Month."
+msgstr "보고 → 재고 월 마감하기에서 달을 마감합니다."
+
+#. module: stock_ledger
+#. odoo-python
+#: code:addons/stock_ledger/models/stock_close.py:0
+msgid "Close months in order. The next month to close is %s."
+msgstr "달은 순서대로 마감합니다. 다음 마감할 달은 %s입니다."
+
+#. module: stock_ledger
+#: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_period_close_wizard_form
+msgid ""
+"Close this month? Stock moves dated in it can no longer be added or changed."
+msgstr "이 달을 마감할까요? 마감하면 이 달 날짜로 재고 이동을 넣거나 바꿀 수 없습니다."
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close__closed_at
+msgid "Closed At"
+msgstr "마감 시각"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close__closed_by
+msgid "Closed By"
+msgstr "마감한 사람"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_wizard__last_closed
+msgid "Closed Up To"
+msgstr "마감된 날짜"
+
+#. module: stock_ledger
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__closing_qty
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_line__closing_qty
 #: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
 msgid "Closing"
 msgstr "기말"
 
 #. module: stock_ledger
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__closing_value
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close__closing_value
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_line__closing_value
 msgid "Closing Value"
 msgstr "기말 금액"
 
 #. module: stock_ledger
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__company_id
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close__company_id
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_wizard__company_id
 msgid "Company"
 msgstr "회사"
 
 #. module: stock_ledger
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__create_uid
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__create_uid
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close__create_uid
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_line__create_uid
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_wizard__create_uid
 msgid "Created by"
 msgstr "작성자"
 
 #. module: stock_ledger
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__create_date
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__create_date
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close__create_date
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_line__create_date
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_wizard__create_date
 msgid "Created on"
 msgstr "작성일"
 
 #. module: stock_ledger
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__currency_id
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__currency_id
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close__currency_id
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_line__currency_id
 msgid "Currency"
 msgstr "통화"
 
@@ -84,6 +164,8 @@ msgstr "판매 출고"
 
 #. module: stock_ledger
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__diff_qty
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close__diff_value
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_line__diff_value
 #: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
 #: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_ledger_line_search
 msgid "Difference"
@@ -92,8 +174,34 @@ msgstr "차이"
 #. module: stock_ledger
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__display_name
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__display_name
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close__display_name
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_line__display_name
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_wizard__display_name
+#: model:ir.model.fields,field_description:stock_ledger.field_stock_move__display_name
 msgid "Display Name"
 msgstr "표시 이름"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close__month
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_line__month
+msgid "First Day"
+msgstr "월"
+
+#. module: stock_ledger
+#: model:ir.model.fields,help:stock_ledger.field_sl_period_close__month
+#: model:ir.model.fields,help:stock_ledger.field_sl_period_close_line__month
+msgid "First day of the closed month."
+msgstr "마감한 달의 1일."
+
+#. module: stock_ledger
+#: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_period_close_wizard_form
+msgid ""
+"Fixes the month's receipts and issues at the monthly total average cost\n"
+"                    ((opening value + receipts value) / (opening qty + receipts qty)),\n"
+"                    and blocks stock moves dated in the month or before."
+msgstr "그달 입출고를 월 총평균 단가((기초 금액 + 입고 금액) / (기초 수량 + 입고 수량))로 확정하고, 그 달과 그 이전 날짜의 재고 이동을 막습니다."
+"그달 입출고를 월 총평균 단가((기초 금액 + 입고 금액) / (기초 수량 + 입고 수량))로 확정하고, 그 달과 그 이전 날짜의 재고 "
+"이동을 막습니다."
 
 #. module: stock_ledger
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__date_from
@@ -108,21 +216,28 @@ msgstr "수불 있음"
 #. module: stock_ledger
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__id
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__id
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close__id
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_line__id
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_wizard__id
+#: model:ir.model.fields,field_description:stock_ledger.field_stock_move__id
 msgid "ID"
 msgstr "ID"
 
 #. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_line__in_qty
 #: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
 msgid "In"
 msgstr "입고"
 
 #. module: stock_ledger
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__in_value
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_line__in_value
 msgid "In Value"
 msgstr "입고 금액"
 
 #. module: stock_ledger
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__default_code
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_line__default_code
 msgid "Internal Reference"
 msgstr "품목 코드"
 
@@ -139,14 +254,25 @@ msgid ""
 msgstr "재고 조정(−), 폐기, 공급사 반품, 다른 창고로 보낸 것"
 
 #. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close__date_end
+msgid "Last Day"
+msgstr "말일"
+
+#. module: stock_ledger
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__write_uid
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__write_uid
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close__write_uid
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_line__write_uid
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_wizard__write_uid
 msgid "Last Updated by"
 msgstr "최근 수정자"
 
 #. module: stock_ledger
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__write_date
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__write_date
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close__write_date
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_line__write_date
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_wizard__write_date
 msgid "Last Updated on"
 msgstr "최근 수정일"
 
@@ -164,8 +290,27 @@ msgstr "수불부"
 
 #. module: stock_ledger
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__line_ids
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close__line_ids
 msgid "Line"
 msgstr "줄"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close__name
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_wizard__month
+msgid "Month"
+msgstr "월"
+
+#. module: stock_ledger
+#: model:ir.actions.act_window,name:stock_ledger.action_sl_period_close
+#: model:ir.model,name:stock_ledger.model_sl_period_close
+#: model:ir.ui.menu,name:stock_ledger.menu_sl_period_close
+msgid "Monthly Stock Close"
+msgstr "재고 월 마감"
+
+#. module: stock_ledger
+#: model:ir.model,name:stock_ledger.model_sl_period_close_line
+msgid "Monthly Stock Close Line"
+msgstr "재고 월 마감 줄"
 
 #. module: stock_ledger
 #: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_ledger_line_search
@@ -176,6 +321,24 @@ msgstr "기간 중 수불 있음"
 #: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_ledger_line_list
 msgid "Moves"
 msgstr "이동 내역"
+
+#. module: stock_ledger
+#: model_terms:ir.actions.act_window,help:stock_ledger.action_sl_period_close
+msgid "No month closed yet"
+msgstr "아직 마감한 달이 없습니다"
+
+#. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close__odoo_value
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_line__odoo_value
+msgid "Odoo Valuation"
+msgstr "Odoo 재고 평가"
+
+#. module: stock_ledger
+#: model:ir.model.fields,help:stock_ledger.field_sl_period_close_line__diff_value
+msgid ""
+"Odoo valuation − closing value. Accounting books this as a valuation "
+"adjustment."
+msgstr "Odoo 재고 평가 − 마감 기말 금액. 회계에서 재고 평가 조정으로 처리합니다."
 
 #. module: stock_ledger
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__onhand_qty
@@ -194,13 +357,27 @@ msgid "On-hand quantity Odoo shows for the end date"
 msgstr "종료일 기준으로 Odoo가 보여 주는 재고 수량"
 
 #. module: stock_ledger
+#. odoo-python
+#: code:addons/stock_ledger/models/stock_close.py:0
+msgid "Only inventory managers can close a month."
+msgstr "재고 관리자만 달을 마감할 수 있습니다."
+
+#. module: stock_ledger
+#. odoo-python
+#: code:addons/stock_ledger/models/stock_close.py:0
+msgid "Only inventory managers can reopen a month."
+msgstr "재고 관리자만 마감을 취소할 수 있습니다."
+
+#. module: stock_ledger
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__opening_qty
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_line__opening_qty
 #: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
 msgid "Opening"
 msgstr "기초"
 
 #. module: stock_ledger
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__opening_value
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_line__opening_value
 msgid "Opening Value"
 msgstr "기초 금액"
 
@@ -217,14 +394,21 @@ msgid "Other Out"
 msgstr "기타 출고"
 
 #. module: stock_ledger
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_line__out_qty
 #: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
 msgid "Out"
 msgstr "출고"
 
 #. module: stock_ledger
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__out_value
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_line__out_value
 msgid "Out Value"
 msgstr "출고 금액"
+
+#. module: stock_ledger
+#: model:ir.model.fields,help:stock_ledger.field_sl_period_close_line__out_value
+msgid "Out qty × average cost"
+msgstr "출고 수량 × 총평균 단가"
 
 #. module: stock_ledger
 #: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_ledger_form
@@ -239,6 +423,7 @@ msgstr "생산 입고"
 
 #. module: stock_ledger
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger_line__product_id
+#: model:ir.model.fields,field_description:stock_ledger.field_sl_period_close_line__product_id
 #: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
 msgid "Product"
 msgstr "품목"
@@ -258,6 +443,24 @@ msgstr "구매 입고"
 #: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
 msgid "Qty"
 msgstr "수량"
+
+#. module: stock_ledger
+#: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_period_close_form
+msgid "Reopen"
+msgstr "마감 취소"
+
+#. module: stock_ledger
+#. odoo-python
+#: code:addons/stock_ledger/models/stock_close.py:0
+msgid "Reopen the latest closed month first."
+msgstr "가장 최근에 마감한 달부터 취소해야 합니다."
+
+#. module: stock_ledger
+#: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_period_close_form
+msgid ""
+"Reopen this month? Its close lines are deleted and moves can be dated in it "
+"again."
+msgstr "마감을 취소할까요? 마감 내역이 지워지고 이 달 날짜로 다시 재고 이동을 넣을 수 있습니다."
 
 #. module: stock_ledger
 #: model:ir.actions.act_window,name:stock_ledger.action_sl_ledger
@@ -281,6 +484,24 @@ msgid "Stock Ledger Line"
 msgstr "재고 수불부 줄"
 
 #. module: stock_ledger
+#: model:ir.model,name:stock_ledger.model_stock_move
+msgid "Stock Move"
+msgstr "재고 이동"
+
+#. module: stock_ledger
+#. odoo-python
+#: code:addons/stock_ledger/models/stock_close.py:0
+msgid ""
+"Stock is closed up to %(lock)s, so a stock move cannot be dated %(date)s. "
+"Reopen the month first."
+msgstr "재고가 %(lock)s까지 마감되어 %(date)s 날짜로 재고 이동을 넣을 수 없습니다. 먼저 마감을 취소하세요."
+
+#. module: stock_ledger
+#: model:ir.model.fields,help:stock_ledger.field_sl_period_close_line__odoo_value
+msgid "Stock value Odoo shows for the last day of the month"
+msgstr "말일 기준으로 Odoo가 보여 주는 재고 금액"
+
+#. module: stock_ledger
 #. odoo-python
 #: code:addons/stock_ledger/models/stock_ledger.py:0
 msgid "The start date is after the end date."
@@ -292,6 +513,11 @@ msgid "This category and its subcategories."
 msgstr "이 품목군과 그 아래 품목군."
 
 #. module: stock_ledger
+#: model:ir.model.constraint,message:stock_ledger.constraint_sl_period_close_month_unique
+msgid "This month is already closed."
+msgstr "이미 마감한 달입니다."
+
+#. module: stock_ledger
 #: model:ir.model.fields,field_description:stock_ledger.field_sl_ledger__date_to
 msgid "To"
 msgstr "종료일"
@@ -299,6 +525,7 @@ msgstr "종료일"
 #. module: stock_ledger
 #: model_terms:ir.ui.view,arch_db:stock_ledger.report_stock_ledger
 #: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_ledger_line_list
+#: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_period_close_form
 msgid "Total"
 msgstr "합계"
 
@@ -334,6 +561,7 @@ msgid ""
 "Values are the values Odoo put on each stock move. Difference = on hand at "
 "the end date − closing; not zero means stock changed without a stock move."
 msgstr "금액은 Odoo가 재고 이동마다 매긴 금액입니다. 차이 = 종료일 현재고 − 기말. 0이 아니면 이동 기록 없이 재고가 바뀐 것입니다."
+"금액은 Odoo가 재고 이동마다 매긴 금액입니다. 차이 = 종료일 현재고 − 기말. 0이 아니면 이동 기록 없이 재고가 바뀐 것입니다."
 
 #. module: stock_ledger
 #: model_terms:ir.ui.view,arch_db:stock_ledger.view_sl_ledger_form

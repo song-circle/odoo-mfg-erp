@@ -1,3 +1,8 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_sl_ledger_user,sl.ledger user,model_sl_ledger,stock.group_stock_user,1,1,1,1
 access_sl_ledger_line_user,sl.ledger.line user,model_sl_ledger_line,stock.group_stock_user,1,1,1,1
+access_sl_period_close_user,sl.period.close user,model_sl_period_close,stock.group_stock_user,1,0,0,0
+access_sl_period_close_manager,sl.period.close manager,model_sl_period_close,stock.group_stock_manager,1,1,1,1
+access_sl_period_close_line_user,sl.period.close.line user,model_sl_period_close_line,stock.group_stock_user,1,0,0,0
+access_sl_period_close_line_manager,sl.period.close.line manager,model_sl_period_close_line,stock.group_stock_manager,1,1,1,1
+access_sl_period_close_wizard_manager,sl.period.close.wizard manager,model_sl_period_close_wizard,stock.group_stock_manager,1,1,1,1
