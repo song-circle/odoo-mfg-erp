@@ -1,0 +1,262 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* material_plan
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 00:09+0000\n"
+"PO-Revision-Date: 2026-12-03 00:09+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: material_plan
+#: model:ir.model.fields,help:material_plan.field_mp_plan_line__level
+msgid ""
+"0 = not used as a component. A component used at several levels gets the "
+"deepest one, so its total requirement is known before it is netted."
+msgstr "0 = 다른 품목의 부품으로 쓰이지 않음. 여러 단계에 쓰이는 부품은 가장 깊은 단계를 받습니다. 그래야 총 소요를 다 모은 뒤에 재고를 뺍니다."
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__level
+#: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_line_search
+msgid "BOM Level"
+msgstr "BOM 단계"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__bom_id
+msgid "Bom"
+msgstr "BOM"
+
+#. module: material_plan
+#: model:ir.model.fields.selection,name:material_plan.selection__mp_plan_line__make_or_buy__buy
+#: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_line_search
+msgid "Buy"
+msgstr "구매"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__company_id
+msgid "Company"
+msgstr "회사"
+
+#. module: material_plan
+#: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_line_list
+msgid "Compute"
+msgstr "계산"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__computed_at
+msgid "Computed At"
+msgstr "계산 시각"
+
+#. module: material_plan
+#: model:ir.model.fields,help:material_plan.field_mp_plan_line__incoming_qty
+msgid "Confirmed purchase orders and manufacturing orders not received yet."
+msgstr "확정된 구매 발주와 제조 오더 중 아직 들어오지 않은 수량."
+
+#. module: material_plan
+#: model:ir.model.fields,help:material_plan.field_mp_plan_line__outgoing_qty
+msgid ""
+"Confirmed sales orders not delivered yet and components of confirmed "
+"manufacturing orders."
+msgstr "확정된 수주 중 아직 출하하지 않은 수량과 확정된 제조 오더에 들어갈 부품."
+
+#. module: material_plan
+#: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_line_list
+msgid "Create Orders"
+msgstr "발주·제조 오더 만들기"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__create_uid
+msgid "Created by"
+msgstr "작성자"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__create_date
+msgid "Created on"
+msgstr "작성일"
+
+#. module: material_plan
+#: model:ir.model.fields,help:material_plan.field_mp_plan_line__uom_id
+msgid "Default unit of measure used for all stock operations."
+msgstr "모든 재고 작업에 쓰는 기본 단위."
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__display_name
+msgid "Display Name"
+msgstr "표시 이름"
+
+#. module: material_plan
+#: model:ir.model.fields,help:material_plan.field_mp_plan_line__rfq_qty
+msgid ""
+"Draft requests for quotation. Counted as supply so the same shortage is not "
+"ordered twice."
+msgstr "견적 요청 초안. 공급으로 세기 때문에 같은 부족분을 두 번 발주하지 않습니다."
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__rfq_qty
+msgid "In RFQ"
+msgstr "견적 요청 중"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__incoming_qty
+msgid "Incoming"
+msgstr "입고 예정"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__default_code
+msgid "Internal Reference"
+msgstr "내부 참조"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__write_uid
+msgid "Last Updated by"
+msgstr "최근 수정자"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__write_date
+msgid "Last Updated on"
+msgstr "최근 수정일"
+
+#. module: material_plan
+#: model:ir.model.fields.selection,name:material_plan.selection__mp_plan_line__make_or_buy__make
+#: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_line_search
+msgid "Make"
+msgstr "생산"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__make_or_buy
+msgid "Make Or Buy"
+msgstr "생산·구매"
+
+#. module: material_plan
+#: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_line_search
+msgid "Make or Buy"
+msgstr "생산·구매"
+
+#. module: material_plan
+#: model:ir.model.fields,help:material_plan.field_mp_plan_line__suggested_qty
+msgid ""
+"Make: the shortage. Buy: the shortage, raised to the vendor's minimum "
+"quantity."
+msgstr "생산: 부족 수량. 구매: 부족 수량을 공급사 최소 주문 수량까지 올린 값."
+
+#. module: material_plan
+#. odoo-python
+#: code:addons/material_plan/models/material_plan_line.py:0
+#: model:ir.actions.act_window,name:material_plan.action_mp_plan_line
+#: model:ir.ui.menu,name:material_plan.menu_mp_plan_line
+msgid "Material Plan"
+msgstr "자재 소요 계획"
+
+#. module: material_plan
+#: model:ir.model,name:material_plan.model_mp_plan_line
+msgid "Material Plan Line"
+msgstr "자재 소요 계획 줄"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__needed_by
+msgid "Needed By"
+msgstr "필요한 상위 품목"
+
+#. module: material_plan
+#: model:ir.model.fields,help:material_plan.field_mp_plan_line__dependent_qty
+msgid "Needed by parent products that this plan proposes to make."
+msgstr "이 계획이 생산하자고 제안한 상위 품목에 들어갈 수량."
+
+#. module: material_plan
+#. odoo-python
+#: code:addons/material_plan/models/material_plan_line.py:0
+msgid "No vendor, not ordered: %s"
+msgstr "공급사가 없어 발주하지 않음: %s"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__qty_available
+msgid "On Hand"
+msgstr "현재고"
+
+#. module: material_plan
+#: model:ir.model.fields,help:material_plan.field_mp_plan_line__projected_qty
+msgid "On Hand + Incoming - Outgoing + In RFQ - Planned Use"
+msgstr "현재고 + 입고 예정 - 출고 예정 + 견적 요청 중 - 계획 소요"
+
+#. module: material_plan
+#: model_terms:ir.actions.act_window,help:material_plan.action_mp_plan_line
+msgid ""
+"Open sales orders are exploded through every BOM level, netted against stock and open orders,\n"
+"                and turned into purchase and manufacturing proposals."
+msgstr "열린 수주를 BOM 모든 단계로 전개하고, 재고와 진행 중인 발주·제조 오더를 뺀 뒤 구매·생산 제안으로 바꿉니다."
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__outgoing_qty
+msgid "Outgoing"
+msgstr "출고 예정"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__dependent_qty
+msgid "Planned Use"
+msgstr "계획 소요"
+
+#. module: material_plan
+#: model_terms:ir.actions.act_window,help:material_plan.action_mp_plan_line
+msgid "Press Compute"
+msgstr "계산을 누르세요"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__product_id
+msgid "Product"
+msgstr "품목"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__projected_qty
+msgid "Projected"
+msgstr "예상 재고"
+
+#. module: material_plan
+#. odoo-python
+#: code:addons/material_plan/models/material_plan_line.py:0
+msgid "RFQs: %(rfqs)s. Manufacturing orders: %(mos)s."
+msgstr "견적 요청: %(rfqs)s. 제조 오더: %(mos)s."
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__shortage_qty
+#: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_line_search
+msgid "Shortage"
+msgstr "부족"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__suggested_qty
+msgid "Suggested"
+msgstr "제안 수량"
+
+#. module: material_plan
+#. odoo-python
+#: code:addons/material_plan/models/material_plan_line.py:0
+msgid "These products are in a BOM loop (a product is its own component): %s"
+msgstr "BOM이 돌고 있습니다(품목이 자기 자신의 부품): %s"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__uom_id
+msgid "Unit"
+msgstr "단위"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__vendor_id
+#: model_terms:ir.ui.view,arch_db:material_plan.view_mp_plan_line_search
+msgid "Vendor"
+msgstr "공급사"
+
+#. module: material_plan
+#: model:ir.model.fields,field_description:material_plan.field_mp_plan_line__lead_days
+msgid "Vendor Lead Time"
+msgstr "공급사 리드타임(일)"
