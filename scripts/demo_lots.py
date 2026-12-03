@@ -39,7 +39,8 @@ def product(code, name, tracking, price, seller=None):
     return Product.create({
         'default_code': code, 'name': name, 'type': 'consu', 'is_storable': True, 'tracking': tracking,
         'list_price': price, 'standard_price': price * 0.6,
-        'seller_ids': [Command.create({'partner_id': seller.id, 'min_qty': 100, 'delay': 14})] if seller else [],
+        'seller_ids': [Command.create({'partner_id': seller.id, 'min_qty': 100, 'delay': 14, 'price': price * 0.6})]
+        if seller else [],
     })
 
 
@@ -107,7 +108,10 @@ for prod, lines in ((board, [(chip, 1), (pcb, 1)]), (module, [(board, 1), (housi
         'product_tmpl_id': prod.product_tmpl_id.id, 'product_qty': 1, 'type': 'normal', 'produce_delay': 2,
         'bom_line_ids': [Command.create({'product_id': p.id, 'product_qty': q}) for p, q in lines],
     })
-env['stock.quant']._update_available_quantity(housing, stock, 2000)  # noqa: F821
+# 하우징은 로트 관리를 안 하므로 재고 조정으로 넣는다(재고 수불부에 기초가 보이게 이동을 남긴다)
+env['stock.quant'].with_context(inventory_mode=True).create({  # noqa: F821
+    'product_id': housing.id, 'location_id': stock.id, 'inventory_quantity': 2000}).action_apply_inventory()
+backdate(env['stock.move'].search([('product_id', '=', housing.id), ('is_inventory', '=', True)]), at(11, 10))  # noqa: F821
 
 for prod, parts in ((chip, [('SJ-2611A', 600), ('SJ-2611B', 600)]), (pcb, [('PB-1105', 1200)])):
     po = env['purchase.order'].create({  # noqa: F821

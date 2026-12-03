@@ -12,7 +12,7 @@ def _ref(odoo, module, names):
     return {r["name"]: r["res_id"] for r in rows}
 
 
-def load(odoo, data, log=print):
+def load(odoo, data, log=print, cutover=None):
     stats = {}
 
     # 거래처 (국가를 한국으로 두면 kr_ui가 사업자등록번호를 000-00-00000으로 맞춘다)
@@ -70,7 +70,15 @@ def load(odoo, data, log=print):
             quant_ids.append(odoo.call("stock.quant", "create",
                                        {"product_id": pid, "location_id": lid, "inventory_quantity": qty}, context=ctx))
     if quant_ids:
+        before = set(odoo.call("stock.move", "search", [("is_inventory", "=", True)]))
         odoo.call("stock.quant", "action_apply_inventory", quant_ids, context=ctx)
+        if cutover:
+            # 기초 재고 이동 날짜 = 이관 기준일. 실행한 날로 두면 기준일 뒤의 수불부 기초 재고가 0이 된다
+            moves = [m for m in odoo.call("stock.move", "search", [("is_inventory", "=", True)]) if m not in before]
+            when = f"{cutover} 00:00:00"
+            odoo.call("stock.move", "write", moves, {"date": when})
+            odoo.call("stock.move.line", "write", odoo.call("stock.move.line", "search", [("move_id", "in", moves)]),
+                      {"date": when})
     stats["stock_rows"] = (len(data.stock), len(quant_ids))
 
     # 기초 매출채권: 옛 송장 하나당 Odoo 송장 하나, 금액 = 남은 금액, 만기 그대로

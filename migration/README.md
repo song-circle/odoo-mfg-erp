@@ -15,7 +15,7 @@ python -X utf8 migration/migrate.py precheck          # Odoo 없이 점검만
 python -X utf8 migration/migrate.py all               # 점검 + 넣기 + 검증 (Odoo가 켜져 있어야 함)
 python -X utf8 -m unittest discover migration/tests   # 정제 규칙 테스트 9개
 ```
-접속 정보는 환경변수 `ODOO_URL`, `ODOO_DB`, `ODOO_USER`, `ODOO_PASSWORD`로 바꿉니다(기본값은 로컬 `erp_kr`). 한국 회사 DB를 만드는 `scripts/setup_kr.sh`가 이 도구로 데이터를 넣습니다.
+접속 정보는 환경변수 `ODOO_URL`, `ODOO_DB`, `ODOO_USER`, `ODOO_PASSWORD`로 바꿉니다(기본값은 로컬 `erp_kr`). `MIG_CUTOVER=2026-10-31`처럼 이관 기준일을 주면 기초 재고 이동의 날짜를 그날로 둡니다. 주지 않으면 실행한 날짜가 되어, 기준일 이후 기간의 재고 수불부에서 기초 재고가 0으로 나옵니다. 한국 회사 DB를 만드는 `scripts/setup_kr.sh`가 이 도구로 데이터를 넣습니다.
 
 ## 옛 데이터에 일부러 넣은 문제와 처리 규칙
 
@@ -45,6 +45,7 @@ python -X utf8 -m unittest discover migration/tests   # 정제 규칙 테스트 
 ## 만들면서 생긴 일
 - **XML-RPC → JSON-RPC.** 재고 반영 메서드(`action_apply_inventory`)는 결과로 None을 돌려줍니다. XML-RPC는 None을 응답에 못 실어서 오류가 납니다(`cannot marshal None`). 그런데 메서드는 이미 실행된 뒤라, 성공했는지 클라이언트가 알 수 없었습니다. 그래서 JSON-RPC로 바꿨습니다.
 - **재고 중복 행.** 처음에는 마이너스 재고를 행 단위로 걸렀습니다. 그래서 +900 행과 −120 행이 있는 품목이 900으로 들어갔습니다(맞는 값은 780). 테스트로 발견해서, 품목·창고별로 먼저 합친 뒤 판단하도록 고쳤습니다. 다시 돌린 `load`가 Odoo 재고를 780으로 바로잡았고, 검증도 통과했습니다.
+- **기초 재고 날짜.** 재고 반영은 실행한 시각으로 이동을 남깁니다. 재고 수불부(`stock_ledger`)를 만들려고 이동 날짜를 보니 이관 재고가 12월 이동으로 들어가 있었습니다. 그대로면 11월 기초가 0이고 12월에 재고 조정 입고로 잡힙니다. 반영 직후 그 이동들의 날짜를 이관 기준일로 바꾸도록 했습니다.
 - **다시 돌려도 안전하게.** 마스터는 외부 ID(`legacy.cust_C0001` 등)로 찾아 덮어씁니다. 재고는 목표 수량으로 맞춥니다. 이미 전기된 채권은 건너뜁니다. 그래서 이관 리허설을 여러 번 돌릴 수 있습니다.
 
 ## 한계 (실제 이관이라면 추가할 것)

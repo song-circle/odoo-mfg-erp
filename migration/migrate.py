@@ -6,6 +6,7 @@
   python -X utf8 migration/migrate.py all        셋 다
 
 Odoo 접속: 환경변수 ODOO_URL(기본 http://127.0.0.1:8069), ODOO_DB(erp_kr), ODOO_USER(admin), ODOO_PASSWORD(admin)
+이관 기준일: MIG_CUTOVER=2026-10-31 이면 기초 재고 이동 날짜를 그날로 둔다(없으면 실행한 날)
 """
 import os
 import sys
@@ -83,7 +84,7 @@ def main():
     if cmd in ("load", "all"):
         print("Odoo에 넣는 중...")
         from mig.load import load
-        load(odoo, data)
+        load(odoo, data, cutover=os.environ.get("MIG_CUTOVER"))
     if cmd in ("verify", "all"):
         from mig.verify import verify
         path, fails = write_verify(*verify(odoo, data))
